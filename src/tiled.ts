@@ -41,6 +41,8 @@ export interface DoorTile {
   y: number;
   tx: number;  // tile coords
   ty: number;
+  w: number;   // sprite size in px (oversized tiles spill beyond their cell)
+  h: number;
   name: string; // kaplay sprite name (= Tiled tileset name)
   frame: number; // frame inside that tileset (gid - firstgid)
   obj: any;     // live game object (hide/destroy to swap art)
@@ -63,6 +65,8 @@ export interface AnimatedTileInfo {
   durations: number[]; // ms per frame (Tiled animation editor)
   tx: number;      // cell the tile was painted in (for door regions)
   ty: number;
+  w: number;       // sprite size in px (for door art footprints)
+  h: number;
 }
 
 interface TiledTileset {
@@ -349,16 +353,18 @@ export async function loadTiled(k: any, mapUrl: string): Promise<TiledWorld> {
               durations: animDef.animation.map((f) => f.duration),
               tx: x,
               ty: y,
+              w: s.ts.tilewidth,
+              h: s.ts.tileheight,
             });
           }
           // Door tiles keep live handles so the game can swap them;
           // DoorsOpen art stays hidden until a door opens (`.hidden`
           // must be assigned after creation, not as a component).
           if (isDoors) {
-            (tilesByLayer.Doors ??= []).push({ x: x * tile + tile / 2, y: y * tile + tile / 2, tx: x, ty: y, name: s.name, frame: s.frame, obj: go });
+            (tilesByLayer.Doors ??= []).push({ x: x * tile + tile / 2, y: y * tile + tile / 2, tx: x, ty: y, w: s.ts.tilewidth, h: s.ts.tileheight, name: s.name, frame: s.frame, obj: go });
           } else if (isDoorsOpen) {
             go.hidden = true;
-            (tilesByLayer.DoorsOpen ??= []).push({ x: x * tile + tile / 2, y: y * tile + tile / 2, tx: x, ty: y, name: s.name, frame: s.frame, obj: go });
+            (tilesByLayer.DoorsOpen ??= []).push({ x: x * tile + tile / 2, y: y * tile + tile / 2, tx: x, ty: y, w: s.ts.tilewidth, h: s.ts.tileheight, name: s.name, frame: s.frame, obj: go });
           }
         }
       }

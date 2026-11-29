@@ -552,15 +552,43 @@ function initDoors() {
     const y0 = Math.floor(o.y / world.tile);
     const x1 = Math.ceil((o.x + w) / world.tile);
     const y1 = Math.ceil((o.y + h) / world.tile);
-    const cells: { tx: number; ty: number; orig: number }[] = [];
+    // Which ART belongs to this door: anything painted in the
+    // rectangle's cell range.
+    const inRegion = (t: { tx: number; ty: number }) =>
+      t.tx >= x0 && t.tx < x1 && t.ty >= y0 && t.ty < y1;
+    // WHICH CELLS the door owns and toggles. Door rects are often
+    // drawn un-snapped (e.g. a 32px door rect starting 7px inside the
+    // wall), so "every cell the rect touches" swallows the wall NEXT
+    // TO the doorway: opening the door made that wall walkable.
+    // Instead the door owns (1) cells FULLY inside the rect and
+    // (2) every cell its own art covers — an oversized tile is
+    // anchored bottom-left of its painted cell and spills right/up.
+    const owned = new Set<number>();
+    const own = (tx: number, ty: number) => {
+      if (tx < 0 || ty < 0 || tx >= world.mapW || ty >= world.mapH) return;
+      owned.add(ty * world.mapW + tx);
+    };
     for (let ty = y0; ty < y1; ty++) {
       for (let tx = x0; tx < x1; tx++) {
-        if (tx < 0 || ty < 0 || tx >= world.mapW || ty >= world.mapH) continue;
-        cells.push({ tx, ty, orig: world.solid[ty * world.mapW + tx] });
+        const cx = tx * world.tile;
+        const cy = ty * world.tile;
+        if (
+          cx >= o.x && cx + world.tile <= o.x + w &&
+          cy >= o.y && cy + world.tile <= o.y + h
+        ) own(tx, ty);
       }
     }
-    const inRegion = (t: { tx: number; ty: number }) =>
-      cells.some((c) => c.tx === t.tx && c.ty === t.ty);
+    const ownArt = (t: { tx: number; ty: number; w?: number; h?: number }) => {
+      const aw = Math.max(1, Math.ceil((t.w ?? world.tile) / world.tile));
+      const ah = Math.max(1, Math.ceil((t.h ?? world.tile) / world.tile));
+      for (let dy = 0; dy < ah; dy++) {
+        for (let dx = 0; dx < aw; dx++) own(t.tx + dx, t.ty - dy);
+      }
+    };
+    const closedTiles = doorTiles.filter((t) => inRegion(t)).map((t) => ({ obj: t.obj }));
+    const openTiles = openTiles.filter((t) => inRegion(t)).map((t) => ({ obj: t.obj }));
+    for (const t of doorTiles) if (inRegion(t)) ownArt(t);
+    for (const t of openTiles) if (inRegion(t)) ownArt(t);
     // animated tiles inside the region become part of this door: they
     // stop looping and are stepped by toggleDoor instead. Take them out
     // of world.animatedTiles so the always-on player leaves them alone.
@@ -571,14 +599,30 @@ function initDoors() {
       const mid = Math.floor(at.frames.length / 2);
       at.obj.frame = at.frames[0];
       animTiles.push({ obj: at.obj, frames: at.frames, durations: at.durations, mid, seq: null, si: 0, t: 0 });
+      ownArt(at);
       world.animatedTiles.splice(i, 1);
+    }
+    let cells: { tx: number; ty: number; orig: number }[] = [];
+    for (const idx of Array.from(owned).sort((a, b) => a - b)) {
+      cells.push({ tx: idx % world.mapW, ty: Math.floor(idx / world.mapW), orig: world.solid[idx] });
+    }
+    if (!cells.length) {
+      // no art and nothing fully covered: fall back to every touched
+      // cell so a mis-painted door still functions (the warning below
+      // fires for the missing art).
+      for (let ty = y0; ty < y1; ty++) {
+        for (let tx = x0; tx < x1; tx++) {
+          if (tx < 0 || ty < 0 || tx >= world.mapW || ty >= world.mapH) continue;
+          cells.push({ tx, ty, orig: world.solid[ty * world.mapW + tx] });
+        }
+      }
     }
     doors.push({
       name: o.name,
       x: o.x, y: o.y, w, h,
       cells,
-      closedTiles: doorTiles.filter((t) => inRegion(t)).map((t) => ({ obj: t.obj })),
-      openTiles: openTiles.filter((t) => inRegion(t)).map((t) => ({ obj: t.obj })),
+      closedTiles,
+      openTiles,
       animTiles,
       open: false,
     });
