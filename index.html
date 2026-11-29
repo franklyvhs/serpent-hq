@@ -18,6 +18,34 @@
     </div>
     <div id="movement-controls">WASD / arrow keys to move · E to interact</div>
 
+    <!-- Loading overlay: shown until the world has rendered -->
+    <div id="loading-overlay">
+      <div id="loading-card">
+        <p id="loading-title">SERPENT HQ</p>
+        <div id="loading-snake" aria-hidden="true"></div>
+        <p id="loading-text">LOADING HEADQUARTERS<span class="blink">_</span></p>
+      </div>
+    </div>
+
+    <!-- First-visit welcome -->
+    <div id="welcome-overlay" class="hidden">
+      <div id="welcome-card">
+        <div class="wo-head">SERPENT OS &mdash; ORIENTATION</div>
+        <div class="wo-body">
+          <p class="wo-intro">Welcome to HQ, Agent. A few things before you start wandering:</p>
+          <ul>
+            <li><b>Your desk</b> is in the ASIC room &mdash; the one with all the monitors. Walk up to it and press <b>E</b> to open the <b>Contract Console</b>: pick up contracts and check the scoreboard.</li>
+            <li>Check the <b>notice board</b> for HQ updates. Mandatory reading, allegedly.</li>
+            <li>Your <b>team mates</b> are all over HQ. Walk up and press <b>E</b> to talk.</li>
+            <li>The <b>arcade machines</b> are fair game once your paperwork is filed.</li>
+          </ul>
+          <p class="wo-foot">WASD or arrow keys to walk &middot; E to interact &middot; Esc closes things.</p>
+        </div>
+        <div class="wo-actions"><button id="welcome-ok">UNDERSTOOD</button></div>
+      </div>
+    </div>
+
+
     <!-- Auth overlay: magic link -->
     <div id="auth-overlay" class="hidden">
       <div id="auth-card">

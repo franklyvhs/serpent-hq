@@ -42,6 +42,9 @@ const codenameSave = document.getElementById("codename-save") as HTMLElement;
 const codenameFeedback = document.getElementById("codename-feedback") as HTMLElement;
 const logoutBtn = document.getElementById("logout-btn") as HTMLElement;
 const tabs = Array.from(document.querySelectorAll("#console-tabs .tab")) as HTMLElement[];
+const loadingEl = document.getElementById("loading-overlay")!;
+const welcomeEl = document.getElementById("welcome-overlay")!;
+const welcomeOk = document.getElementById("welcome-ok") as HTMLButtonElement;
 
 // ---------- kaplay ----------
 // The canvas fills the browser window (see index.html); cover-crop
@@ -159,11 +162,20 @@ const INTERACTABLES: Record<string, { label: string; action: () => void }> = {
   },
 };
 
+// Hotspot name lookup: exact entries first; any extra machine named
+// "arcade-machine-<n>" on the map runs SNAKELOR like the original, so
+// new arcade props only need a Tiled point object, no code change.
+function interactableDef(name: string): { label: string; action: () => void } | undefined {
+  if (INTERACTABLES[name]) return INTERACTABLES[name];
+  if (name.startsWith("arcade-machine")) return INTERACTABLES["arcade-machine"];
+  return undefined;
+}
+
 function nearestInteractable(): { spot: Hotspot; def: { label: string; action: () => void } } | null {
   let best: { spot: Hotspot; def: { label: string; action: () => void } } | null = null;
   let bestD = INTERACT_RANGE;
   for (const spot of hotspots) {
-    const def = INTERACTABLES[spot.name];
+    const def = interactableDef(spot.name);
     if (!def) continue;
     const d = Math.max(Math.abs(player.x - spot.x), Math.abs(player.y - spot.y));
     if (d <= bestD) { bestD = d; best = { spot, def }; }
@@ -812,7 +824,7 @@ async function buildWorld() {
 
   // Hotspot markers for everything the game knows how to interact with
   for (const o of world.objects) {
-    if (!INTERACTABLES[o.name]) continue;
+    if (!interactableDef(o.name)) continue;
     // anchor hotspots at the bottom of the object's cell (x as-authored)
     const hx = o.x;
     const hy = o.y + (o.height || 0);
@@ -984,8 +996,38 @@ window.addEventListener("keyup", (e) => {
 
 function overlaysDown(): boolean {
   return modal.classList.contains("hidden") && authOverlay.classList.contains("hidden")
-    && !computerOpen && !whiteboardOpen && !arcadeOpen && !dialogueOpen;
+    && !computerOpen && !whiteboardOpen && !arcadeOpen && !dialogueOpen && !welcomeOpen;
 }
+
+// ---------- first-visit welcome ----------
+// One-time orientation popup: shows the first time an agent lands in
+// HQ (after the world is ready and any login is done), then never
+// again on this browser.
+let worldReady = false;
+let welcomeOpen = false;
+let welcomeSeen = localStorage.getItem("serpent_welcome_v1") === "1";
+
+function maybeShowWelcome() {
+  if (welcomeSeen || welcomeOpen || !worldReady) return;
+  // if the auth screen is up, wait until the agent has actually signed in
+  if (supabase && !authOverlay.classList.contains("hidden")) return;
+  welcomeOpen = true;
+  for (const kk of Object.keys(keys)) keys[kk] = false;
+  welcomeEl.classList.remove("hidden");
+}
+
+welcomeOk.addEventListener("click", () => {
+  welcomeSeen = true;
+  welcomeOpen = false;
+  localStorage.setItem("serpent_welcome_v1", "1");
+  welcomeEl.classList.add("hidden");
+});
+window.addEventListener("keydown", (e) => {
+  if (welcomeOpen && (e.key === "Enter" || e.key === "Escape")) {
+    e.preventDefault();
+    welcomeOk.click();
+  }
+});
 
 let contracts: Contract[] = [];
 const devAnswers: Record<string, string> = {};
@@ -1062,6 +1104,7 @@ async function onSignedIn() {
   }
   scoreEl.textContent = score + " pts";
   renderList();
+  maybeShowWelcome(); // signed in: show orientation if this is the first visit
 }
 
 codenameSave.addEventListener("click", async () => {
@@ -1258,6 +1301,12 @@ async function loadDevAnswers() {
 scoreEl.textContent = "0 pts";
 agentEl.textContent = "Agent K";
 buildWorld()
+  .then(() => {
+    // world rendered: drop the loading screen, maybe greet the agent
+    worldReady = true;
+    loadingEl.classList.add("hidden");
+    maybeShowWelcome();
+  })
   .then(() => loadContracts())
   .then(loadDevAnswers)
   .then(initAuth)

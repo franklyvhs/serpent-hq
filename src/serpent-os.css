@@ -861,3 +861,129 @@ table.scores tr.me td { background: #ffffcc; }
   border-color: #000 #fff #fff #000;
   box-shadow: inset 1px 1px 0 #808080;
 }
+
+/* ============================================================
+   LOADING OVERLAY (until the world has rendered)
+   ============================================================ */
+#loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: #050810;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#loading-card {
+  text-align: center;
+  color: var(--neon, #22d3ee);
+  font-family: "MS Sans Serif", "Pixelated MS Sans", Tahoma, Geneva, Verdana, sans-serif;
+}
+#loading-title {
+  font-size: 22px;
+  letter-spacing: 6px;
+  margin: 0 0 18px;
+  color: #fff;
+  text-shadow: 0 0 12px var(--neon-dim, rgba(34, 211, 238, 0.25));
+}
+#loading-snake {
+  width: 180px;
+  height: 12px;
+  margin: 0 auto 16px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  background: rgba(34, 211, 238, 0.05);
+}
+#loading-snake::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background: var(--neon, #22d3ee);
+  box-shadow: 0 0 8px var(--neon, #22d3ee);
+  animation: snake-run 1.4s linear infinite;
+}
+@keyframes snake-run {
+  0%   { left: -12px; }
+  100% { left: 188px; }
+}
+#loading-text {
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin: 0;
+}
+.blink { animation: blink-cursor 1s steps(1) infinite; }
+@keyframes blink-cursor { 50% { opacity: 0; } }
+
+/* ============================================================
+   WELCOME POPUP (first visit after login)
+   ============================================================ */
+#welcome-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 600;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#welcome-overlay.hidden { display: none; }
+#welcome-card {
+  width: min(440px, 92vw);
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #fff #000 #000 #fff;
+  box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #808080, 4px 4px 0 rgba(0, 0, 0, 0.45);
+  font-family: "MS Sans Serif", "Pixelated MS Sans", Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 13px;
+  color: #000;
+  user-select: none;
+}
+#welcome-card .wo-head {
+  background: #000080;
+  color: #fff;
+  font-weight: bold;
+  padding: 3px 8px;
+  letter-spacing: 1px;
+}
+#welcome-card .wo-body {
+  background: #fff;
+  margin: 8px;
+  padding: 10px 12px;
+  border: 2px solid;
+  border-color: #808080 #fff #fff #808080;
+  line-height: 1.5;
+}
+#welcome-card .wo-intro { margin: 0 0 8px; }
+#welcome-card .wo-body ul { margin: 0; padding-left: 18px; }
+#welcome-card .wo-body li { margin-bottom: 7px; }
+#welcome-card .wo-foot {
+  margin: 8px 0 0;
+  font-size: 11px;
+  color: #404040;
+  border-top: 1px solid #d0d0d0;
+  padding-top: 7px;
+}
+#welcome-card .wo-actions {
+  padding: 0 8px 8px;
+  display: flex;
+  justify-content: flex-end;
+}
+#welcome-ok {
+  font-family: inherit;
+  font-size: 12px;
+  padding: 4px 16px;
+  background: #c0c0c0;
+  color: #000;
+  border: 2px solid;
+  border-color: #fff #000 #000 #fff;
+  box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #808080;
+  cursor: pointer;
+}
+#welcome-ok:active {
+  border-color: #000 #fff #fff #000;
+  box-shadow: inset 1px 1px 0 #808080;
+}
