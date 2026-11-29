@@ -786,8 +786,12 @@ function solidAt(px: number, py: number): boolean {
   if (tx < 0 || ty < 0 || tx >= world.mapW || ty >= world.mapH) return true;
   const v = world.solid[ty * world.mapW + tx];
   if (v === 1) return true; // fully solid (Collision layer)
-  // half-solid (Collision Low): only the cell's bottom half blocks
-  if (v === 2) return py - ty * world.tile >= world.tile / 2;
+  // half-solid (Collision Low): only the cell's TOP half blocks.
+  // The walkable bottom half is the floor in front of the furniture:
+  // the player can stand there (drawn behind the chair tile) but can
+  // never step onto the seat, and there is no sideways sliver
+  // between this cell and a full solid cell above it.
+  if (v === 2) return py - ty * world.tile < world.tile / 2;
   return false;
 }
 
