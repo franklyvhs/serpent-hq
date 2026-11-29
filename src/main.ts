@@ -784,7 +784,11 @@ function solidAt(px: number, py: number): boolean {
   const tx = Math.floor(px / world.tile);
   const ty = Math.floor(py / world.tile);
   if (tx < 0 || ty < 0 || tx >= world.mapW || ty >= world.mapH) return true;
-  return world.solid[ty * world.mapW + tx] === 1;
+  const v = world.solid[ty * world.mapW + tx];
+  if (v === 1) return true; // fully solid (Collision layer)
+  // half-solid (Collision Low): only the cell's bottom half blocks
+  if (v === 2) return py - ty * world.tile >= world.tile / 2;
+  return false;
 }
 
 // The player's feet are a point, but the sprite is ~16px wide: without

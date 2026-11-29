@@ -250,19 +250,31 @@ export async function loadTiled(k: any, mapUrl: string): Promise<TiledWorld> {
           `Map layer "${layer.name}" has ${layer.data.length} tiles, expected ${mapW * mapH} (${mapW}x${mapH})`
         );
       }
-      // SOLIDITY: the Collision layer is the only source of solid
+      // SOLIDITY: the "Collision" layer is the only source of solid
       // cells. It is never rendered. No automatic collision anywhere.
+      //   value 1 (painted on "Collision")    = the full cell blocks
+      //   value 2 (painted on "Collision Low") = only the cell's
+      //     BOTTOM half blocks (chairs, low furniture): a player can
+      //     step into the top half and be drawn behind it, but can
+      //     never sink into the seat.
       if (layer.name === "Collision") {
         for (let i = 0; i < layer.data.length && i < solid.length; i++) {
           if (layer.data[i] > 0) solid[i] = 1;
         }
         continue;
       }
+      if (layer.name === "Collision Low") {
+        for (let i = 0; i < layer.data.length && i < solid.length; i++) {
+          if (solid[i] !== 1 && (layer.data[i] & 0x1fffffff) > 0) solid[i] = 2;
+        }
+        continue; // never rendered either
+      }
       // "Overhead" (door art, by convention) renders even when the
       // layer is unchecked in Tiled: hiding it there is a painting aid,
       // not an export intent. It kept shipping invisible by accident.
       const renderAnyway =
-        layer.name === "Overhead" || layer.name === "Doors" || layer.name === "DoorsOpen";
+        layer.name === "Overhead" || layer.name === "Doors" || layer.name === "DoorsOpen" ||
+        layer.name === "Wall Art";
       if (!layer.visible && !renderAnyway) continue;
       for (let y = 0; y < mapH; y++) {
         for (let x = 0; x < mapW; x++) {
@@ -320,7 +332,11 @@ export async function loadTiled(k: any, mapUrl: string): Promise<TiledWorld> {
           // at z = the tile's bottom edge. The renderer z-sorts these
           // against characters (whose z is their feet position): north
           // of furniture = behind it, south = in front of it.
-          comps.push(k.z((y + 1) * tile));
+          // EXCEPTION: "Wall Art" hangs from the TOP of its cell
+          // (boards, signs, posters on walls): a player walking in the
+          // cell below/beneath it draws over the art, never behind it.
+          const tileZ = layer.name === "Wall Art" ? y * tile : (y + 1) * tile;
+          comps.push(k.z(tileZ));
           switch (flags) {
             case 1: comps.push(k.scale(-1, 1)); break;               // H
             case 2: comps.push(k.scale(1, -1)); break;               // V
