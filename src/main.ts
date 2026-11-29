@@ -585,8 +585,8 @@ function initDoors() {
         for (let dx = 0; dx < aw; dx++) own(t.tx + dx, t.ty - dy);
       }
     };
-    const closedTiles = doorTiles.filter((t) => inRegion(t)).map((t) => ({ obj: t.obj }));
-    const openTiles = openTiles.filter((t) => inRegion(t)).map((t) => ({ obj: t.obj }));
+    const ownedClosedTiles = doorTiles.filter((t) => inRegion(t)).map((t) => ({ obj: t.obj }));
+    const ownedOpenTiles = openTiles.filter((t) => inRegion(t)).map((t) => ({ obj: t.obj }));
     for (const t of doorTiles) if (inRegion(t)) ownArt(t);
     for (const t of openTiles) if (inRegion(t)) ownArt(t);
     // animated tiles inside the region become part of this door: they
@@ -621,8 +621,8 @@ function initDoors() {
       name: o.name,
       x: o.x, y: o.y, w, h,
       cells,
-      closedTiles,
-      openTiles,
+      closedTiles: ownedClosedTiles,
+      openTiles: ownedOpenTiles,
       animTiles,
       open: false,
     });
