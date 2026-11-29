@@ -258,14 +258,12 @@ export async function loadTiled(k: any, mapUrl: string): Promise<TiledWorld> {
         }
         continue;
       }
-      // The doors' animated art lives on "Overhead": if that layer is
-      // unchecked in Tiled the doors vanish with no other clue.
-      if (!layer.visible && layer.name === "Overhead") {
-        console.warn(
-          'Tiled layer "Overhead" is hidden: all door art lives there and will be invisible. Re-enable it in Tiled.'
-        );
-      }
-      if (!layer.visible) continue;
+      // "Overhead" (door art, by convention) renders even when the
+      // layer is unchecked in Tiled: hiding it there is a painting aid,
+      // not an export intent. It kept shipping invisible by accident.
+      const renderAnyway =
+        layer.name === "Overhead" || layer.name === "Doors" || layer.name === "DoorsOpen";
+      if (!layer.visible && !renderAnyway) continue;
       for (let y = 0; y < mapH; y++) {
         for (let x = 0; x < mapW; x++) {
           // Tiled packs flip/rotate flags into the top 3 bits of

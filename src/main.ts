@@ -61,6 +61,7 @@ const k = kaplay({
 });
 
 const PLAYER_SPEED = 80; // px per second (16px tiles)
+const PLAYER_HALF_W = 6; // collision box half-width at foot level
 const INTERACT_RANGE = 22; // px
 const AUTO_CLOSE_DIST = 40; // px: open doors auto-close once the player is this far from the doorway
 
@@ -786,6 +787,18 @@ function solidAt(px: number, py: number): boolean {
   return world.solid[ty * world.mapW + tx] === 1;
 }
 
+// The player's feet are a point, but the sprite is ~16px wide: without
+// a small box, walking at a wall/door frame SIDEWAYS lets the body
+// visually sink half a tile into the wall art. Test a thin box at
+// foot level so the whole sprite stays out of solid cells.
+function playerSolidAt(px: number, py: number): boolean {
+  return (
+    solidAt(px, py) ||
+    solidAt(px - PLAYER_HALF_W, py) ||
+    solidAt(px + PLAYER_HALF_W, py)
+  );
+}
+
 async function buildWorld() {
   world = await loadTiled(k, "/assets/maps/hq.json");
   player.x = world.spawn.x;
@@ -852,8 +865,8 @@ async function buildWorld() {
     const dy = (keys["arrowdown"] || keys["s"] ? 1 : 0) - (keys["arrowup"] || keys["w"] ? 1 : 0);
     const nx = player.x + dx * PLAYER_SPEED * dt;
     const ny = player.y + dy * PLAYER_SPEED * dt;
-    if (dx && !solidAt(nx, player.y)) player.x = nx;
-    if (dy && !solidAt(player.x, ny)) player.y = ny;
+    if (dx && !playerSolidAt(nx, player.y)) player.x = nx;
+    if (dy && !playerSolidAt(player.x, ny)) player.y = ny;
     playerObj.pos.x = player.x;
     playerObj.pos.y = player.y;
     playerObj.z = player.y; // feet depth: behind Overhead tiles north of us
