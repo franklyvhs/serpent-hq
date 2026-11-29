@@ -581,6 +581,13 @@ function initDoors() {
       animTiles,
       open: false,
     });
+    // a door region without any art is a trap to debug: say so early
+    const d = doors[doors.length - 1];
+    if (!d.closedTiles.length && !d.openTiles.length && !d.animTiles.length) {
+      console.warn(
+        'Door "' + o.name + '" has no art: its region contains no "Doors"/"DoorsOpen" tiles and no animated door tile. Paint the door animation inside the door rectangle (and check the Overhead layer is visible in Tiled).'
+      );
+    }
   }
 }
 

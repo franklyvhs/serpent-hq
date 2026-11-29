@@ -262,6 +262,13 @@ export async function loadTiled(k: any, mapUrl: string): Promise<TiledWorld> {
           }
         }
       }
+      // The doors' animated art lives on "Overhead": if that layer is
+      // unchecked in Tiled the doors vanish with no other clue.
+      if (!layer.visible && layer.name === "Overhead") {
+        console.warn(
+          'Tiled layer "Overhead" is hidden: all door art lives there and will be invisible. Re-enable it in Tiled.'
+        );
+      }
       if (!layer.visible) continue;
       for (let y = 0; y < mapH; y++) {
         for (let x = 0; x < mapW; x++) {
