@@ -252,31 +252,22 @@ export async function loadTiled(k: any, mapUrl: string): Promise<TiledWorld> {
       }
       // SOLIDITY: the "Collision" layer is the only source of solid
       // cells. It is never rendered. No automatic collision anywhere.
-      //   value 1 (painted on "Collision")    = the full cell blocks
-      //   value 2 (painted on "Collision Low") = only the cell's
-      //     TOP half blocks (chairs, low furniture): the walkable
-      //     bottom half is the floor in front of the furniture, so
-      //     the player can stand snug against it (drawn behind it)
-      //     but can never step onto the seat — and there is no
-      //     sideways sliver between it and a full cell above.
+      //   value 1 (painted on "Collision") = the full cell blocks
+      // "Collision Low" is a RETIRED experiment: ignored entirely
+      // (never solid, never rendered). Leftover paint there is
+      // harmless; the layer can be deleted from the map.
       if (layer.name === "Collision") {
         for (let i = 0; i < layer.data.length && i < solid.length; i++) {
           if (layer.data[i] > 0) solid[i] = 1;
         }
         continue;
       }
-      if (layer.name === "Collision Low") {
-        for (let i = 0; i < layer.data.length && i < solid.length; i++) {
-          if (solid[i] !== 1 && (layer.data[i] & 0x1fffffff) > 0) solid[i] = 2;
-        }
-        continue; // never rendered either
-      }
+      if (layer.name === "Collision Low") continue; // retired: fully ignored
       // "Overhead" (door art, by convention) renders even when the
       // layer is unchecked in Tiled: hiding it there is a painting aid,
       // not an export intent. It kept shipping invisible by accident.
       const renderAnyway =
-        layer.name === "Overhead" || layer.name === "Doors" || layer.name === "DoorsOpen" ||
-        layer.name === "Wall Art";
+        layer.name === "Overhead" || layer.name === "Doors" || layer.name === "DoorsOpen";
       if (!layer.visible && !renderAnyway) continue;
       for (let y = 0; y < mapH; y++) {
         for (let x = 0; x < mapW; x++) {
@@ -334,15 +325,7 @@ export async function loadTiled(k: any, mapUrl: string): Promise<TiledWorld> {
           // at z = the tile's bottom edge. The renderer z-sorts these
           // against characters (whose z is their feet position): north
           // of furniture = behind it, south = in front of it.
-          // EXCEPTION: "Wall Art" (boards, signs, posters on walls)
-          // draws at its cell's bottom edge +0.5: that keeps it just
-          // IN FRONT of the wall-face tile it overlaps (walls sit at
-          // the same bottom edge, the +0.5 wins the tie), so mounted
-          // art is never swallowed by the wall. The player still
-          // draws in front of the art once they step one cell south,
-          // and the art's bottom row covers a player hugging the
-          // wall directly beneath it (no "standing on top" of it).
-          const tileZ = layer.name === "Wall Art" ? (y + 1) * tile + 0.5 : (y + 1) * tile;
+          const tileZ = (y + 1) * tile;
           comps.push(k.z(tileZ));
           switch (flags) {
             case 1: comps.push(k.scale(-1, 1)); break;               // H
