@@ -136,6 +136,13 @@
       '        </div>' +
       '        <div class="hintline" id="cm-hints"></div>' +
       '      </div>' +
+      '      <div class="gb us" id="cm-badge-gb" style="display:none;">' +
+      '        <span class="cap">Commendation</span>' +
+      '        <div class="gb-row">' +
+      '          <span id="cm-badge-note">Badge earned \u2014 cleared for retrieval.</span>' +
+      '          <button class="btn" id="cm-badge-btn" style="margin-left:auto;">\u2B07 Download Badge</button>' +
+      '        </div>' +
+      '      </div>' +
       '    </div>' +
       '  </div>' +
       '</div>' +
@@ -452,7 +459,45 @@
     $("#cm-msg").className = "login-msg";
     $("#cm-submit").disabled = solved;
     $("#cm-ans").disabled = solved;
+    var bgb = $("#cm-badge-gb");
+    if (bgb) {
+      bgb.style.display = solved ? "" : "none";
+      var bb = $("#cm-badge-btn");
+      var bn = $("#cm-badge-note");
+      if (bb) {
+        bb.disabled = false;
+        if (bn) bn.textContent = "Badge earned \u2014 cleared for retrieval.";
+        bb.onclick = function () { downloadBadge(c, bn); };
+      }
+    }
     updateHintsUI(c);
+  }
+
+  // Badge download: one static PNG per contract at
+  // /assets/badges/<slug>.png. Only offered on SOLVED contracts; the
+  // art is a plain public file (fun collectible, not DRM \u2014 same
+  // stance as the arcade high scores).
+  function downloadBadge(c, noteEl) {
+    var url = "assets/badges/" + encodeURIComponent(c.slug) + ".png";
+    fetch(url)
+      .then(function (r) {
+        if (!r.ok) throw new Error("missing");
+        return r.blob();
+      })
+      .then(function (blob) {
+        var u = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = u;
+        a.download = "serpent-badge-" + c.slug + ".png";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(u); }, 5000);
+        if (noteEl) noteEl.textContent = "Badge retrieval confirmed. Check your downloads, Agent.";
+      })
+      .catch(function () {
+        if (noteEl) noteEl.textContent = "Badge art not on file for '" + c.slug + "' \u2014 Personnel is slacking.";
+      });
   }
 
   function updateHintsUI(c) {
