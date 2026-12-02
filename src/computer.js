@@ -513,11 +513,12 @@
   }
 
   // Badge download: one static PNG per contract at
-  // /assets/badges/<slug>.png. Only offered on SOLVED contracts; the
+  // /assets/badges/badge-<slug>.png (Frank's badge naming convention,
+  // matching the pCloud source files). Only offered on SOLVED contracts; the
   // art is a plain public file (fun collectible, not DRM \u2014 same
   // stance as the arcade high scores).
   function downloadBadge(c, noteEl) {
-    var url = "assets/badges/" + encodeURIComponent(c.slug) + ".png";
+    var url = "assets/badges/badge-" + encodeURIComponent(c.slug) + ".png";
     fetch(url)
       .then(function (r) {
         if (!r.ok) throw new Error("missing");
