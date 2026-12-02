@@ -64,10 +64,18 @@ const k = kaplay({
   // camera zoom with crisp:true the upscaled pixels look the same,
   // so this is a free 4x frame-cost cut on Retina screens.
   // Set localStorage serpent_hd=1 to force full device pixel ratio.
+  // A/B toggles via URL params (devtools-free testing on the MacBook):
+  //   ?hd=1        -> full Retina DPR (also localStorage serpent_hd=1)
+  //   ?smoothcam=1 -> sub-pixel camera (skip the world-pixel snapping)
+  //   ?dpr=N       -> render at a specific device pixel ratio
   pixelDensity:
     ((): number => {
       try {
+        const q = new URLSearchParams(location.search);
         if (localStorage.getItem("serpent_hd") === "1") return window.devicePixelRatio || 1;
+        if (q.get("hd") === "1") return window.devicePixelRatio || 1;
+        const dpr = parseFloat(q.get("dpr") || "");
+        if (Number.isFinite(dpr) && dpr >= 0.5) return dpr;
       } catch {}
       return 1;
     })(),
@@ -828,9 +836,20 @@ function updateCamera() {
     : Math.min(Math.max(player.x, viewW / 2), mapPxW - viewW / 2);
   let cy = viewH >= mapPxH ? mapPxH / 2
     : Math.min(Math.max(player.y, viewH / 2), mapPxH - viewH / 2);
-  // round to the world-pixel grid so there is no shimmer while walking
-  cx = Math.round(cx * camZoom) / camZoom;
-  cy = Math.round(cy * camZoom) / camZoom;
+  // round to the world-pixel grid so there is no shimmer while walking —
+  // unless ?smoothcam=1 (or localStorage serpent_smoothcam=1): sub-pixel
+  // camera makes panning perfectly smooth (no pixel-stepping), at the cost
+  // of a little pixel shimmer. A/B toggle for the Chromium-on-macOS feel.
+  let smoothCam = false;
+  try {
+    smoothCam =
+      localStorage.getItem("serpent_smoothcam") === "1" ||
+      new URLSearchParams(location.search).get("smoothcam") === "1";
+  } catch {}
+  if (!smoothCam) {
+    cx = Math.round(cx * camZoom) / camZoom;
+    cy = Math.round(cy * camZoom) / camZoom;
+  }
   k.camPos(cx, cy);
 }
 
