@@ -49,6 +49,29 @@ const welcomeOk = document.getElementById("welcome-ok") as HTMLButtonElement;
 // ---------- kaplay ----------
 // The canvas fills the browser window (see index.html); cover-crop
 // camera below keeps the map covering the whole screen.
+
+// Chromium-on-macOS present-path tuning (Frank's MacBook lag hunt, Dec 2):
+// kaplay creates the WebGL context with alpha:true (forces Chromium to
+// composite the canvas as a transparent layer over the page) and
+// preserveDrawingBuffer:true (forces an extra full-frame drawing-buffer
+// preserve/copy every frame). We paint a fully opaque background every
+// frame, so alpha:false is visually identical and lets Chromium take the
+// cheaper opaque-canvas present path, and preserveDrawingBuffer:false
+// drops the per-frame copy (k.screenshot is never used; the toDataURL
+// calls in tiled.ts are on 2D bake canvases, unaffected).
+// ?gllegacy=1 restores kaplay's stock context attributes.
+try {
+  const glLegacy = new URLSearchParams(location.search).get("gllegacy") === "1";
+  const origGetContext = canvas.getContext.bind(canvas);
+  const patchedGetContext: typeof canvas.getContext = (type, attrs) => {
+    if (typeof type === "string" && type.startsWith("webgl")) {
+      return origGetContext(type, glLegacy ? attrs : { ...attrs, alpha: false, preserveDrawingBuffer: false });
+    }
+    return origGetContext(type, attrs);
+  };
+  canvas.getContext = patchedGetContext;
+} catch {}
+
 const k = kaplay({
   // No fixed width/height: the canvas fills the browser window and
   // KAPLAY keeps the render resolution in sync on resize (onResize).
