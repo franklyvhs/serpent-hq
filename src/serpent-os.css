@@ -356,7 +356,7 @@
 }
 
 /* ---------- contract manager ---------- */
-#cmwin { left: 30px; top: 16px; width: min(920px, calc(100vw - 60px)); height: min(660px, calc(100vh - 80px)); }
+#cmwin { left: 30px; top: 12px; width: min(920px, calc(100vw - 60px)); height: min(740px, calc(100vh - 40px)); }
 .cm-split { display: flex; gap: 6px; margin-top: 6px; flex: 1; overflow: hidden; }
 .cm-list {
   width: 190px;
