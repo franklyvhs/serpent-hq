@@ -443,13 +443,14 @@
       var solved = g ? g.isSolved(c.slug) : false;
       if (solved) solvedCount++;
       // Medal for solved contracts (from local hint count, same stance as
-      // arcade scores: not anti-cheat). Emoji + label from the medal tier.
+      // arcade scores: not anti-cheat). Shown on its own row in the list.
       var medal = solved ? medalOf(c) : null;
       var MEDAL_SHORT = { gold: "\u{1F947} GOLD", silver: "\u{1F948} SILVER", bronze: "\u{1F949} BRONZE", none: "\u2715 NO MEDAL" };
-      var medalHtml = medal ? " <span class='st " + medal.cls + "'>" + MEDAL_SHORT[medal.cls] + "</span>" : "";
       var d = el("div", "cm-item" + (i === sel ? " sel" : "") + (solved ? " done" : ""),
-        "<b>" + esc(c.slug) + "</b> <span class='st'>" + (solved ? "SOLVED" + medalHtml : esc(c.difficulty)) + "</span><br>" +
-        esc(c.emoji + " " + c.title));
+        "<div class='ci-top'><b>" + esc(c.slug) + "</b><span class='st'>" + (solved ? "SOLVED" : esc(c.difficulty)) + "</span></div>" +
+        "<div class='ci-sub'><span>" + esc(c.emoji + " " + c.title) + "</span>" +
+        (medal ? "<span class='st " + medal.cls + "'>" + MEDAL_SHORT[medal.cls] + "</span>" : "") +
+        "</div>");
       d.onclick = function () { sel = i; renderList(); };
       l.appendChild(d);
     });

@@ -366,9 +366,19 @@
   border-color: var(--s95-lo) var(--s95-hi) var(--s95-hi) var(--s95-lo);
   overflow-y: auto;
 }
-.cm-item { padding: 5px 6px; cursor: pointer; border-bottom: 1px dotted #ddd; }
+.cm-item { padding: 6px 8px; cursor: pointer; border-bottom: 1px dotted #ddd; }
 .cm-item.sel { background: var(--s95-navy); color: #fff; }
-.cm-item .st { float: right; font-size: 10px; }
+.cm-item .ci-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.cm-item .ci-sub { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 11px; margin-top: 2px; }
+.cm-item .st { font-size: 10px; flex: none; }
+.cm-item .st.gold { color: #a67c00; }
+.cm-item .st.silver { color: #606060; }
+.cm-item .st.bronze { color: #8c5a2b; }
+.cm-item .st.none { color: #7a5c00; }
+.cm-item.sel .st.gold { color: #ffd700; }
+.cm-item.sel .st.silver { color: #d8d8d8; }
+.cm-item.sel .st.bronze { color: #e0a878; }
+.cm-item.sel .st.none { color: #d0b060; }
 .cm-item.done { color: #060; }
 .cm-item.done.sel { color: #fff; }
 .cm-detail {
