@@ -57,7 +57,20 @@ const k = kaplay({
   crisp: true,
   global: false,
   debug: false,
-  pixelDensity: window.devicePixelRatio || 1,
+  // PERF: render at DPR 1, not the device's full Retina density.
+  // Chromium on macOS (Skia Graphite era) composites WebGL canvases
+  // extremely slowly at full DPR — 4x the pixels = "beyond
+  // unplayable" on MacBooks, while Firefox flies. At our integer
+  // camera zoom with crisp:true the upscaled pixels look the same,
+  // so this is a free 4x frame-cost cut on Retina screens.
+  // Set localStorage serpent_hd=1 to force full device pixel ratio.
+  pixelDensity:
+    ((): number => {
+      try {
+        if (localStorage.getItem("serpent_hd") === "1") return window.devicePixelRatio || 1;
+      } catch {}
+      return 1;
+    })(),
 });
 
 const PLAYER_SPEED = 80; // px per second (16px tiles)
