@@ -812,6 +812,7 @@
     bringToFront(w);
     clampToViewport(w);
     window.serpentTrack && window.serpentTrack("program_opened", { program: id });
+    if (id === "scorewin") window.serpentTrack && window.serpentTrack("scoreboard_opened");
     if (id === "agentwin") fillAgentWin();
     refreshTasks();
   }
