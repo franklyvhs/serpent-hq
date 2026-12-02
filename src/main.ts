@@ -110,19 +110,31 @@ const k = kaplay({
 // resizing the browser window even 1px fixes it instantly and
 // permanently — that forces Chromium to rebuild the compositor surface
 // and kaplay to recreate its framebuffer. We reproduce that here by
-// nudging the canvas CSS size +1px and restoring it two frames later;
+// nudging the canvas CSS size +1px and restoring it shortly after;
 // kaplay polls canvas.offsetWidth per frame, so it goes through the
 // exact same surface/framebuffer rebuild path as a window resize.
-// ?nokick=1 skips this (A/B / escape hatch).
+// Chromium bug 485267832 ("WebGL canvas becomes unsmooth on macOS
+// after tab switch or opening DevTools", P2, Feb 2026) matches this
+// exactly, so we also re-kick on every tab re-visibility: the surface
+// can go stale on tab switch and this heals it automatically.
+// ?nokick=1 skips all of this (A/B / escape hatch).
 try {
   if (new URLSearchParams(location.search).get("nokick") !== "1") {
-    setTimeout(() => {
+    let kicking = false;
+    const kickSurface = () => {
+      if (kicking) return;
+      kicking = true;
       const prev = canvas.style.width;
       canvas.style.width = canvas.clientWidth + 1 + "px";
       setTimeout(() => {
         canvas.style.width = prev;
+        setTimeout(() => { kicking = false; }, 100);
       }, 50);
-    }, 400);
+    };
+    setTimeout(kickSurface, 400);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") setTimeout(kickSurface, 150);
+    });
   }
 } catch {}
 
