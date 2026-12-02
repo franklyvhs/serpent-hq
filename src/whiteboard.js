@@ -48,6 +48,7 @@
 
   function open() {
     overlay.classList.remove("hidden");
+    window.serpentTrack && window.serpentTrack("whiteboard_opened");
     window.dispatchEvent(new CustomEvent("serpent-whiteboard", { detail: { open: true } }));
   }
   function close() {

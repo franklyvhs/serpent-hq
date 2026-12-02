@@ -811,6 +811,7 @@
     initWindow(w);
     bringToFront(w);
     clampToViewport(w);
+    window.serpentTrack && window.serpentTrack("program_opened", { program: id });
     if (id === "agentwin") fillAgentWin();
     refreshTasks();
   }
