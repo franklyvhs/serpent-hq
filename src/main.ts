@@ -1156,12 +1156,12 @@ function overlaysDown(): boolean {
 }
 
 // ---------- first-visit welcome ----------
-// One-time orientation popup: shows the first time an agent lands in
-// HQ (after the world is ready and any login is done), then never
-// again on this browser.
+// Orientation popup: shows every time an agent lands in HQ (after the
+// world is ready and any login is done). Frank (Dec 2): always show —
+// it doubles as the "game has loaded" signal on the entry page.
 let worldReady = false;
 let welcomeOpen = false;
-let welcomeSeen = localStorage.getItem("serpent_welcome_v1") === "1";
+let welcomeSeen = false;
 
 function maybeShowWelcome() {
   if (welcomeSeen || welcomeOpen || !worldReady) return;
@@ -1175,7 +1175,6 @@ function maybeShowWelcome() {
 welcomeOk.addEventListener("click", () => {
   welcomeSeen = true;
   welcomeOpen = false;
-  localStorage.setItem("serpent_welcome_v1", "1");
   welcomeEl.classList.add("hidden");
 });
 window.addEventListener("keydown", (e) => {
