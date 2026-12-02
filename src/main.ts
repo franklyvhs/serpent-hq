@@ -81,6 +81,29 @@ const k = kaplay({
     })(),
 });
 
+// WORKAROUND: Chromium on macOS can latch a bad frame schedule for the
+// initial WebGL compositor surface (game renders 60fps but presents feel
+// ~1-2 frames late; Firefox on the same Mac feels snappy). Manually
+// resizing the browser window even 1px fixes it instantly and
+// permanently — that forces Chromium to rebuild the compositor surface
+// and kaplay to recreate its framebuffer. We reproduce that here by
+// nudging the canvas CSS size +1px and restoring it two frames later;
+// kaplay polls canvas.offsetWidth per frame, so it goes through the
+// exact same surface/framebuffer rebuild path as a window resize.
+// ?nokick=1 skips this (A/B / escape hatch).
+try {
+  if (new URLSearchParams(location.search).get("nokick") !== "1") {
+    setTimeout(() => {
+      const prev = canvas.style.width;
+      canvas.style.width = canvas.clientWidth + 1 + "px";
+      setTimeout(() => {
+        canvas.style.width = prev;
+      }, 50);
+    }, 400);
+  }
+} catch {}
+
+
 const PLAYER_SPEED = 80; // px per second (16px tiles)
 const PLAYER_HALF_W = 6; // collision box half-width at foot level
 const INTERACT_RANGE = 22; // px
