@@ -245,6 +245,30 @@ export async function loadTiled(k: any, mapUrl: string): Promise<TiledWorld> {
   bctx.imageSmoothingEnabled = false;
   let bakedAny = false;
 
+  // ROW STRIPS: every STATIC tile-sized tile of the non-floor layers
+  // bakes into one thin strip canvas per map row (~28 strips instead
+  // of ~900 live sprites). The depth rule survives intact: each strip
+  // sits at z = its row's bottom edge (minus a hair), exactly where
+  // its tiles used to sit, so the player still sorts between rows and
+  // live objects at the same row (door art, animated tiles) draw on
+  // top. kaplay does NOT batch draw calls: ~900 sprites = ~900 GL
+  // draws per frame, which pegs Chromium-on-macOS's GPU thread and
+  // throttles the game to ~15fps on MacBooks (verified via trace Dec
+  // 2: 16.2s GPU work in a 16s recording, JS nearly idle).
+  const strips: HTMLCanvasElement[] = [];
+  const stripCtxs: CanvasRenderingContext2D[] = [];
+  const stripAny: boolean[] = [];
+  for (let y = 0; y < mapH; y++) {
+    const cv = document.createElement("canvas");
+    cv.width = mapW * tile;
+    cv.height = tile;
+    const cx = cv.getContext("2d")!;
+    cx.imageSmoothingEnabled = false;
+    strips.push(cv);
+    stripCtxs.push(cx);
+    stripAny.push(false);
+  }
+
   for (const layer of layers) {
     if (layer.type === "tilelayer" && layer.data) {
       // A short/long array renders garbage and breaks collision silently:
@@ -320,6 +344,36 @@ export async function loadTiled(k: any, mapUrl: string): Promise<TiledWorld> {
             continue;
           }
 
+          // Tiled Tile Animation Editor data: remember tiles carrying an
+          // animation so main.ts can step their frames (duration in ms).
+          const animDef = (s.ts.tiles ?? []).find(
+            (tl) => tl.id === s.frame && tl.animation && tl.animation.length > 1
+          );
+          // ROW-STRIP BAKE: static, tile-sized, non-door tiles become
+          // pixels in this row's strip instead of live objects. Big
+          // (oversized), animated, and Doors/DoorsOpen tiles stay live
+          // (they need runtime frame swaps / hide toggles / spill
+          // across rows).
+          if (!isDoors && !isDoorsOpen && !big && !animDef) {
+            const d = gidToDrawable(gid);
+            if (d) {
+              const c2 = stripCtxs[y];
+              c2.save();
+              c2.translate(x * tile, 0);
+              if (flags === 1) { c2.scale(-1, 1); c2.translate(-tile, 0); }
+              else if (flags === 2) { c2.scale(1, -1); c2.translate(0, -tile); }
+              else if (flags === 3) { c2.scale(-1, -1); c2.translate(-tile, -tile); }
+              else if (flags === 4) { c2.rotate(Math.PI / 2); c2.scale(1, -1); }
+              else if (flags === 5) { c2.rotate(Math.PI / 2); }
+              else if (flags === 6) { c2.rotate(-Math.PI / 2); }
+              else if (flags === 7) { c2.rotate(Math.PI / 2); c2.scale(-1, 1); }
+              c2.drawImage(d.src, d.sx, d.sy, d.sw, d.sh, 0, 0, d.sw, d.sh);
+              c2.restore();
+              stripAny[y] = true;
+            }
+            continue;
+          }
+
           const comps: any[] = [
             k.pos(px, py),
             k.anchor("center"),
@@ -341,11 +395,6 @@ export async function loadTiled(k: any, mapUrl: string): Promise<TiledWorld> {
             case 7: comps.push(k.rotate(90), k.scale(-1, 1)); break; // D|H|V
           }
           const go = k.add(comps);
-          // Tiled Tile Animation Editor data: remember tiles carrying an
-          // animation so main.ts can step their frames (duration in ms).
-          const animDef = (s.ts.tiles ?? []).find(
-            (tl) => tl.id === s.frame && tl.animation && tl.animation.length > 1
-          );
           if (animDef && animDef.animation) {
             animatedTiles.push({
               obj: go,
@@ -383,6 +432,23 @@ export async function loadTiled(k: any, mapUrl: string): Promise<TiledWorld> {
       k.anchor("topleft"),
       k.sprite("hq-floor-baked"),
       k.z(-1000000),
+    ]);
+  }
+
+  // the baked row strips: one thin sprite per non-empty row, at (the
+  // row's bottom edge minus a hair) — just below any LIVE object at
+  // the same row (door art, animated tiles draw on top of the strip),
+  // and still above the previous row's strip, so the player's feet
+  // keep sorting between rows exactly like the old per-tile z did.
+  for (let y = 0; y < mapH; y++) {
+    if (!stripAny[y]) continue;
+    const name = "hq-row-" + y;
+    await k.loadSprite(name, strips[y].toDataURL("image/png"));
+    k.add([
+      k.pos(0, y * tile),
+      k.anchor("topleft"),
+      k.sprite(name),
+      k.z((y + 1) * tile - 0.001),
     ]);
   }
 
