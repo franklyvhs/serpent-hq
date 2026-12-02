@@ -66,7 +66,7 @@
     "discipline": "Internet",
     "difficulty": "Easy",
     "points": 100,
-    "brief": "Greetings, Special Agent.\n\nOur allies at the CIA need us to cover up an incident. On the 2nd of April near Broomfield, Colorado, a research craft took several animals and plants. Although no humans were taken this time, residents have made photos and possibly video of the incident.\n\nIt is imperative that we find the ORIGINAL source where this sighting was reported. The CIA wants a cleanup of all material, so bring them the exact URL where the report and photo were posted.\n\nOccurred: 4/2/2023 22:00 (entered as 04/02/2023 10:00 PM)\nReported: 4/3/2023 20:25\nPosted: 4/9/2023\nLocation: Broomfield, CO — Shape: Circle — Duration: 10 minutes\nCharacteristics: lights on the object; the object changed color.\n\nThe recovered photo is in your Materials. As always, Special Agent: the Contract is yours, if you choose to accept.",
+    "brief": "Greetings, Special Agent.\n\nWe have an urgent case on our hands for the US government. Our allies at the CIA need us to cover up an alien abduction. On the 2nd of April near Broomfield Colorado, a research craft from the Krohndahkyr took several animals and plants. Although no humans were taken this time, some residents have made photo's and possibly video of the incident.\n\nIt's imperative that we find the original source where this sighting was reported. The CIA wants a cleanup of all the material. So it's our job to go and find it for them. Your task is to find the original URL where the following report and photo were posted:\n\nOccurred: 4/2/2023 22:00\n(Entered as: 04/02/2023 10:00 PM)\n\nReported: 4/3/2023 8:25:51 PM 20:25\n\nPosted: 4/9/2023\n\nLocation: Broomfield, CO\n\nShape: Circle\n\nDuration: 10 minutes\n\nCharacteristics: There were lights on the object, The object changed color.\n\nAs always, Special Agent. The Contract is yours, if you choose to accept.",
     "hint": "The report format (Occurred/Reported/Posted, Shape, Duration) belongs to the primary US UFO sightings database.",
     "hints": [
       "The report format (Occurred/Reported/Posted, Shape, Duration) belongs to the primary US UFO sightings database. Which organization collects these?",
@@ -80,6 +80,6 @@
         "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/alien-abduction/starting-image-alien-abduction.png"
       }
     ],
-    "answerInstruction": "Full URL of the article (e.g. https://www.site.com/article.html)"
+    "answerInstruction": "Full URL of the article\n\nExample: https://www.site.com/article.html"
   }
 ]

@@ -124,6 +124,10 @@
       '        <span class="cap">Materials</span>' +
       '        <div class="gb-row" id="cm-materials"></div>' +
       '      </div>' +
+      '      <div class="gb us" id="cm-answer-gb" style="display:none;">' +
+      '        <span class="cap">Answer Instruction</span>' +
+      '        <div class="brief" id="cm-answer-instr" style="min-height:0;max-height:100px;"></div>' +
+      '      </div>' +
       '      <div class="gb us">' +
       '        <span class="cap">Submit Solution</span>' +
       '        <div class="gb-row">' +
@@ -131,7 +135,6 @@
       '          <button class="btn" id="cm-submit">Submit</button>' +
       '        </div>' +
       '        <div class="login-msg" id="cm-msg"></div>' +
-      '        <div class="hintline" id="cm-format" style="display:none;"></div>' +
       '      </div>' +
       '      <div class="gb us" id="cm-hints-gb">' +
       '        <span class="cap">Hints</span>' +
@@ -483,11 +486,12 @@
         });
       }
     }
-    // Notion import: answer format instruction above the input
-    var fmt = $("#cm-format");
-    if (fmt) {
-      fmt.style.display = c.answerInstruction ? "" : "none";
-      if (c.answerInstruction) fmt.textContent = "Answer format: " + c.answerInstruction;
+    // Notion import: Answer Instruction section under the briefing
+    // (bold caption + verbatim instruction text, line breaks preserved)
+    var ag = $("#cm-answer-gb");
+    if (ag) {
+      ag.style.display = c.answerInstruction ? "" : "none";
+      if (c.answerInstruction) $("#cm-answer-instr").textContent = c.answerInstruction;
     }
     $("#cm-ans").value = "";
     $("#cm-msg").textContent = "";
