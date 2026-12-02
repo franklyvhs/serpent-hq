@@ -407,7 +407,8 @@
   // CONTRACT MANAGER (real data via SERPENT_GAME)
   // ============================================================
   var sel = 0;
-  var hintsUsed = {}; // slug -> hints revealed (local preview; server-side later)
+  var hintsUsed = {}; // slug -> hints revealed (localStorage; server-side later)
+  try { hintsUsed = JSON.parse(localStorage.getItem("serpent_hints") || "{}") || {}; } catch (e) { hintsUsed = {}; }
 
   function contracts() {
     var g = game();
@@ -441,8 +442,13 @@
     cs.forEach(function (c, i) {
       var solved = g ? g.isSolved(c.slug) : false;
       if (solved) solvedCount++;
+      // Medal for solved contracts (from local hint count, same stance as
+      // arcade scores: not anti-cheat). Emoji + label from the medal tier.
+      var medal = solved ? medalOf(c) : null;
+      var MEDAL_SHORT = { gold: "\u{1F947} GOLD", silver: "\u{1F948} SILVER", bronze: "\u{1F949} BRONZE", none: "\u2715 NO MEDAL" };
+      var medalHtml = medal ? " <span class='st " + medal.cls + "'>" + MEDAL_SHORT[medal.cls] + "</span>" : "";
       var d = el("div", "cm-item" + (i === sel ? " sel" : "") + (solved ? " done" : ""),
-        "<b>" + esc(c.slug) + "</b> <span class='st'>" + (solved ? "SOLVED" : esc(c.difficulty)) + "</span><br>" +
+        "<b>" + esc(c.slug) + "</b> <span class='st'>" + (solved ? "SOLVED" + medalHtml : esc(c.difficulty)) + "</span><br>" +
         esc(c.emoji + " " + c.title));
       d.onclick = function () { sel = i; renderList(); };
       l.appendChild(d);
@@ -571,6 +577,7 @@
     var used = Math.min((hintsUsed[c.slug] || 0) + 1, hs.length);
     if (used === (hintsUsed[c.slug] || 0)) return;
     hintsUsed[c.slug] = used;
+    try { localStorage.setItem("serpent_hints", JSON.stringify(hintsUsed)); } catch (e) {}
     window.serpentTrack && window.serpentTrack("hint_taken", { slug: c.slug, level: used });
     $("#cm-hint-btn").disabled = used >= hs.length;
     var st = $("#cm-status");
