@@ -94,6 +94,7 @@
 
   function gameOver() {
     running = false;
+    window.serpentTrack && window.serpentTrack("arcade_game_over", { score: score });
     if (score > hi) {
       hi = score;
       localStorage.setItem("snakelor_hi", String(hi));

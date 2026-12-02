@@ -1176,6 +1176,7 @@ welcomeOk.addEventListener("click", () => {
   welcomeSeen = true;
   welcomeOpen = false;
   welcomeEl.classList.add("hidden");
+  window.serpentTrack?.("welcome_dismissed");
 });
 window.addEventListener("keydown", (e) => {
   if (welcomeOpen && (e.key === "Enter" || e.key === "Escape")) {
@@ -1242,6 +1243,7 @@ async function onSignedIn() {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return;
   userId = user.id;
+  window.serpentTrack?.("signed_in");
   // Profile (created by trigger) → codename
   const { data: profile } = await supabase
     .from("profiles").select("codename").eq("id", userId).single();
@@ -1288,6 +1290,7 @@ logoutBtn.addEventListener("click", async () => {
 // ---------- console UI ----------
 function openConsole() {
   modal.classList.remove("hidden");
+  window.serpentTrack?.("console_opened");
   showTab("contracts");
 }
 (document.getElementById("console-close") as HTMLElement).onclick = () => modal.classList.add("hidden");
@@ -1460,6 +1463,7 @@ buildWorld()
     // world rendered: drop the loading screen, maybe greet the agent
     worldReady = true;
     loadingEl.classList.add("hidden");
+    window.serpentTrack?.("game_loaded");
     maybeShowWelcome();
   })
   .then(() => loadContracts())

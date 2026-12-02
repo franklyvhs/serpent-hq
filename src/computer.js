@@ -450,6 +450,7 @@
     var c = cs[sel];
     var g = game();
     if (!c) return;
+    window.serpentTrack && window.serpentTrack("contract_viewed", { slug: c.slug });
     var solved = g ? g.isSolved(c.slug) : false;
     $("#cm-title").textContent = c.emoji + " " + c.title;
     $("#cm-tag").textContent = c.discipline + " \u00b7 " + c.difficulty + " \u00b7 " + c.points + " pts \u00b7 " + c.slug;
@@ -494,6 +495,7 @@
         a.remove();
         setTimeout(function () { URL.revokeObjectURL(u); }, 5000);
         if (noteEl) noteEl.textContent = "Badge retrieval confirmed. Check your downloads, Agent.";
+        window.serpentTrack && window.serpentTrack("badge_downloaded", { slug: c.slug });
       })
       .catch(function () {
         if (noteEl) noteEl.textContent = "Badge art not on file for '" + c.slug + "' \u2014 Personnel is slacking.";
@@ -530,6 +532,7 @@
     var used = Math.min((hintsUsed[c.slug] || 0) + 1, hs.length);
     if (used === (hintsUsed[c.slug] || 0)) return;
     hintsUsed[c.slug] = used;
+    window.serpentTrack && window.serpentTrack("hint_taken", { slug: c.slug, level: used });
     $("#cm-hint-btn").disabled = used >= hs.length;
     var st = $("#cm-status");
     if (st) st.textContent = "Hints used on " + c.slug + ": " + used + "/" + hs.length + " (server tracking: season 2)";
@@ -557,10 +560,12 @@
       if (res && res.correct) {
         msg.textContent = "CORRECT \u2014 " + c.slug + " closed. " + c.points + " pts awarded (" + medalOf(c).label + ").";
         msg.className = "login-msg ok";
+        window.serpentTrack && window.serpentTrack("contract_solved", { slug: c.slug, medal: medalOf(c).label.toLowerCase() });
         renderList();
       } else {
         msg.textContent = "Incorrect, Agent. Look again.";
         msg.className = "login-msg";
+        window.serpentTrack && window.serpentTrack("contract_attempt", { slug: c.slug });
       }
     }).catch(function () {
       $("#cm-submit").disabled = false;

@@ -7,6 +7,19 @@
   <title>SERPENT HQ — a Hacktoria game</title>
   <link rel="stylesheet" href="/src/styles.css" />
   <link rel="stylesheet" href="/src/serpent-os.css" />
+  <!-- Plausible analytics (same as the landing page). The game is a
+       single URL, so pageviews matter less than named events fired
+       via window.serpentTrack(name, props) from the game code. -->
+  <script defer data-domain="play.hacktoria.com" src="https://plausible.io/js/script.js"></script>
+  <script>
+    // Global analytics helper: no-op until/unless Plausible is loaded.
+    // Never send PII (no emails, no codenames) — slugs and scores only.
+    window.serpentTrack = function (name, props) {
+      try {
+        if (window.plausible) window.plausible(name, props ? { props: props } : undefined);
+      } catch (e) {}
+    };
+  </script>
 </head>
 <body>
   <div id="game-wrap">
