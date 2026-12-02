@@ -1,0 +1,85 @@
+[
+  {
+    "slug": "ghost-domain",
+    "emoji": "🌐",
+    "title": "The Ghost Domain",
+    "discipline": "Internet",
+    "difficulty": "Easy",
+    "points": 100,
+    "brief": "A SERPENT informant received an email from 'collector@hacktoria.com' but suspects it's not really us. Check the public WHOIS record of hacktoria.com. Reply with the registration year.",
+    "hint": "Any public WHOIS service will show the creation date."
+  },
+  {
+    "slug": "impostor-handler",
+    "emoji": "🥸",
+    "title": "The Impostor Handler",
+    "discipline": "Social",
+    "difficulty": "Easy",
+    "points": 150,
+    "brief": "Someone is impersonating Klumgongyn, our alien liaison. The real Klumgongyn always names his home planet when he signs a message. Which planet is that?",
+    "hint": "Consult the SERPENT lore briefing."
+  },
+  {
+    "slug": "rack-radiation",
+    "emoji": "💾",
+    "title": "Rack Radiation",
+    "discipline": "Data",
+    "difficulty": "Medium",
+    "points": 250,
+    "brief": "The server rack in the lab is blinking a warning pattern. The failing unit's serial starts with the same letters as our agency acronym. What are the first three letters of 'Special Espionage Reconnaissance Protection Enforcement Neutralization Taskforce'?",
+    "hint": "Take the first letter of each main word."
+  },
+  {
+    "slug": "ghost-ship",
+    "emoji": "🚢",
+    "title": "Ghost Ship of the Gulf",
+    "discipline": "Maritime",
+    "difficulty": "Hard",
+    "points": 400,
+    "brief": "A cargo vessel went dark in the Baltic after leaving a Finnish port. Using public AIS history sites, determine how many digits a full IMO number has.",
+    "hint": "IMO numbers are a 7-digit identifier."
+  },
+  {
+    "slug": "forensic-first-contact",
+    "emoji": "🔎",
+    "title": "Forensic First Contact",
+    "discipline": "Forensics",
+    "difficulty": "Medium",
+    "points": 250,
+    "brief": "A photograph recovered from a suspect's post shows the sun setting over open water. If genuine, the camera was facing roughly which cardinal direction in the evening? (north/south/east/west)",
+    "hint": "The sun sets in the west everywhere on Earth."
+  },
+  {
+    "slug": "serpents-cipher",
+    "emoji": "🧩",
+    "title": "The Serpent's Cipher",
+    "discipline": "Logic",
+    "difficulty": "Easy",
+    "points": 100,
+    "brief": "The door keypad at HQ blinks at you. The passcode is the number of letters in the name of SERPENT's alien liaison. How many letters are in 'Klumgongyn'?",
+    "hint": "Count carefully: K-l-u-m-g-o-n-g-y-n."
+  },
+  {
+    "slug": "alien-abduction",
+    "emoji": "🛸",
+    "title": "Alien Abduction",
+    "discipline": "Internet",
+    "difficulty": "Easy",
+    "points": 100,
+    "brief": "Greetings, Special Agent.\n\nOur allies at the CIA need us to cover up an incident. On the 2nd of April near Broomfield, Colorado, a research craft took several animals and plants. Although no humans were taken this time, residents have made photos and possibly video of the incident.\n\nIt is imperative that we find the ORIGINAL source where this sighting was reported. The CIA wants a cleanup of all material, so bring them the exact URL where the report and photo were posted.\n\nOccurred: 4/2/2023 22:00 (entered as 04/02/2023 10:00 PM)\nReported: 4/3/2023 20:25\nPosted: 4/9/2023\nLocation: Broomfield, CO — Shape: Circle — Duration: 10 minutes\nCharacteristics: lights on the object; the object changed color.\n\nThe recovered photo is in your Materials. As always, Special Agent: the Contract is yours, if you choose to accept.",
+    "hint": "The report format (Occurred/Reported/Posted, Shape, Duration) belongs to the primary US UFO sightings database.",
+    "hints": [
+      "The report format (Occurred/Reported/Posted, Shape, Duration) belongs to the primary US UFO sightings database. Which organization collects these?",
+      "Head to the National UFO Reporting Center database and browse sightings reported around early April 2023 in Colorado.",
+      "Find the Broomfield, CO entry for 4/2/2023 22:00, Shape: Circle — the detail page URL ends with a numeric sighting ID."
+    ],
+    "materials": [
+      {
+        "name": "starting-image-alien-abduction.png",
+        "label": "STARTING IMAGE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/alien-abduction/starting-image-alien-abduction.png"
+      }
+    ],
+    "answerInstruction": "Full URL of the article (e.g. https://www.site.com/article.html)"
+  }
+]

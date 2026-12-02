@@ -120,6 +120,10 @@
       '      <h3 id="cm-title"></h3>' +
       '      <div class="tagline" id="cm-tag"></div>' +
       '      <div class="brief" id="cm-brief"></div>' +
+      '      <div class="gb us" id="cm-materials-gb" style="display:none;">' +
+      '        <span class="cap">Materials</span>' +
+      '        <div class="gb-row" id="cm-materials"></div>' +
+      '      </div>' +
       '      <div class="gb us">' +
       '        <span class="cap">Submit Solution</span>' +
       '        <div class="gb-row">' +
@@ -127,6 +131,7 @@
       '          <button class="btn" id="cm-submit">Submit</button>' +
       '        </div>' +
       '        <div class="login-msg" id="cm-msg"></div>' +
+      '        <div class="hintline" id="cm-format" style="display:none;"></div>' +
       '      </div>' +
       '      <div class="gb us" id="cm-hints-gb">' +
       '        <span class="cap">Hints</span>' +
@@ -456,6 +461,34 @@
     $("#cm-title").textContent = c.emoji + " " + c.title;
     $("#cm-tag").textContent = c.discipline + " \u00b7 " + c.difficulty + " \u00b7 " + c.points + " pts \u00b7 " + c.slug;
     $("#cm-brief").textContent = (solved ? "*** SOLVED \u2014 no further submissions accepted ***\n\n" : "") + c.brief;
+    // Notion import: downloadable starting materials (e.g. pCloud links)
+    var mg = $("#cm-materials-gb");
+    if (mg) {
+      var mats = (c.materials && c.materials.length) ? c.materials : null;
+      mg.style.display = mats ? "" : "none";
+      if (mats) {
+        var mBox = $("#cm-materials");
+        mBox.innerHTML = "";
+        mats.forEach(function (m) {
+          var a = el("a", "btn", esc(m.label || m.name || "DOWNLOAD"));
+          a.href = m.url;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.style.textDecoration = "none";
+          mBox.appendChild(a);
+          var note = el("span", "", "");
+          note.style.cssText = "font-size:11px;opacity:.8;align-self:center;";
+          note.textContent = m.name || "";
+          mBox.appendChild(note);
+        });
+      }
+    }
+    // Notion import: answer format instruction above the input
+    var fmt = $("#cm-format");
+    if (fmt) {
+      fmt.style.display = c.answerInstruction ? "" : "none";
+      if (c.answerInstruction) fmt.textContent = "Answer format: " + c.answerInstruction;
+    }
     $("#cm-ans").value = "";
     $("#cm-msg").textContent = "";
     $("#cm-msg").className = "login-msg";

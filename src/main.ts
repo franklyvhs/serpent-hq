@@ -20,6 +20,12 @@ interface Contract {
   points: number;
   brief: string;
   hint: string;
+  /** Notion import: up to 3 progressive hints (falls back to `hint`) */
+  hints?: string[];
+  /** Notion import: downloadable starting materials (pCloud links) */
+  materials?: { name: string; label?: string; url: string }[];
+  /** Notion import: how the answer should be formatted, shown above the input */
+  answerInstruction?: string;
 }
 
 // ---------- DOM ----------
