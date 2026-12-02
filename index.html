@@ -12,13 +12,32 @@
        via window.serpentTrack(name, props) from the game code. -->
   <script defer data-domain="play.hacktoria.com" src="https://plausible.io/js/script.js"></script>
   <script>
-    // Global analytics helper: no-op until/unless Plausible is loaded.
-    // Never send PII (no emails, no codenames) — slugs and scores only.
+    // Global analytics helper: QUEUES events until the deferred Plausible
+    // script has loaded, then flushes — early events (game_loaded fires
+    // seconds after page load while plausible.js may still be in flight)
+    // are never lost. Never send PII (no emails, no codenames).
+    window.__spq = [];
+    window.serpentTrackFlush = function () {
+      if (!window.plausible || !window.__spq.length) return;
+      var q = window.__spq;
+      window.__spq = [];
+      for (var i = 0; i < q.length; i++) {
+        try {
+          window.plausible(q[i][0], q[i][1] ? { props: q[i][1] } : undefined);
+        } catch (e) {}
+      }
+    };
     window.serpentTrack = function (name, props) {
       try {
-        if (window.plausible) window.plausible(name, props ? { props: props } : undefined);
+        window.__spq.push([name, props]);
+        window.serpentTrackFlush();
       } catch (e) {}
     };
+    // retry until the deferred script is live (max ~30s)
+    (function spWait(n) {
+      window.serpentTrackFlush();
+      if (!window.plausible && n < 60) setTimeout(function () { spWait(n + 1); }, 500);
+    })(0);
   </script>
 </head>
 <body>

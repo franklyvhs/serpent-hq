@@ -195,6 +195,7 @@
     window.dispatchEvent(new CustomEvent("serpent-computer", { detail: { open: true } }));
     if (!bootPlayed) runBoot();
     else enterDesktop();
+    window.serpentTrack && window.serpentTrack("console_opened");
   }
 
   function close() {
