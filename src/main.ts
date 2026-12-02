@@ -382,6 +382,7 @@ function pickChoice(i: number) {
 function openDialogue(npc: Npc) {
   dialogueNpc = npc;
   dialogueOpen = true;
+  window.serpentTrack?.("npc_talked", { npc: npc.id });
   dlgName.textContent = npc.name;
   hideChoices();
   dlgHint.textContent = DLG_HINT_LINES;
