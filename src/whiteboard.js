@@ -1,6 +1,7 @@
 // ============================================================
 // SERPENT HQ — in-world notice board (the physical whiteboard)
-// A dry-erase board: marker-colored lines in Comic Sans, no paper
+// A dry-erase board: all-black marker lines in a handwritten
+// print-style webfont (Patrick Hand), no paper
 // notes. Edit LINES below to change the board. The notice-board map
 // object in main.ts opens this via window.WHITEBOARD.open().
 // ============================================================
@@ -8,15 +9,13 @@
   "use strict";
 
   var LINES = [
-    { marker: "#16337f", text: "New contracts drop Fridays. Verify everything. Trust no one." },
-    { marker: "#b3241d", text: "Pizza Friday is CANCELLED. You know who you are." },
-    { marker: "#b3241d", text: "The server room is NOT a phone booth. Cuts both ways, Gary." },
-    { marker: "#1d1d1b", text: "Lost: one (1) rubber spoon. Answers to \u201cSnakelor\u201d. Reward: a slightly smaller spoon." },
-    { marker: "#1f7a33", text: "Please stop feeding the printer. \u2014 K" },
-    { marker: "#b3241d", text: "Bio-scanner fixed. No more thumbs in the coin tray. (GARY.)" },
-    { marker: "#16337f", text: "How to play: read README.TXT on the computer. Mandatory." }
+    { marker: "#1d1d1b", text: "New Contract coming soon, make sure shifts are covered." },
+    { marker: "#1d1d1b", text: "Pizza Friday is CANCELLED. You know who you are." },
+    { marker: "#1d1d1b", text: "Parking must be reserved in advance, and lock your cars." },
+    { marker: "#1d1d1b", text: "Please update your holidays in the personnel file." },
+    { marker: "#1d1d1b", text: "The printer is broken again, Dmitri plz fix." },
+    { marker: "#1d1d1b", text: "Bio-scanner fixed. No more thumbs in the coin tray. — Dmitri" }
   ];
-
   var overlay = document.createElement("div");
   overlay.id = "whiteboard-overlay";
   overlay.className = "hidden";

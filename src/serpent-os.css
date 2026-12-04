@@ -619,7 +619,7 @@ table.scores tr.me td { background: #ffffcc; }
 /* ============================================================
    IN-WORLD NOTICE BOARD (physical whiteboard)
    Dry-erase board: white surface, aluminum frame, marker lines
-   in Comic Sans. Not SERPENT OS chrome.
+   in a handwritten webfont. Not SERPENT OS chrome.
    ============================================================ */
 #whiteboard-overlay {
   position: fixed;
@@ -629,7 +629,7 @@ table.scores tr.me td { background: #ffffcc; }
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: "Comic Sans MS", "Comic Sans", "Segoe Print", cursive;
+  font-family: "Patrick Hand", "Comic Sans MS", cursive;
 }
 .wb-board {
   position: relative;
@@ -650,10 +650,10 @@ table.scores tr.me td { background: #ffffcc; }
   text-align: center;
   font-size: 24px;
   font-weight: bold;
-  color: #16337f;
+  color: #1d1d1b;
   letter-spacing: 2px;
   margin-bottom: 18px;
-  border-bottom: 3px solid rgba(22, 51, 127, 0.45);
+  border-bottom: 3px solid rgba(29, 29, 27, 0.45);
   padding-bottom: 10px;
 }
 .wb-line {
