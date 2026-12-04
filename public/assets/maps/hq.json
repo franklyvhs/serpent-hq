@@ -492,8 +492,8 @@
                  "type":"point",
                  "visible":true,
                  "width":16,
-                 "x":358.666666666667,
-                 "y":323.500000000001
+                 "x":359.000000000001,
+                 "y":328.833333333334
                 }, 
                 {
                  "height":16,
@@ -564,8 +564,8 @@
                  "type":"point",
                  "visible":true,
                  "width":16,
-                 "x":552.333333333334,
-                 "y":308.166666666667
+                 "x":552.000000000001,
+                 "y":313.166666666667
                 }, 
                 {
                  "height":16,
@@ -576,8 +576,8 @@
                  "type":"point",
                  "visible":true,
                  "width":16,
-                 "x":296.000000000001,
-                 "y":323.166666666667
+                 "x":295.666666666667,
+                 "y":328.166666666667
                 }, 
                 {
                  "height":16,
@@ -1121,6 +1121,32 @@
                         }],
                  "id":0
                 }],
+         "tilewidth":16
+        }, 
+        {
+         "columns":9,
+         "firstgid":112148,
+         "image":"..\/limezu\/moderninteriors-win\/3_Animated_objects\/16x16\/spritesheets\/animated_treadmill.png",
+         "imageheight":64,
+         "imagewidth":144,
+         "margin":0,
+         "name":"animated_treadmill",
+         "spacing":0,
+         "tilecount":9,
+         "tileheight":64,
+         "tilewidth":16
+        }, 
+        {
+         "columns":9,
+         "firstgid":112157,
+         "image":"..\/limezu\/moderninteriors-win\/3_Animated_objects\/16x16\/spritesheets\/animated_treadmill.png",
+         "imageheight":64,
+         "imagewidth":144,
+         "margin":0,
+         "name":"animated_treadmill",
+         "spacing":0,
+         "tilecount":9,
+         "tileheight":64,
          "tilewidth":16
         }],
  "tilewidth":16,
