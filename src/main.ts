@@ -1496,6 +1496,19 @@ async function loadDevAnswers() {
 // ---------- boot ----------
 scoreEl.textContent = "0 pts";
 agentEl.textContent = "Agent K";
+// Loading watchdog (Dec 4): a GPU/driver wedge can freeze the load
+// forever with NO error and NO message (prompted by a player's
+// full-system crash during a load). After 25s, replace the silent
+// splash with something actionable instead of leaving agents staring
+// at "Starting SERPENT OS 95...".
+window.setTimeout(() => {
+  if (worldReady) return;
+  promptEl.textContent =
+    "HQ is taking unusually long to load. Hard-refresh (Cmd/Ctrl+Shift+R), " +
+    "try ?gllegacy=1, or another browser. If it still fails, open the " +
+    "browser console (F12) and report the red error text.";
+  promptEl.classList.remove("hidden");
+}, 25000);
 buildWorld()
   .then(() => {
     // world rendered: drop the loading screen, maybe greet the agent
@@ -1561,22 +1574,3 @@ buildWorld()
   // Arcade (src/arcade.js): persistent but NOT anti-cheat protected by design.
   submitArcadeScore: async (game: string, arcScore: number) => {
     if (!supabase || !userId) return { ok: false, error: "Sign in first, Agent." };
-    const { error } = await supabase
-      .from("arcade_scores")
-      .insert({ profile_id: userId, game, score: arcScore });
-    if (error) return { ok: false, error: error.message };
-    return { ok: true };
-  },
-  getArcadeScores: async (game: string) => {
-    if (!supabase) return [];
-    const { data } = await supabase
-      .from("arcade_top")
-      .select("codename, score")
-      .eq("game", game)
-      .order("score", { ascending: false })
-      .limit(10);
-    return data ?? [];
-  },
-  logout: () => logoutBtn.click(),
-};
-
