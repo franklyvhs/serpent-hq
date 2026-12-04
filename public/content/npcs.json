@@ -108,7 +108,8 @@
       "Boiling water, metal straw, no sugar. Get it wrong again and we continue this conversation in Spanish."
     ],
     "sit": true,
-    "face": "right"
+    "face": "right",
+    "dy": 4.2
   },
   {
     "id": "dmitri",
@@ -119,9 +120,7 @@
       170,
       90
     ],
-    "wander": true,
     "wanderRadius": 48,
-    "speed": 36,
     "dialogue": [
       "The Order of Hades sent us a phishing campaign this morning. I mailed it back with their own infrastructure inside. Petty? Yes. Satisfying? Also yes.",
       "I taught myself to code at seven, on a machine that booted out of pure spite. Your lab equipment bores me.",
@@ -129,7 +128,8 @@
       "Rule one of red team: if you're polite to the firewall, you deserve to be logged."
     ],
     "sit": true,
-    "face": "right"
+    "face": "right",
+    "dy": 5
   },
   {
     "id": "mei",
@@ -149,7 +149,8 @@
       "Cultures, dialects, sects, sigils: if the Order of Hades recruits it, I profile it. The paper trail is a fingerprint, Agent. I read fingerprints."
     ],
     "sit": true,
-    "face": "left"
+    "face": "left",
+    "dy": 4
   },
   {
     "id": "fox",
@@ -168,7 +169,8 @@
       "Chess night, first Friday of the month. Klumgongyn and I are undefeated. It's the only statistic I care about."
     ],
     "sit": true,
-    "face": "right"
+    "face": "right",
+    "dy": 4
   },
   {
     "id": "cassandra",
@@ -187,7 +189,8 @@
       "Half my contact book owes me unspecified favors. The other half owes me specified ones. Both halves are useful."
     ],
     "sit": 3,
-    "face": "down"
+    "face": "down",
+    "dy": 9.5
   },
   {
     "id": "mikko",
@@ -226,7 +229,8 @@
       "I don't know anything about a boxing gym in Baltimore, and I especially don't want to discuss it right now."
     ],
     "sit": 3,
-    "face": "down"
+    "face": "down",
+    "dy": 2
   },
   {
     "id": "amir",
@@ -237,9 +241,6 @@
       150,
       120
     ],
-    "wander": true,
-    "wanderRadius": 40,
-    "speed": 34,
     "dialogue": [
       "Command of BTRU is mine now. The Agency doesn't hand out promotions for fun, Agent K. I intend to be worth the paperwork.",
       "My father taught me how buildings stand up. Then he taught me all the interesting ways they change their mind.",
