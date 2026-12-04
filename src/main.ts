@@ -48,6 +48,12 @@ const authBtn = document.getElementById("auth-btn") as HTMLElement;
 const codenameInput = document.getElementById("codename-input") as HTMLInputElement;
 const codenameSave = document.getElementById("codename-save") as HTMLElement;
 const codenameFeedback = document.getElementById("codename-feedback") as HTMLElement;
+// First-login callsign prompt (shown before the orientation welcome)
+const callsignOverlay = document.getElementById("callsign-overlay")!;
+const callsignInput = document.getElementById("callsign-input") as HTMLInputElement;
+const callsignSave = document.getElementById("callsign-save") as HTMLButtonElement;
+const callsignFeedback = document.getElementById("callsign-feedback") as HTMLElement;
+let callsignOpen = false;
 const logoutBtn = document.getElementById("logout-btn") as HTMLElement;
 const tabs = Array.from(document.querySelectorAll("#console-tabs .tab")) as HTMLElement[];
 const loadingEl = document.getElementById("loading-overlay")!;
@@ -1226,6 +1232,8 @@ function maybeShowWelcome() {
   if (welcomeSeen || welcomeOpen || !worldReady) return;
   // if the auth screen is up, wait until the agent has actually signed in
   if (supabase && !authOverlay.classList.contains("hidden")) return;
+  // first login: the callsign prompt comes before the orientation
+  if (callsignOpen) return;
   welcomeOpen = true;
   for (const kk of Object.keys(keys)) keys[kk] = false;
   welcomeEl.classList.remove("hidden");
@@ -1308,6 +1316,12 @@ async function onSignedIn() {
     .from("profiles").select("codename").eq("id", userId).single();
   agentEl.textContent = profile?.codename ?? "Agent";
   codenameInput.value = profile?.codename ?? "";
+  // No callsign on file yet -> first login: ask for one before the orientation
+  if (!profile?.codename) {
+    callsignOpen = true;
+    callsignOverlay.classList.remove("hidden");
+    setTimeout(() => callsignInput.focus(), 50);
+  }
   // Own correct submissions → solved set + score
   const { data: rows } = await supabase
     .from("submissions").select("contract_slug").eq("profile_id", userId).eq("correct", true);
@@ -1338,6 +1352,31 @@ codenameSave.addEventListener("click", async () => {
   agentEl.textContent = name;
   codenameFeedback.textContent = "Codename updated. ✔";
   codenameFeedback.className = "ok";
+});
+
+callsignSave.addEventListener("click", async () => {
+  if (!supabase || !userId) return;
+  const name = callsignInput.value.trim();
+  if (!name) { callsignFeedback.textContent = "Enter a callsign, Agent."; callsignFeedback.className = "bad"; return; }
+  const { error } = await supabase.from("profiles").update({ codename: name }).eq("id", userId);
+  if (error) {
+    callsignFeedback.textContent = error.message.includes("duplicate")
+      ? "Callsign taken. You are not the only agent with taste."
+      : "Registration failed: " + error.message;
+    callsignFeedback.className = "bad";
+    return;
+  }
+  agentEl.textContent = name;
+  codenameInput.value = name;
+  callsignOpen = false;
+  callsignOverlay.classList.add("hidden");
+  window.serpentTrack?.("callsign_set");
+  maybeShowWelcome();
+});
+
+callsignInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") callsignSave.click();
+  e.stopPropagation();
 });
 
 logoutBtn.addEventListener("click", async () => {

@@ -198,6 +198,46 @@
     "dy": 9.5
   },
   {
+    "id": "james",
+    "name": "James Brown",
+    "sprite": "/assets/characters/serpent_james.png",
+    "color": [
+      212,
+      175,
+      55
+    ],
+    "wander": false,
+    "face": "down",
+    "dialogue": [
+      "Brown. James Brown. Yes, the name does most of the work. The paperwork still insists I introduce myself.",
+      "I've destroyed four company vehicles this quarter. Klumgongyn calls it 'a perfectly normal insurance curve.'",
+      "A martini should be shaken. Stirring is just wetting the gin and telling it lies.",
+      "My last mission report was one page. The mission was three days. The Audit Office has questions. The Audit Office always has questions."
+    ],
+    "choices": [
+      {
+        "label": "Any advice from a legend?",
+        "reply": [
+          "Never let them see you refill your glass. Mystery, Special Agent K, is 40% of the job. The other 60% is paperwork.",
+          "And if a colleague offers you a 'training exercise,' read the risk assessment first. Read mine. It's a masterpiece of fiction."
+        ]
+      },
+      {
+        "label": "What's your favorite mission?",
+        "reply": [
+          "Classified. But it involved a tuxedo, a submarine, and a strongly worded letter.",
+          "Two of those were a mistake, and the letter won the Cold War. Allegedly."
+        ]
+      },
+      {
+        "label": "Do you ever get scared?",
+        "reply": [
+          "Once. Filed it myself: Form 88-F, Mission-Related Emotional Incident. Very brave of me."
+        ]
+      }
+    ]
+  },
+  {
     "id": "mikko",
     "name": "Mikko Häyhä",
     "sprite": "/assets/characters/serpent_mikko.png",
