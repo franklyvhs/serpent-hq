@@ -219,7 +219,7 @@
     cols: 20,
     rows: 16,
     cell: 16,
-    baseMs: 150,
+    baseMs: 220,
     minMs: 70,
     body: [],
     dir: { x: 1, y: 0 },
