@@ -1561,3 +1561,61 @@ buildWorld()
   submitAnswer: async (c: Contract, answer: string) => {
     let res: { correct: boolean; error?: string };
     try {
+      res = await checkAnswer(c, answer);
+    } catch {
+      return { correct: false, error: "Connection error. Try again." };
+    }
+    if (res.correct && !solved.has(c.slug)) {
+      solved.add(c.slug);
+      score += c.points;
+      scoreEl.textContent = score + " pts";
+    }
+    return res;
+  },
+  getLeaderboard: async () => {
+    if (!supabase) return [];
+    const { data } = await supabase
+      .from("leaderboard")
+      .select("codename, points, contracts_solved")
+      .order("points", { ascending: false })
+      .limit(50);
+    return data ?? [];
+  },
+  getCodename: () => codenameInput.value || agentEl.textContent || "Special Agent K",
+  saveCodename: async (name: string) => {
+    if (!supabase || !userId) return { ok: false, error: "Sign in first, Agent." };
+    const { error } = await supabase.from("profiles").update({ codename: name }).eq("id", userId);
+    if (error) {
+      return {
+        ok: false,
+        error: error.message.includes("duplicate")
+          ? "Codename taken. You are not the only agent with taste."
+          : "Rename failed: " + error.message,
+      };
+    }
+    agentEl.textContent = name;
+    codenameInput.value = name;
+    return { ok: true };
+  },
+  // Arcade (src/arcade.js): persistent but NOT anti-cheat protected by design.
+  submitArcadeScore: async (game: string, arcScore: number) => {
+    if (!supabase || !userId) return { ok: false, error: "Sign in first, Agent." };
+    const { error } = await supabase
+      .from("arcade_scores")
+      .insert({ profile_id: userId, game, score: arcScore });
+    if (error) return { ok: false, error: error.message };
+    return { ok: true };
+  },
+  getArcadeScores: async (game: string) => {
+    if (!supabase) return [];
+    const { data } = await supabase
+      .from("arcade_top")
+      .select("codename, score")
+      .eq("game", game)
+      .order("score", { ascending: false })
+      .limit(10);
+    return data ?? [];
+  },
+  logout: () => logoutBtn.click(),
+};
+
