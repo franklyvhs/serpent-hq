@@ -684,100 +684,6 @@ table.scores tr.me td { background: #ffffcc; }
 .wb-close:hover { background: #444; }
 
 /* ============================================================
-   ARCADE MACHINE — SNAKELOR.EXE (SERPENT OS 95 window)
-   Opened from the in-world arcade machine object.
-   ============================================================ */
-#arcade-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 160;
-  background: rgba(3, 6, 12, 0.75);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: "MS Sans Serif", "Pixelated MS Sans", Tahoma, Geneva, Verdana, sans-serif;
-  font-size: 12px;
-  color: #000;
-  user-select: none;
-}
-#arcade-overlay.hidden { display: none; }
-#arcade-win {
-  background: #c0c0c0;
-  border: 2px solid;
-  border-color: #fff #000 #000 #fff;
-  box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #808080, 4px 4px 0 rgba(0, 0, 0, 0.4);
-  display: flex;
-  flex-direction: column;
-  width: min(380px, 94vw);
-}
-#arcade-overlay .arc-titlebar {
-  background: #000080;
-  color: #fff;
-  font-weight: bold;
-  padding: 3px 4px;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-#arcade-overlay .arc-titlebar .t-text {
-  flex: 1;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-size: 11px;
-}
-#arcade-overlay .tb-btn {
-  width: 16px; height: 14px; flex: none;
-  background: #c0c0c0;
-  color: #000;
-  border: 2px solid;
-  border-color: #fff #000 #000 #fff;
-  font-weight: bold; font-size: 9px; line-height: 10px;
-  text-align: center; padding: 0; cursor: pointer;
-}
-#arcade-overlay .tb-btn:active { border-color: #000 #fff #fff #000; }
-#arcade-overlay .arc-menubar {
-  display: flex;
-  background: #c0c0c0;
-  box-shadow: inset 0 -1px 0 #808080, inset 0 1px 0 #fff;
-  padding: 1px 2px;
-  gap: 2px;
-}
-#arcade-overlay .am-title { padding: 2px 8px; cursor: default; font-size: 11px; }
-#arcade-overlay .am-title:hover { background: #000080; color: #fff; }
-#arcade-overlay .arc-body {
-  padding: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  align-items: center;
-}
-#arcade-canvas {
-  image-rendering: pixelated;
-  border: 2px solid;
-  border-color: #808080 #fff #fff #808080;
-  background: #02120a;
-  max-width: 100%;
-  height: auto;
-}
-#arcade-overlay .arc-status {
-  width: 100%;
-  box-sizing: border-box;
-  background: #c0c0c0;
-  border-top: 1px solid #808080;
-  padding: 3px 8px;
-  font-size: 11px;
-  box-shadow: inset 0 1px 0 #fff;
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  white-space: nowrap;
-  overflow: hidden;
-}
-#arcade-overlay .arc-status b { color: #000080; }
-#arc-state { color: #006000; }
-
-/* ============================================================
    NPC DIALOGUE (in-world talk box, SERPENT OS chrome)
    ============================================================ */
 #npc-dialogue {
@@ -997,28 +903,193 @@ table.scores tr.me td { background: #ffffcc; }
   box-shadow: inset 1px 1px 0 #808080;
 }
 
+
 /* ============================================================
-   SERPENT ARCADE — game picker + TOP AGENTS panel
+   SERPENT ARCADE — arcade cabinet (neon marquee, CRT screen)
    ============================================================ */
-#arcade-picker { display: flex; gap: 8px; width: 100%; align-items: stretch; }
+#arcade-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 160;
+  background: radial-gradient(ellipse at 50% 30%, rgba(24, 4, 48, 0.85), rgba(2, 2, 8, 0.92));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Courier New", Courier, monospace;
+  user-select: none;
+}
+#arcade-overlay.hidden { display: none; }
+
+#arcade-cab {
+  width: min(760px, 96vw);
+  max-height: 96vh;
+  box-sizing: border-box;
+  background: linear-gradient(#1b1230, #120b21 60%, #0d0818);
+  border: 3px solid #000;
+  border-radius: 12px 12px 16px 16px;
+  box-shadow: 0 0 0 3px #2a1f3a, 0 0 44px rgba(128, 0, 255, 0.35), 0 24px 60px rgba(0, 0, 0, 0.7);
+  padding: 10px 12px 12px;
+}
+
+/* marquee */
+#arcade-overlay #arc-marquee {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  background: linear-gradient(#2b0a4e, #160434);
+  border: 2px solid #000;
+  border-radius: 8px 8px 0 0;
+  padding: 10px 14px;
+}
+#arcade-overlay #arc-marquee .am-brand {
+  flex: 1;
+  font-size: 26px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  color: #ff3df0;
+  text-shadow: 0 0 8px #ff3df0, 0 0 24px #b800d4, 2px 2px 0 #2a0033;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: default;
+}
+#arcade-overlay #arc-marquee .am-sub {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #6ee7ff;
+  text-shadow: 0 0 8px #6ee7ff;
+  white-space: nowrap;
+}
+#arcade-overlay #arc-power {
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #ffd23d;
+  background: #241033;
+  border: 2px solid #000;
+  box-shadow: 0 0 0 2px #3a2050;
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  align-self: center;
+}
+#arcade-overlay #arc-power:hover { background: #3a1a55; color: #fff; }
+
+/* CRT screen */
+#arcade-overlay #arc-screen {
+  position: relative;
+  background: #04120b;
+  border: 3px solid #000;
+  border-radius: 6px;
+  margin: 10px 0;
+  padding: 14px;
+  box-shadow: inset 0 0 26px rgba(0, 255, 140, 0.12), inset 0 0 5px #000;
+  overflow: auto;
+}
+#arcade-overlay #arc-scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px);
+}
 #arcade-picker.hidden, #arcade-game.hidden { display: none; }
+
+/* attract mode / picker */
+#arcade-overlay #arcade-picker { display: flex; flex-direction: column; gap: 12px; min-height: 330px; }
+#arcade-overlay .ap-head {
+  text-align: center;
+  font-size: 17px;
+  font-weight: bold;
+  letter-spacing: 6px;
+  color: #38ff9c;
+  text-shadow: 0 0 10px #38ff9c;
+}
+#arcade-overlay #arc-gamelist { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 #arcade-overlay .arc-game {
-  display: block; width: 100%; text-align: left; cursor: pointer;
-  font-family: inherit; font-size: 11px; color: #000;
-  background: #c0c0c0;
-  border: 2px solid; border-color: #fff #000 #000 #fff;
-  box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #808080;
-  padding: 6px 8px; margin: 0 0 4px;
+  flex: 1 1 240px;
+  max-width: 320px;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: center;
+  background: #081a12;
+  color: #7dffb0;
+  border: 2px solid #1d5c3c;
+  border-radius: 6px;
+  padding: 18px 10px 14px;
 }
-#arcade-overlay .arc-game.sel { background: #000080; color: #fff; }
-#arcade-overlay .arc-game .ag-head { display: flex; justify-content: space-between; gap: 8px; }
-#arcade-overlay .arc-game .ag-hi { font-weight: normal; }
-#arcade-overlay .arc-game .ag-blurb { display: block; margin-top: 2px; font-size: 10px; opacity: 0.85; }
+#arcade-overlay .arc-game:hover, #arcade-overlay .arc-game.sel {
+  background: #0c2418;
+  border-color: #38ff9c;
+  box-shadow: 0 0 16px rgba(56, 255, 156, 0.35);
+  color: #b6ffd4;
+}
+#arcade-overlay .arc-game .ag-exe { display: block; font-size: 16px; font-weight: bold; letter-spacing: 2px; }
+#arcade-overlay .arc-game .ag-blurb { display: block; margin-top: 8px; font-size: 11px; line-height: 1.5; color: #9adfb8; }
+#arcade-overlay .arc-game .ag-hi { display: block; margin-top: 12px; font-size: 12px; letter-spacing: 2px; color: #ffd23d; }
+
+/* top agents strip */
 #arcade-overlay #arc-topbox {
-  flex: none; width: 150px;
-  border: 2px solid; border-color: #808080 #fff #fff #808080;
-  padding: 6px; font-size: 11px; box-sizing: border-box;
+  margin-top: auto;
+  background: #02060a;
+  border: 2px solid #123c52;
+  border-radius: 6px;
+  padding: 8px 12px 9px;
 }
-#arcade-overlay #arc-topbox .cap { font-weight: bold; }
-#arcade-overlay #arc-toplist { margin: 6px 0 0 18px; padding: 0; }
-#arcade-overlay #arc-topnote { margin-top: 6px; font-size: 10px; color: #404040; }
+#arcade-overlay #arc-topbox .cap {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  color: #6ee7ff;
+  text-shadow: 0 0 8px #6ee7ff;
+}
+#arcade-overlay #arc-toplist {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  color: #9adfb8;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  justify-content: center;
+}
+#arcade-overlay .ap-foot { text-align: center; font-size: 10px; letter-spacing: 2px; color: #4c8f6d; }
+
+/* in-game */
+#arcade-overlay #arcade-game { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+#arcade-overlay #arcade-canvas {
+  width: min(640px, 100%);
+  image-rendering: pixelated;
+  border: 2px solid #000;
+  box-shadow: 0 0 20px rgba(0, 255, 140, 0.25);
+  background: #04120b;
+}
+#arcade-overlay .arc-status {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #7dffb0;
+}
+#arcade-overlay .arc-status b { color: #ffd23d; }
+#arcade-overlay #arc-state { flex: 1; text-align: center; color: #38ff9c; text-shadow: 0 0 8px #38ff9c; }
+#arcade-overlay .as-esc { font-size: 10px; letter-spacing: 2px; color: #4c8f6d; font-weight: normal; }
+
+/* deck below the screen */
+#arcade-overlay #arc-deck {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #6b5a8a;
+  padding: 0 4px;
+}
+#arcade-overlay #arc-deck .deck-coin { color: #ffd23d; font-weight: bold; }
+#arcade-overlay #arc-deck .deck-brand { cursor: pointer; }
+#arcade-overlay #arc-deck .deck-brand:hover { color: #a88fd4; }

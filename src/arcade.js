@@ -1,17 +1,18 @@
 // ============================================================
 // SERPENT HQ — SERPENT ARCADE (arcade machines, src/arcade.js)
-// A SERPENT OS 95 window on #arcade-overlay, opened from any
+// An ARCADE CABINET overlay on #arcade-overlay, opened from any
 // in-world arcade machine (Tiled object "arcade-machine" or
-// "arcade-machine-<n>"). Opens on a GAME PICKER: pick a game
-// with the mouse, 1-9, or arrows + Enter. Esc backs out to the
-// picker; Esc again walks away.
+// "arcade-machine-<n>"). Neon marquee, CRT screen with scanlines,
+// attract-mode game picker: pick a game with the mouse, 1-9, or
+// arrows + Enter. Esc backs out to the picker; Esc again powers
+// down (walks away).
 // Games: SNAKELOR.EXE (snake) and XENORIUM.EXE (breakout).
 // High scores: local hiscore per game in localStorage; if the
 // agent is signed in, scores are also filed to Supabase
-// (arcade_scores) and the picker shows TOP AGENTS per game.
-// Arcade scores are deliberately NOT anti-cheat protected.
-// Talks to the game via "serpent-arcade" {open} events, same
-// pattern as serpent-computer / serpent-whiteboard.
+// (arcade_scores / arcade_top view) and the picker shows TOP
+// AGENTS per game. Arcade scores are deliberately NOT anti-cheat
+// protected. Talks to the game via "serpent-arcade" {open}
+// events, same pattern as serpent-computer / serpent-whiteboard.
 // ============================================================
 
 (() => {
@@ -36,37 +37,47 @@
     },
   ];
 
-  // ---------- overlay DOM ----------
+  // ---------- overlay DOM (arcade cabinet) ----------
   var overlay = document.createElement("div");
   overlay.id = "arcade-overlay";
   overlay.className = "hidden";
   overlay.innerHTML = `
-    <div id="arcade-win">
-      <div class="arc-titlebar">
-        <span class="t-text" id="arc-title">SERPENT ARCADE — Entertainment Division</span>
-        <button class="arc-close tb-btn" title="Walk away">✕</button>
+    <div id="arcade-cab">
+      <div id="arc-marquee">
+        <span class="am-brand">SERPENT ARCADE</span>
+        <span class="am-sub">ENTERTAINMENT DIVISION</span>
+        <button id="arc-power" title="Walk away">POWER OFF</button>
       </div>
-      <div class="arc-menubar">
-        <span class="am-title" id="arc-menu-games" title="Back to the game picker">Games</span>
-        <span class="am-title am-help">Help</span>
-      </div>
-      <div class="arc-body">
-        <div id="arcade-picker"></div>
+      <div id="arc-screen">
+        <div id="arcade-picker">
+          <div class="ap-head">— SELECT GAME —</div>
+          <div id="arc-gamelist"></div>
+          <div id="arc-topbox">
+            <span class="cap">TOP AGENTS</span>
+            <ol id="arc-toplist"></ol>
+          </div>
+          <div class="ap-foot">1-9 SELECT · ENTER START · ESC WALK AWAY</div>
+        </div>
         <div id="arcade-game" class="hidden">
           <canvas id="arcade-canvas" width="${W}" height="${H}"></canvas>
           <div class="arc-status">
             <span>SCORE <b id="arc-score">0</b></span>
             <span>HI <b id="arc-hi">0</b></span>
             <span id="arc-state">PRESS ENTER TO PLAY</span>
+            <span class="as-esc">ESC — GAME SELECT</span>
           </div>
         </div>
+        <div id="arc-scan"></div>
+      </div>
+      <div id="arc-deck">
+        <span class="deck-coin">CREDIT ∞</span>
+        <span class="deck-brand">TDW-88 ARCADE SYSTEM</span>
       </div>
     </div>`;
   document.body.appendChild(overlay);
 
   var pickerEl = overlay.querySelector("#arcade-picker");
   var gameEl = overlay.querySelector("#arcade-game");
-  var titleEl = overlay.querySelector("#arc-title");
   var canvas = overlay.querySelector("#arcade-canvas");
   var ctx = canvas.getContext("2d");
   var scoreEl = overlay.querySelector("#arc-score");
@@ -84,11 +95,6 @@
   var raf = 0;
   var lastFrame = 0;
   var keysDown = {}; // held keys for real-time controls
-
-  function gameById(id) {
-    for (var i = 0; i < GAMES.length; i++) if (GAMES[i].id === id) return GAMES[i];
-    return null;
-  }
 
   function dispatch(o) {
     window.dispatchEvent(new CustomEvent("serpent-arcade", { detail: { open: o } }));
@@ -109,43 +115,44 @@
 
   // ---------- picker ----------
   function buildPicker() {
-    pickerEl.innerHTML = "";
+    var list = overlay.querySelector("#arc-gamelist");
+    list.innerHTML = "";
     GAMES.forEach(function (g, i) {
       var row = document.createElement("button");
       row.className = "arc-game" + (i === sel ? " sel" : "");
       row.type = "button";
-      var keyHint = i < 9 ? String(i + 1) : " ";
       row.innerHTML =
-        '<span class="ag-head"><b>' + (i + 1) + " — " + g.exe + "</b>" +
-        '<span class="ag-hi">HI ' + loadHi(g) + "</span></span>" +
-        '<span class="ag-blurb">' + g.blurb + "</span>";
+        '<span class="ag-exe">' + (i + 1) + " · " + g.exe + "</span>" +
+        '<span class="ag-blurb">' + g.blurb + "</span>" +
+        '<span class="ag-hi">HI ' + loadHi(g) + "</span>";
       row.onclick = function () { launch(i); };
-      pickerEl.appendChild(row);
+      list.appendChild(row);
     });
-    var topbox = document.createElement("div");
-    topbox.id = "arc-topbox";
-    topbox.innerHTML =
-      '<div class="cap">TOP AGENTS</div><ol id="arc-toplist"></ol>' +
-      '<div id="arc-topnote">Sign in to file your scores, Agent.</div>';
-    pickerEl.appendChild(topbox);
     refreshTop();
   }
 
   function refreshTop() {
     var list = overlay.querySelector("#arc-toplist");
-    var note = overlay.querySelector("#arc-topnote");
     if (!list) return;
     var g = GAMES[sel];
     list.innerHTML = "<li>…</li>";
-    note.textContent = "";
-    if (!window.SERPENT_GAME) { note.textContent = "Scores unavailable in dev mode."; return; }
+    if (!window.SERPENT_GAME) { list.innerHTML = "<li>SCORES UNAVAILABLE IN DEV MODE</li>"; return; }
     Promise.resolve(window.SERPENT_GAME.getArcadeScores(g.id))
       .then(function (rows) {
-        if (!rows || !rows.length) { list.innerHTML = "<li>NO SCORES ON FILE</li>"; return; }
-        list.innerHTML = rows
-          .slice(0, 10)
-          .map(function (r) {
-            return "<li>" + escapeHtml(r.codename || "???") + " — " + r.score + "</li>";
+        // best score per agent (view rows may repeat codenames)
+        var best = {};
+        (rows || []).forEach(function (r) {
+          var n = r.codename || "???";
+          if (!best[n] || r.score > best[n]) best[n] = r.score;
+        });
+        var flat = Object.keys(best)
+          .map(function (n) { return { name: n, score: best[n] }; })
+          .sort(function (a, b) { return b.score - a.score; })
+          .slice(0, 10);
+        if (!flat.length) { list.innerHTML = "<li>NO SCORES ON FILE</li>"; return; }
+        list.innerHTML = flat
+          .map(function (r, i) {
+            return "<li>" + (i + 1) + ". " + escapeHtml(r.name) + " — " + r.score + "</li>";
           })
           .join("");
       })
@@ -221,9 +228,9 @@
     },
     draw: function () {
       var c = this.cell;
-      ctx.fillStyle = "#02120a";
+      ctx.fillStyle = "#04120b";
       ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = "rgba(255,255,255,0.03)";
+      ctx.fillStyle = "rgba(120,255,180,0.04)";
       for (var x = 0; x < this.cols; x++)
         for (var y = 0; y < this.rows; y++)
           if ((x + y) % 2 === 0) ctx.fillRect(x * c, y * c, c, c);
@@ -430,7 +437,6 @@
     running = false;
     gameEl.classList.add("hidden");
     pickerEl.classList.remove("hidden");
-    titleEl.textContent = "SERPENT ARCADE — Entertainment Division";
     buildPicker();
   }
 
@@ -442,7 +448,6 @@
     view = "game";
     pickerEl.classList.add("hidden");
     gameEl.classList.remove("hidden");
-    titleEl.textContent = game.exe + " — SERPENT Entertainment Division";
     IMPL[game.id].reset();
     running = false;
     score = 0;
@@ -482,8 +487,8 @@
     if (view === "picker") {
       var n = parseInt(kk, 10);
       if (n >= 1 && n <= GAMES.length) { launch(n - 1); return; }
-      if (kk === "arrowdown" || kk === "s") { sel = Math.min(sel + 1, GAMES.length - 1); buildPicker(); return; }
-      if (kk === "arrowup" || kk === "w") { sel = Math.max(sel - 1, 0); buildPicker(); return; }
+      if (kk === "arrowdown" || kk === "arrowright" || kk === "s" || kk === "d") { sel = Math.min(sel + 1, GAMES.length - 1); buildPicker(); return; }
+      if (kk === "arrowup" || kk === "arrowleft" || kk === "w" || kk === "a") { sel = Math.max(sel - 1, 0); buildPicker(); return; }
       if (kk === "enter") { launch(sel); return; }
       return;
     }
@@ -500,9 +505,9 @@
     keysDown[e.key.toLowerCase()] = false;
   });
 
-  overlay.querySelector(".arc-close").onclick = function () { setOpen(false); };
-  overlay.querySelector("#arc-menu-games").onclick = function () { if (view === "game") showPicker(); };
-  overlay.querySelector(".am-help").onclick = function () {
+  overlay.querySelector("#arc-power").onclick = function () { setOpen(false); };
+  overlay.querySelector(".am-brand").onclick = function () { if (view === "game") showPicker(); };
+  overlay.querySelector("#arc-deck .deck-brand").onclick = function () {
     alert(view === "game" && game ? IMPL[game.id].help
       : "SERPENT ARCADE\n\nPick a game with the mouse, number keys, or arrows + Enter.\nEsc backs out. High scores are filed to HQ if you are signed in.\n\nArcade scores are not anti-cheat protected. We know, Gary. We know.");
   };

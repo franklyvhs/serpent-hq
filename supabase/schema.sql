@@ -168,9 +168,10 @@ create policy "agents insert own arcade scores"
 
 -- public top list per game (codename + score only)
 create or replace view public.arcade_top as
-select a.game, a.score, p.codename
+select a.game, max(a.score) as score, p.codename
 from public.arcade_scores a
-join public.profiles p on p.id = a.profile_id;
+join public.profiles p on p.id = a.profile_id
+group by a.game, a.profile_id, p.codename;
 
 grant select on public.arcade_top to anon, authenticated;
 grant insert on public.arcade_scores to authenticated;
