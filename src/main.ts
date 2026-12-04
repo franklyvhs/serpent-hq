@@ -960,6 +960,19 @@ function playerSolidAt(px: number, py: number): boolean {
   );
 }
 
+// NPCs are solid to the player: a torso-sized box at each character's
+// anchor. Wide enough that the player cannot squeeze between a seated
+// NPC and their chair, small enough that the talk range (22px) still
+// reaches from outside the box. (Dec 4: without this the player could
+// walk through the cast and stand INSIDE a seated NPC's chair.)
+function npcBlockingAt(px: number, py: number): boolean {
+  for (const npc of npcs) {
+    if (npc.hidden) continue;
+    if (Math.abs(px - npc.px) < 14 && py > npc.py - 20 && py < npc.py + 4) return true;
+  }
+  return false;
+}
+
 async function buildWorld() {
   world = await loadTiled(k, "/assets/maps/hq.json");
   player.x = world.spawn.x;
@@ -1026,8 +1039,8 @@ async function buildWorld() {
     const dy = (keys["arrowdown"] || keys["s"] ? 1 : 0) - (keys["arrowup"] || keys["w"] ? 1 : 0);
     const nx = player.x + dx * PLAYER_SPEED * dt;
     const ny = player.y + dy * PLAYER_SPEED * dt;
-    if (dx && !playerSolidAt(nx, player.y)) player.x = nx;
-    if (dy && !playerSolidAt(player.x, ny)) player.y = ny;
+    if (dx && !playerSolidAt(nx, player.y) && !npcBlockingAt(nx, player.y)) player.x = nx;
+    if (dy && !playerSolidAt(player.x, ny) && !npcBlockingAt(player.x, ny)) player.y = ny;
     playerObj.pos.x = player.x;
     playerObj.pos.y = player.y;
     playerObj.z = player.y; // feet depth: behind Overhead tiles north of us
