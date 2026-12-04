@@ -426,7 +426,7 @@
          "name":"Collision",
          "opacity":1,
          "type":"tilelayer",
-         "visible":true,
+         "visible":false,
          "width":40,
          "x":0,
          "y":0
@@ -450,7 +450,7 @@
                 }],
          "opacity":1,
          "type":"objectgroup",
-         "visible":true,
+         "visible":false,
          "x":0,
          "y":0
         }, 
@@ -528,8 +528,8 @@
                  "type":"point",
                  "visible":true,
                  "width":16,
-                 "x":551.666666666667,
-                 "y":268.333333333333
+                 "x":551.333333333334,
+                 "y":266.666666666666
                 }, 
                 {
                  "height":16,
@@ -554,6 +554,30 @@
                  "width":16,
                  "x":343.666666666666,
                  "y":94.333333333333
+                }, 
+                {
+                 "height":12,
+                 "id":17,
+                 "name":"radio-1",
+                 "opacity":1,
+                 "rotation":0,
+                 "type":"point",
+                 "visible":true,
+                 "width":11.6666666666666,
+                 "x":409.166666666666,
+                 "y":300.833333333333
+                }, 
+                {
+                 "height":12,
+                 "id":18,
+                 "name":"radio-2",
+                 "opacity":1,
+                 "rotation":0,
+                 "type":"point",
+                 "visible":true,
+                 "width":11.6666666666666,
+                 "x":186.166666666666,
+                 "y":317.166666666666
                 }],
          "offsetx":-8,
          "offsety":6.66666666666667,
@@ -564,7 +588,7 @@
          "y":0
         }],
  "nextlayerid":19,
- "nextobjectid":16,
+ "nextobjectid":19,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",
