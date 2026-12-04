@@ -50,7 +50,7 @@
     ]
   },
   {
-    "id": "overseer",
+    "id": "julia",
     "name": "Julia Sharpe",
     "sprite": "/assets/characters/serpent_julia.png",
     "color": [
@@ -109,7 +109,7 @@
     ],
     "sit": true,
     "face": "right",
-    "dy": 4.2
+    "dy": 12
   },
   {
     "id": "dmitri",
@@ -129,7 +129,7 @@
     ],
     "sit": true,
     "face": "right",
-    "dy": 5
+    "dy": 2
   },
   {
     "id": "mei",
@@ -150,7 +150,7 @@
     ],
     "sit": true,
     "face": "left",
-    "dy": 4
+    "dy": 1.5
   },
   {
     "id": "fox",
@@ -170,7 +170,7 @@
     ],
     "sit": true,
     "face": "right",
-    "dy": 4
+    "dy": 1.5
   },
   {
     "id": "cassandra",
@@ -188,7 +188,7 @@
       "I can end an argument with Klumgongyn in under a minute. The trick is to be more polite than he is. It's devastating.",
       "Half my contact book owes me unspecified favors. The other half owes me specified ones. Both halves are useful."
     ],
-    "sit": 3,
+    "sit": true,
     "face": "down",
     "dy": 9.5
   },
@@ -210,7 +210,8 @@
       "BTRU runs three deep now: Amir, Gabriel, me. A small unit leaves a quiet footprint. I have stood in footprints. I prefer the quiet ones."
     ],
     "treadmill": true,
-    "face": "up"
+    "face": "up",
+    "dy": 5
   },
   {
     "id": "gabriel",
@@ -230,7 +231,7 @@
     ],
     "sit": 3,
     "face": "down",
-    "dy": 2
+    "dy": 6.5
   },
   {
     "id": "amir",
