@@ -45,7 +45,6 @@
     <div id="arcade-cab">
       <div id="arc-marquee">
         <span class="am-brand">SERPENT ARCADE</span>
-        <span class="am-sub">ENTERTAINMENT DIVISION</span>
         <button id="arc-power" title="Walk away">POWER OFF</button>
       </div>
       <div id="arc-screen">
@@ -71,6 +70,7 @@
       </div>
       <div id="arc-deck">
         <span class="deck-coin">CREDIT ∞</span>
+        <button id="arc-snd" class="deck-snd">SOUND: ON</button>
         <span class="deck-brand">TDW-88 ARCADE SYSTEM</span>
       </div>
     </div>`;
@@ -95,6 +95,42 @@
   var raf = 0;
   var lastFrame = 0;
   var keysDown = {}; // held keys for real-time controls
+  var soundOn = localStorage.getItem("serpent_arcade_sound") !== "0";
+
+  // ---------- sound (WebAudio synth, no asset files) ----------
+  var actx = null;
+  function audio() {
+    if (!actx) {
+      try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { actx = null; }
+    }
+    if (actx && actx.state === "suspended") actx.resume();
+    return actx;
+  }
+  function blip(freq, dur, type, vol, slideTo) {
+    if (!soundOn) return;
+    var ac = audio();
+    if (!ac) return;
+    var o = ac.createOscillator();
+    var g = ac.createGain();
+    o.type = type || "square";
+    o.frequency.setValueAtTime(freq, ac.currentTime);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, ac.currentTime + dur);
+    g.gain.setValueAtTime(vol || 0.08, ac.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + dur);
+    o.connect(g);
+    g.connect(ac.destination);
+    o.start();
+    o.stop(ac.currentTime + dur + 0.02);
+  }
+  function sfx(name, arg) {
+    if (name === "eat") blip(520, 0.09, "square", 0.06, 940);
+    else if (name === "brick") blip(420 + (5 - (arg || 0)) * 45, 0.07, "triangle", 0.07, 620);
+    else if (name === "paddle") blip(230, 0.06, "square", 0.08, 330);
+    else if (name === "wall") blip(170, 0.045, "square", 0.05);
+    else if (name === "lost") blip(420, 0.35, "sawtooth", 0.09, 70);
+    else if (name === "seam") { blip(440, 0.08, "square", 0.07); setTimeout(function () { blip(550, 0.08, "square", 0.07); }, 90); setTimeout(function () { blip(660, 0.12, "square", 0.07); }, 180); }
+    else if (name === "over") blip(320, 0.45, "sawtooth", 0.09, 55);
+  }
 
   function dispatch(o) {
     window.dispatchEvent(new CustomEvent("serpent-arcade", { detail: { open: o } }));
@@ -210,6 +246,7 @@
         if (hitWall || hitSelf) { api.gameOver(); return; }
         this.body.unshift(head);
         if (head.x === this.food.x && head.y === this.food.y) {
+          sfx("eat");
           api.addScore(10);
           this.tickMs = Math.max(this.minMs, this.baseMs - Math.floor(api.score() / 10) * 6);
           this.placeFood();
@@ -313,9 +350,9 @@
       for (var s = 0; s < steps; s++) {
         b.x += b.vx * sdt;
         b.y += b.vy * sdt;
-        if (b.x < this.ballR) { b.x = this.ballR; b.vx = Math.abs(b.vx); }
-        if (b.x > W - this.ballR) { b.x = W - this.ballR; b.vx = -Math.abs(b.vx); }
-        if (b.y < this.ballR) { b.y = this.ballR; b.vy = Math.abs(b.vy); }
+        if (b.x < this.ballR) { b.x = this.ballR; b.vx = Math.abs(b.vx); sfx("wall"); }
+        if (b.x > W - this.ballR) { b.x = W - this.ballR; b.vx = -Math.abs(b.vx); sfx("wall"); }
+        if (b.y < this.ballR) { b.y = this.ballR; b.vy = Math.abs(b.vy); sfx("wall"); }
         // paddle bounce: angle depends on where it lands
         if (b.vy > 0 && b.y >= this.padY - this.ballR && b.y <= this.padY + this.padH && b.x > this.padX - this.ballR && b.x < this.padX + this.padW + this.ballR) {
           b.y = this.padY - this.ballR;
@@ -324,6 +361,7 @@
           var sp = Math.hypot(b.vx, b.vy) * 1.02;
           b.vx = Math.cos(a) * sp;
           b.vy = Math.sin(a) * sp;
+          sfx("paddle");
         }
         // bricks
         for (var i = 0; i < this.bricks.length; i++) {
@@ -331,6 +369,7 @@
           if (!br.alive) continue;
           if (b.x > br.x - this.ballR && b.x < br.x + this.brickW + this.ballR && b.y > br.y - this.ballR && b.y < br.y + this.brickH + this.ballR) {
             br.alive = false;
+            sfx("brick", br.r);
             api.addScore(10);
             // bounce axis: compare penetration depths
             var dx = Math.min(Math.abs(b.x - br.x), Math.abs(b.x - (br.x + this.brickW)));
@@ -343,6 +382,7 @@
         if (b.y > H + this.ballR) {
           this.lives--;
           if (this.lives <= 0) { api.gameOver(); return; }
+          sfx("lost");
           this.holdBall();
           api.setState("CORE LOST — " + this.lives + " LEFT. ENTER TO LAUNCH");
           return;
@@ -351,6 +391,7 @@
       // wave cleared
       if (this.bricks.every(function (br) { return !br.alive; })) {
         this.wave++;
+        sfx("seam");
         this.buildBricks();
         this.holdBall();
         api.setState("SEAM " + this.wave + " — ENTER TO LAUNCH");
@@ -412,6 +453,7 @@
 
   function gameOver() {
     running = false;
+    sfx("over");
     window.serpentTrack && window.serpentTrack("arcade_game_over", { game: game.id, score: score });
     if (score > hi) {
       hi = score;
@@ -506,6 +548,15 @@
   });
 
   overlay.querySelector("#arc-power").onclick = function () { setOpen(false); };
+  var sndBtn = overlay.querySelector("#arc-snd");
+  function renderSnd() { sndBtn.textContent = "SOUND: " + (soundOn ? "ON" : "OFF"); }
+  sndBtn.onclick = function () {
+    soundOn = !soundOn;
+    localStorage.setItem("serpent_arcade_sound", soundOn ? "1" : "0");
+    renderSnd();
+    if (soundOn) blip(660, 0.08, "square", 0.07);
+  };
+  renderSnd();
   overlay.querySelector(".am-brand").onclick = function () { if (view === "game") showPicker(); };
   overlay.querySelector("#arc-deck .deck-brand").onclick = function () {
     alert(view === "game" && game ? IMPL[game.id].help

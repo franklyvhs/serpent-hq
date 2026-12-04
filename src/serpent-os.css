@@ -953,13 +953,17 @@ table.scores tr.me td { background: #ffffcc; }
   text-overflow: ellipsis;
   cursor: default;
 }
-#arcade-overlay #arc-marquee .am-sub {
+#arcade-overlay #arc-deck .deck-snd {
+  font-family: inherit;
   font-size: 10px;
-  letter-spacing: 3px;
-  color: #6ee7ff;
-  text-shadow: 0 0 8px #6ee7ff;
-  white-space: nowrap;
+  letter-spacing: 2px;
+  color: #6b5a8a;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
 }
+#arcade-overlay #arc-deck .deck-snd:hover { color: #a88fd4; }
 #arcade-overlay #arc-power {
   font-family: inherit;
   font-size: 10px;
