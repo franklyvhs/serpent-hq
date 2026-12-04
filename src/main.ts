@@ -157,6 +157,10 @@ const PHONE_ROW = 6 * 56;
 // export Dec 4.
 const PUNCH_ROW = 18 * 56;
 const PUNCH_FPS = 8; // punch animation, frames per second
+// Fixed right-facing jab loop: three jab frames from band 18, then the
+// right-facing guard bounce from band 17 (band 18's frames 3-5 are front/back
+// guard frames, which made the old 6-frame slice of it read as "spinning").
+const PUNCH_FRAMES = [18 * 56, 18 * 56 + 1, 18 * 56 + 2, 17 * 56, 17 * 56 + 1, 17 * 56 + 2];
 const WALK_FPS = 10; // walk animation, frames per second
 const IDLE_FPS = 4;  // idle sway, frames per second
 
@@ -586,8 +590,8 @@ function updateNpcs(dt: number) {
         npc.walkObj.hidden = true;
         npc.idleObj.hidden = false;
         if (npc.punch) {
-          // 6-frame punch cycle for the faced direction (band 19)
-          npc.idleObj.frame = PUNCH_ROW + ANIM_FRAME[dirName] + (Math.floor(npc.animTimer * PUNCH_FPS) % 6);
+          // fixed jab loop (see PUNCH_FRAMES)
+          npc.idleObj.frame = PUNCH_FRAMES[Math.floor(npc.animTimer * PUNCH_FPS) % PUNCH_FRAMES.length];
         } else if (npc.treadmill) {
           // walk cycle played in place: the character "runs" on a
           // treadmill (or similar) facing whichever way "face" set

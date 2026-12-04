@@ -89,7 +89,8 @@
           "And read the notice board. GARY has been writing things again."
         ]
       }
-    ]
+    ],
+    "dy": 3.7
   },
   {
     "id": "oriana",
@@ -109,7 +110,7 @@
     ],
     "sit": true,
     "face": "right",
-    "dy": 12
+    "dy": -2.8
   },
   {
     "id": "dmitri",
@@ -129,7 +130,7 @@
     ],
     "sit": true,
     "face": "right",
-    "dy": 2
+    "dy": 0
   },
   {
     "id": "mei",
@@ -150,7 +151,7 @@
     ],
     "sit": true,
     "face": "left",
-    "dy": 1.5
+    "dy": 0
   },
   {
     "id": "fox",
@@ -170,7 +171,7 @@
     ],
     "sit": true,
     "face": "right",
-    "dy": 1.5
+    "dy": 0
   },
   {
     "id": "cassandra",
@@ -188,7 +189,6 @@
       "I can end an argument with Klumgongyn in under a minute. The trick is to be more polite than he is. It's devastating.",
       "Half my contact book owes me unspecified favors. The other half owes me specified ones. Both halves are useful."
     ],
-    "sit": true,
     "face": "down",
     "dy": 9.5
   },
@@ -231,7 +231,7 @@
     ],
     "sit": 3,
     "face": "down",
-    "dy": 6.5
+    "dy": 2
   },
   {
     "id": "amir",
