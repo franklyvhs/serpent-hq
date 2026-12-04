@@ -976,7 +976,10 @@ function npcBlockingAt(px: number, py: number): boolean {
     const sit = !!npc.sit;
     const hw = sit ? 16 : 14;
     const top = npc.py - (sit ? 36 : 20);
-    if (Math.abs(px - npc.px) < hw && py > top && py < npc.py + 4) return true;
+    // Sitters also cover the cushion's front edge (cushion art extends
+    // ~8px south of the anchor; py+12 keeps the player on the floor tile
+    // south of the chair, where their z beats the seated sprite's z).
+    if (Math.abs(px - npc.px) < hw && py > top && py < npc.py + (sit ? 12 : 4)) return true;
   }
   return false;
 }
