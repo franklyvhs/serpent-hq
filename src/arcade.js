@@ -1122,6 +1122,7 @@
     score = 0;
     scoreEl.textContent = "0";
     IMPL[game.id].reset();
+    window.serpentTrack && window.serpentTrack("arcade_game_started", { game: game.id });
     running = true;
     if (game.id === "xenorium") stateEl.textContent = "ENTER TO LAUNCH THE CORE";
     else stateEl.textContent = "GOOD LUCK, AGENT";
@@ -1182,6 +1183,7 @@
     open = o;
     overlay.classList.toggle("hidden", !o);
     dispatch(o);
+    if (o) window.serpentTrack && window.serpentTrack("arcade_opened");
     if (o) {
       showPicker();
     } else {
