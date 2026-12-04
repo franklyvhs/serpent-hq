@@ -968,14 +968,15 @@ function playerSolidAt(px: number, py: number): boolean {
 function npcBlockingAt(px: number, py: number): boolean {
   for (const npc of npcs) {
     if (npc.hidden) continue;
-    // Seated NPCs block their WHOLE chair footprint (Frank Dec 4: the
-    // slim torso box still let the player squeeze onto the chair,
-    // between a sitter and the backrest): wider and 2 tiles taller
-    // than the standing box, so nobody can stand "inside" the chair
-    // from any side. Standing NPCs keep the slim torso box.
+    // Each NPC blocks exactly its visual footprint (Frank Dec 4: an
+    // earlier box reached a whole tile above the sprite and walled off
+    // walkable floor). Sitters: the full chair, backrest top (py-24)
+    // down past the cushion front (py+12). Standers: just the tile the
+    // character stands on (py-16..py+4) — the tile north stays free and
+    // the sprites still never overlap (a body ends 22px above its feet).
     const sit = !!npc.sit;
     const hw = sit ? 16 : 14;
-    const top = npc.py - (sit ? 36 : 20);
+    const top = npc.py - (sit ? 24 : 16);
     // Sitters also cover the cushion's front edge (cushion art extends
     // ~8px south of the anchor; py+12 keeps the player on the floor tile
     // south of the chair, where their z beats the seated sprite's z).
