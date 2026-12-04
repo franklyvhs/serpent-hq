@@ -244,8 +244,12 @@
             if (!audioEl.src || audioEl.src === location.href) {
               playTrack(0); // first ever start (loadedmetadata schedules the fade)
             } else {
+              // resume mid-track: volume was faded to 0 on pause, bring it
+              // back (quick fade-in), then re-time the end-of-track fade
+              audioEl.volume = 0;
               audioEl.play().catch(function () { playing = false; });
-              scheduleFade(audioEl); // resume mid-track: fade relative to remaining time
+              fadeAudio(audioEl, 0.3, 0.55);
+              scheduleFade(audioEl); // fade relative to remaining time
             }
           } else {
             audioEl.loop = true;
