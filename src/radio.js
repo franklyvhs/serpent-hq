@@ -6,9 +6,12 @@
 // AMBIENT audio (constant volume everywhere — HQ's mood system,
 // not a positional speaker).
 //
-// MUSIC SOURCE (both coded, best one wins):
-//   - If Frank drops a looping track at
-//     public/assets/audio/radio-loop.mp3  -> the radio plays that.
+// MUSIC SOURCE (best one wins):
+//   - Drop tracks at public/assets/audio/track-1.mp3, track-2.mp3,
+//     track-3.mp3, ... (auto-detected, up to track-9). The radio
+//     plays them as a playlist: each track fades out over its final
+//     FADE_SECS seconds before the next one starts.
+//   - Legacy: a single looping public/assets/audio/radio-loop.mp3.
 //   - Otherwise it synthesizes the in-house SERPENT vamp below
 //     (walking bass + vibraphone + brushed hats, A minor, swung
 //     104 BPM, 8-bar form). Zero asset files, like the arcade sfx.
@@ -17,6 +20,10 @@
   var playing = false;
   var checking = false, fileMode = null; // null = unknown, true/false
   var audioEl = null;
+  var TRACKS = []; // discovered /assets/audio/track-*.mp3 files, in order
+  var trackIdx = 0;
+  var FADE_SECS = 2.0; // fade-out before the next track starts
+  var fadeTimer = null;
 
   // ---------- WebAudio vamp ----------
   var ctx = null, master = null, timer = null, noiseBuf = null;
@@ -159,14 +166,52 @@
     }, 60);
   }
 
-  // ---------- file mode (drop-in upgrade) ----------
+  // ---------- file mode (drop-in playlist) ----------
+  function probe(url) {
+    return fetch(url, { method: "HEAD" })
+      .then(function (r) { return r.ok ? url : null; })
+      .catch(function () { return null; });
+  }
   function ensureFileMode(cb) {
     if (fileMode !== null) return cb(fileMode);
     if (checking) return;
     checking = true;
-    fetch("/assets/audio/radio-loop.mp3", { method: "HEAD" })
-      .then(function (r) { fileMode = r.ok; checking = false; cb(fileMode); })
-      .catch(function () { fileMode = false; checking = false; cb(false); });
+    var probes = [];
+    for (var i = 1; i <= 9; i++) probes.push(probe("/assets/audio/track-" + i + ".mp3"));
+    probes.push(probe("/assets/audio/radio-loop.mp3"));
+    Promise.all(probes).then(function (found) {
+      TRACKS = found.filter(Boolean); // track-1..n first, radio-loop last
+      fileMode = TRACKS.length > 0;
+      checking = false;
+      cb(fileMode);
+    });
+  }
+  // multi-file playlist? (a lone radio-loop.mp3 stays in legacy loop mode)
+  function isPlaylist() { return TRACKS.length > 1 || (TRACKS.length === 1 && TRACKS[0].indexOf("radio-loop") < 0); }
+  // smooth volume ramp on the audio element over secs seconds
+  function fadeAudio(el, secs, toVol, done) {
+    var v0 = el.volume, t0 = performance.now();
+    (function tick() {
+      var k = Math.min(1, (performance.now() - t0) / (secs * 1000));
+      el.volume = v0 + (toVol - v0) * k;
+      if (k < 1 && !el.paused) requestAnimationFrame(tick);
+      else { el.volume = toVol; if (done) done(); }
+    })();
+  }
+  // fade the current track out over its final FADE_SECS (resumes included)
+  function scheduleFade(el) {
+    if (fadeTimer) { clearTimeout(fadeTimer); fadeTimer = null; }
+    if (!isPlaylist()) return;
+    var dur = el.duration;
+    if (!isFinite(dur)) return; // metadata not loaded yet
+    var wait = Math.max(0, dur - el.currentTime - FADE_SECS);
+    fadeTimer = setTimeout(function () { fadeAudio(el, FADE_SECS, 0); }, wait * 1000);
+  }
+  function playTrack(i) {
+    trackIdx = ((i % TRACKS.length) + TRACKS.length) % TRACKS.length;
+    audioEl.src = TRACKS[trackIdx];
+    audioEl.volume = 0.55;
+    audioEl.play().catch(function () { playing = false; });
   }
 
   function click(on) {
@@ -186,12 +231,31 @@
     ensureFileMode(function (useFile) {
       if (useFile) {
         if (!audioEl) {
-          audioEl = new Audio("/assets/audio/radio-loop.mp3");
-          audioEl.loop = true;
+          audioEl = new Audio(TRACKS[0]);
           audioEl.volume = 0.55;
+          // playlist: fade out near the end, then roll into the next track
+          audioEl.addEventListener("loadedmetadata", function () { if (playing) scheduleFade(audioEl); });
+          audioEl.addEventListener("ended", function () {
+            if (playing && isPlaylist()) playTrack(trackIdx + 1);
+          });
         }
-        if (playing) audioEl.play().catch(function () { playing = false; });
-        else audioEl.pause();
+        if (playing) {
+          if (isPlaylist()) {
+            if (!audioEl.src || audioEl.src === location.href) {
+              playTrack(0); // first ever start (loadedmetadata schedules the fade)
+            } else {
+              audioEl.play().catch(function () { playing = false; });
+              scheduleFade(audioEl); // resume mid-track: fade relative to remaining time
+            }
+          } else {
+            audioEl.loop = true;
+            audioEl.play().catch(function () { playing = false; });
+          }
+        } else {
+          if (fadeTimer) { clearTimeout(fadeTimer); fadeTimer = null; }
+          if (isPlaylist()) fadeAudio(audioEl, 0.4, 0, function () { audioEl.pause(); });
+          else audioEl.pause();
+        }
       } else {
         try {
           ensureCtx();
