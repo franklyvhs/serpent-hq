@@ -333,10 +333,19 @@ export async function loadTiled(k: any, mapUrl: string): Promise<TiledWorld> {
               if (flags === 1) { bctx.scale(-1, 1); bctx.translate(-(big ? s.ts.tilewidth : tile), 0); }
               else if (flags === 2) { bctx.scale(1, -1); bctx.translate(0, -(big ? s.ts.tileheight : tile)); }
               else if (flags === 3) { bctx.scale(-1, -1); bctx.translate(-(big ? s.ts.tilewidth : tile), -(big ? s.ts.tileheight : tile)); }
+              // Tiled renders the diagonal flag FIRST (an x/y axis swap),
+              // then the horizontal and vertical flips (TMX spec). Cases
+              // 5/6/7 used to be a bare rotate, which drew the tile one
+              // cell left/up and left its own cell EMPTY (the black tile
+              // at the tram's corner, Dec 4). These keep the art in-cell:
+              //   4 (D)    = transpose
+              //   5 (D|H)  = transpose then H = rotate 90 CW
+              //   6 (D|V)  = transpose then V = rotate 90 CCW
+              //   7 (D|H|V)= anti-diagonal mirror
               else if (flags === 4) { bctx.rotate(Math.PI / 2); bctx.scale(1, -1); }
-              else if (flags === 5) { bctx.rotate(Math.PI / 2); }
-              else if (flags === 6) { bctx.rotate(-Math.PI / 2); }
-              else if (flags === 7) { bctx.rotate(Math.PI / 2); bctx.scale(-1, 1); }
+              else if (flags === 5) { bctx.translate(big ? s.ts.tilewidth : tile, 0); bctx.rotate(Math.PI / 2); }
+              else if (flags === 6) { bctx.translate(0, big ? s.ts.tileheight : tile); bctx.rotate(-Math.PI / 2); }
+              else if (flags === 7) { bctx.translate(big ? s.ts.tilewidth : tile, big ? s.ts.tileheight : tile); bctx.scale(1, -1); bctx.rotate(Math.PI / 2); }
               bctx.drawImage(d.src, d.sx, d.sy, d.sw, d.sh, 0, 0, d.sw, d.sh);
               bctx.restore();
               bakedAny = true;
@@ -363,10 +372,12 @@ export async function loadTiled(k: any, mapUrl: string): Promise<TiledWorld> {
               if (flags === 1) { c2.scale(-1, 1); c2.translate(-tile, 0); }
               else if (flags === 2) { c2.scale(1, -1); c2.translate(0, -tile); }
               else if (flags === 3) { c2.scale(-1, -1); c2.translate(-tile, -tile); }
+              // same in-cell diagonal semantics as the floor bake above
+              // (strip tiles are always tile-sized, no oversized case)
               else if (flags === 4) { c2.rotate(Math.PI / 2); c2.scale(1, -1); }
-              else if (flags === 5) { c2.rotate(Math.PI / 2); }
-              else if (flags === 6) { c2.rotate(-Math.PI / 2); }
-              else if (flags === 7) { c2.rotate(Math.PI / 2); c2.scale(-1, 1); }
+              else if (flags === 5) { c2.translate(tile, 0); c2.rotate(Math.PI / 2); }
+              else if (flags === 6) { c2.translate(0, tile); c2.rotate(-Math.PI / 2); }
+              else if (flags === 7) { c2.translate(tile, tile); c2.scale(1, -1); c2.rotate(Math.PI / 2); }
               c2.drawImage(d.src, d.sx, d.sy, d.sw, d.sh, 0, 0, d.sw, d.sh);
               c2.restore();
               stripAny[y] = true;
@@ -470,3 +481,4 @@ export async function loadTiled(k: any, mapUrl: string): Promise<TiledWorld> {
     animatedTiles,
   };
 }
+

@@ -110,40 +110,12 @@ const k = kaplay({
     })(),
 });
 
-// WORKAROUND: Chromium on macOS can latch a bad frame schedule for the
-// initial WebGL compositor surface (game renders 60fps but presents feel
-// ~1-2 frames late; Firefox on the same Mac feels snappy). Manually
-// resizing the browser window even 1px fixes it instantly and
-// permanently — that forces Chromium to rebuild the compositor surface
-// and kaplay to recreate its framebuffer. We reproduce that here by
-// nudging the canvas CSS size +1px and restoring it shortly after;
-// kaplay polls canvas.offsetWidth per frame, so it goes through the
-// exact same surface/framebuffer rebuild path as a window resize.
-// Chromium bug 485267832 ("WebGL canvas becomes unsmooth on macOS
-// after tab switch or opening DevTools", P2, Feb 2026) matches this
-// exactly, so we also re-kick on every tab re-visibility: the surface
-// can go stale on tab switch and this heals it automatically.
-// ?nokick=1 skips all of this (A/B / escape hatch).
-try {
-  if (new URLSearchParams(location.search).get("nokick") !== "1") {
-    let kicking = false;
-    const kickSurface = () => {
-      if (kicking) return;
-      kicking = true;
-      const prev = canvas.style.width;
-      canvas.style.width = canvas.clientWidth + 1 + "px";
-      setTimeout(() => {
-        canvas.style.width = prev;
-        setTimeout(() => { kicking = false; }, 100);
-      }, 50);
-    };
-    setTimeout(kickSurface, 400);
-    document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible") setTimeout(kickSurface, 150);
-    });
-  }
-} catch {}
-
+// (Dec 4) The Chromium-on-macos compositor "kick" workaround that used
+// to live here (nudge canvas CSS width +1px, re-kick on tab visibility)
+// was removed: the 1px canvas jiggle it caused while standing still
+// looked worse than the present-latency it fixed, and Frank confirmed
+// the game runs fine without it. If macOS present-jank ever comes back
+// (Chromium bug 485267832), resurrect it from git history.
 
 const PLAYER_SPEED = 80; // px per second (16px tiles)
 const PLAYER_HALF_W = 6; // collision box half-width at foot level
@@ -1548,3 +1520,4 @@ buildWorld()
   },
   logout: () => logoutBtn.click(),
 };
+
