@@ -1527,5 +1527,24 @@ buildWorld()
     codenameInput.value = name;
     return { ok: true };
   },
+  // Arcade (src/arcade.js): persistent but NOT anti-cheat protected by design.
+  submitArcadeScore: async (game: string, arcScore: number) => {
+    if (!supabase || !userId) return { ok: false, error: "Sign in first, Agent." };
+    const { error } = await supabase
+      .from("arcade_scores")
+      .insert({ profile_id: userId, game, score: arcScore });
+    if (error) return { ok: false, error: error.message };
+    return { ok: true };
+  },
+  getArcadeScores: async (game: string) => {
+    if (!supabase) return [];
+    const { data } = await supabase
+      .from("arcade_top")
+      .select("codename, score")
+      .eq("game", game)
+      .order("score", { ascending: false })
+      .limit(10);
+    return data ?? [];
+  },
   logout: () => logoutBtn.click(),
 };

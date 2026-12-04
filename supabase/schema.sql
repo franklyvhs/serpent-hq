@@ -141,3 +141,40 @@ on conflict (slug) do nothing;
 --     ('ghost-domain', encode(digest('2021','sha256'),'hex')), ... etc
 --   on conflict (contract_slug) do update set answer_hash = excluded.answer_hash;
 -- Real answers: hash locally, never in chat or the repo.
+
+-- ============================================================
+-- v0.6 — arcade scores (persistent, deliberately NOT anti-cheat)
+-- Signed-in agents insert their own scores from the game client;
+-- the arcade picker shows the top 10 per game. Arcade points never
+-- affect contract standings.
+-- ============================================================
+
+create table if not exists public.arcade_scores (
+  id uuid primary key default gen_random_uuid(),
+  profile_id uuid not null references public.profiles(id) on delete cascade,
+  game text not null,
+  score integer not null check (score >= 0),
+  created_at timestamptz not null default now()
+);
+create index if not exists arcade_scores_game_score_idx
+  on public.arcade_scores (game, score desc);
+
+alter table public.arcade_scores enable row level security;
+
+-- agents file their own scores; nobody reads the raw table directly
+create policy "agents insert own arcade scores"
+  on public.arcade_scores for insert
+  with check (auth.uid() = profile_id);
+
+-- public top list per game (codename + score only)
+create or replace view public.arcade_top as
+select a.game, a.score, p.codename
+from public.arcade_scores a
+join public.profiles p on p.id = a.profile_id;
+
+grant select on public.arcade_top to anon, authenticated;
+grant insert on public.arcade_scores to authenticated;
+-- service_role: covers tables/sequences created by this section too
+grant all on all tables in schema public to service_role;
+grant all on all sequences in schema public to service_role;
+-- (intentionally NO select grant on public.arcade_scores to clients)

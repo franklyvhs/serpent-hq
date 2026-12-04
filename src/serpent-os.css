@@ -996,3 +996,29 @@ table.scores tr.me td { background: #ffffcc; }
   border-color: #000 #fff #fff #000;
   box-shadow: inset 1px 1px 0 #808080;
 }
+
+/* ============================================================
+   SERPENT ARCADE — game picker + TOP AGENTS panel
+   ============================================================ */
+#arcade-picker { display: flex; gap: 8px; width: 100%; align-items: stretch; }
+#arcade-picker.hidden, #arcade-game.hidden { display: none; }
+#arcade-overlay .arc-game {
+  display: block; width: 100%; text-align: left; cursor: pointer;
+  font-family: inherit; font-size: 11px; color: #000;
+  background: #c0c0c0;
+  border: 2px solid; border-color: #fff #000 #000 #fff;
+  box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #808080;
+  padding: 6px 8px; margin: 0 0 4px;
+}
+#arcade-overlay .arc-game.sel { background: #000080; color: #fff; }
+#arcade-overlay .arc-game .ag-head { display: flex; justify-content: space-between; gap: 8px; }
+#arcade-overlay .arc-game .ag-hi { font-weight: normal; }
+#arcade-overlay .arc-game .ag-blurb { display: block; margin-top: 2px; font-size: 10px; opacity: 0.85; }
+#arcade-overlay #arc-topbox {
+  flex: none; width: 150px;
+  border: 2px solid; border-color: #808080 #fff #fff #808080;
+  padding: 6px; font-size: 11px; box-sizing: border-box;
+}
+#arcade-overlay #arc-topbox .cap { font-weight: bold; }
+#arcade-overlay #arc-toplist { margin: 6px 0 0 18px; padding: 0; }
+#arcade-overlay #arc-topnote { margin-top: 6px; font-size: 10px; color: #404040; }

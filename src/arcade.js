@@ -1,10 +1,15 @@
 // ============================================================
-// SERPENT HQ — SNAKELOR.EXE (arcade machine mini game)
-// A standalone SERPENT OS 95 window on #arcade-overlay, opened
-// from the in-world arcade machine (Tiled object "arcade-machine").
-// Snake in Win95 chrome: arrow keys / WASD, Enter to (re)start,
-// Esc to walk away. High score persists in localStorage only
-// (arcade scores are deliberately NOT anti-cheat protected).
+// SERPENT HQ — SERPENT ARCADE (arcade machines, src/arcade.js)
+// A SERPENT OS 95 window on #arcade-overlay, opened from any
+// in-world arcade machine (Tiled object "arcade-machine" or
+// "arcade-machine-<n>"). Opens on a GAME PICKER: pick a game
+// with the mouse, 1-9, or arrows + Enter. Esc backs out to the
+// picker; Esc again walks away.
+// Games: SNAKELOR.EXE (snake) and XENORIUM.EXE (breakout).
+// High scores: local hiscore per game in localStorage; if the
+// agent is signed in, scores are also filed to Supabase
+// (arcade_scores) and the picker shows TOP AGENTS per game.
+// Arcade scores are deliberately NOT anti-cheat protected.
 // Talks to the game via "serpent-arcade" {open} events, same
 // pattern as serpent-computer / serpent-whiteboard.
 // ============================================================
@@ -12,142 +17,439 @@
 (() => {
   if (document.getElementById("arcade-overlay")) return;
 
-  const COLS = 20;
-  const ROWS = 16;
-  const CELL = 16;
-  const BASE_MS = 150; // tick at score 0, speeds up as you eat
-  const MIN_MS = 70;
+  // ---------- shared constants ----------
+  var W = 320;
+  var H = 256;
 
-  const overlay = document.createElement("div");
+  var GAMES = [
+    {
+      id: "snakelor",
+      exe: "SNAKELOR.EXE",
+      blurb: "Steer the serpent. Eat the eggs. Do not eat yourself.",
+      hiKey: "snakelor_hi",
+    },
+    {
+      id: "xenorium",
+      exe: "XENORIUM.EXE",
+      blurb: "Bounce the probe core. Mine every Xenorium-279 brick.",
+      hiKey: "xenorium_hi",
+    },
+  ];
+
+  // ---------- overlay DOM ----------
+  var overlay = document.createElement("div");
   overlay.id = "arcade-overlay";
   overlay.className = "hidden";
   overlay.innerHTML = `
     <div id="arcade-win">
       <div class="arc-titlebar">
-        <span class="t-text">SNAKELOR.EXE — SERPENT Entertainment Division</span>
+        <span class="t-text" id="arc-title">SERPENT ARCADE — Entertainment Division</span>
         <button class="arc-close tb-btn" title="Walk away">✕</button>
       </div>
       <div class="arc-menubar">
-        <span class="am-title">Game</span>
+        <span class="am-title" id="arc-menu-games" title="Back to the game picker">Games</span>
         <span class="am-title am-help">Help</span>
       </div>
       <div class="arc-body">
-        <canvas id="arcade-canvas" width="${COLS * CELL}" height="${ROWS * CELL}"></canvas>
-        <div class="arc-status">
-          <span>SCORE <b id="arc-score">0</b></span>
-          <span>HI <b id="arc-hi">0</b></span>
-          <span id="arc-state">PRESS ENTER TO PLAY</span>
+        <div id="arcade-picker"></div>
+        <div id="arcade-game" class="hidden">
+          <canvas id="arcade-canvas" width="${W}" height="${H}"></canvas>
+          <div class="arc-status">
+            <span>SCORE <b id="arc-score">0</b></span>
+            <span>HI <b id="arc-hi">0</b></span>
+            <span id="arc-state">PRESS ENTER TO PLAY</span>
+          </div>
         </div>
       </div>
     </div>`;
   document.body.appendChild(overlay);
 
-  const canvas = overlay.querySelector("#arcade-canvas");
-  const ctx = canvas.getContext("2d");
-  const scoreEl = overlay.querySelector("#arc-score");
-  const hiEl = overlay.querySelector("#arc-hi");
-  const stateEl = overlay.querySelector("#arc-state");
-  const helpMenu = overlay.querySelector(".am-help");
+  var pickerEl = overlay.querySelector("#arcade-picker");
+  var gameEl = overlay.querySelector("#arcade-game");
+  var titleEl = overlay.querySelector("#arc-title");
+  var canvas = overlay.querySelector("#arcade-canvas");
+  var ctx = canvas.getContext("2d");
+  var scoreEl = overlay.querySelector("#arc-score");
+  var hiEl = overlay.querySelector("#arc-hi");
+  var stateEl = overlay.querySelector("#arc-state");
 
-  let open = false;
-  let running = false;
-  let snake = [];
-  let dir = { x: 1, y: 0 };
-  let pendingDir = { x: 1, y: 0 };
-  let food = { x: 0, y: 0 };
-  let score = 0;
-  let hi = Number(localStorage.getItem("snakelor_hi") || 0);
-  hiEl.textContent = String(hi);
-  let tickMs = BASE_MS;
-  let lastTick = 0;
-  let raf = 0;
+  // ---------- state ----------
+  var open = false;
+  var view = "picker"; // "picker" | "game"
+  var game = null; // active game def (GAMES entry)
+  var sel = 0; // picker selection index
+  var score = 0;
+  var hi = 0;
+  var running = false;
+  var raf = 0;
+  var lastFrame = 0;
+  var keysDown = {}; // held keys for real-time controls
+
+  function gameById(id) {
+    for (var i = 0; i < GAMES.length; i++) if (GAMES[i].id === id) return GAMES[i];
+    return null;
+  }
 
   function dispatch(o) {
     window.dispatchEvent(new CustomEvent("serpent-arcade", { detail: { open: o } }));
   }
 
-  function placeFood() {
-    let fx = 0, fy = 0;
-    do {
-      fx = Math.floor(Math.random() * COLS);
-      fy = Math.floor(Math.random() * ROWS);
-    } while (snake.some((s) => s.x === fx && s.y === fy));
-    food = { x: fx, y: fy };
+  // ---------- score persistence ----------
+  function loadHi(g) {
+    return Number(localStorage.getItem(g.hiKey) || 0);
   }
 
-  function reset() {
-    snake = [{ x: 6, y: 8 }, { x: 5, y: 8 }, { x: 4, y: 8 }];
-    dir = { x: 1, y: 0 };
-    pendingDir = { x: 1, y: 0 };
+  function submitScore(g, s) {
+    if (!window.SERPENT_GAME || s <= 0) return;
+    window.serpentTrack && window.serpentTrack("arcade_score_submitted", { game: g.id, score: s });
+    Promise.resolve(window.SERPENT_GAME.submitArcadeScore(g.id, s))
+      .then(function () { refreshTop(); })
+      .catch(function () { /* offline is fine, Agent */ });
+  }
+
+  // ---------- picker ----------
+  function buildPicker() {
+    pickerEl.innerHTML = "";
+    GAMES.forEach(function (g, i) {
+      var row = document.createElement("button");
+      row.className = "arc-game" + (i === sel ? " sel" : "");
+      row.type = "button";
+      var keyHint = i < 9 ? String(i + 1) : " ";
+      row.innerHTML =
+        '<span class="ag-head"><b>' + (i + 1) + " — " + g.exe + "</b>" +
+        '<span class="ag-hi">HI ' + loadHi(g) + "</span></span>" +
+        '<span class="ag-blurb">' + g.blurb + "</span>";
+      row.onclick = function () { launch(i); };
+      pickerEl.appendChild(row);
+    });
+    var topbox = document.createElement("div");
+    topbox.id = "arc-topbox";
+    topbox.innerHTML =
+      '<div class="cap">TOP AGENTS</div><ol id="arc-toplist"></ol>' +
+      '<div id="arc-topnote">Sign in to file your scores, Agent.</div>';
+    pickerEl.appendChild(topbox);
+    refreshTop();
+  }
+
+  function refreshTop() {
+    var list = overlay.querySelector("#arc-toplist");
+    var note = overlay.querySelector("#arc-topnote");
+    if (!list) return;
+    var g = GAMES[sel];
+    list.innerHTML = "<li>…</li>";
+    note.textContent = "";
+    if (!window.SERPENT_GAME) { note.textContent = "Scores unavailable in dev mode."; return; }
+    Promise.resolve(window.SERPENT_GAME.getArcadeScores(g.id))
+      .then(function (rows) {
+        if (!rows || !rows.length) { list.innerHTML = "<li>NO SCORES ON FILE</li>"; return; }
+        list.innerHTML = rows
+          .slice(0, 10)
+          .map(function (r) {
+            return "<li>" + escapeHtml(r.codename || "???") + " — " + r.score + "</li>";
+          })
+          .join("");
+      })
+      .catch(function () {
+        list.innerHTML = "<li>SCORE VAULT OFFLINE</li>";
+      });
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  // ============================================================
+  // SNAKELOR.EXE — snake
+  // ============================================================
+  var SNAKE = {
+    cols: 20,
+    rows: 16,
+    cell: 16,
+    baseMs: 150,
+    minMs: 70,
+    body: [],
+    dir: { x: 1, y: 0 },
+    pendingDir: { x: 1, y: 0 },
+    food: { x: 0, y: 0 },
+    tickMs: 150,
+    acc: 0,
+
+    reset: function () {
+      this.body = [{ x: 6, y: 8 }, { x: 5, y: 8 }, { x: 4, y: 8 }];
+      this.dir = { x: 1, y: 0 };
+      this.pendingDir = { x: 1, y: 0 };
+      this.tickMs = this.baseMs;
+      this.acc = 0;
+      this.placeFood();
+    },
+    placeFood: function () {
+      var fx = 0, fy = 0;
+      do {
+        fx = Math.floor(Math.random() * this.cols);
+        fy = Math.floor(Math.random() * this.rows);
+      } while (this.body.some(function (s) { return s.x === fx && s.y === fy; }));
+      this.food = { x: fx, y: fy };
+    },
+    step: function (dt, api) {
+      this.acc += dt * 1000;
+      while (this.acc >= this.tickMs) {
+        this.acc -= this.tickMs;
+        this.dir = this.pendingDir;
+        var head = { x: this.body[0].x + this.dir.x, y: this.body[0].y + this.dir.y };
+        var hitWall = head.x < 0 || head.y < 0 || head.x >= this.cols || head.y >= this.rows;
+        var hitSelf = this.body.some(function (s) { return s.x === head.x && s.y === head.y; });
+        if (hitWall || hitSelf) { api.gameOver(); return; }
+        this.body.unshift(head);
+        if (head.x === this.food.x && head.y === this.food.y) {
+          api.addScore(10);
+          this.tickMs = Math.max(this.minMs, this.baseMs - Math.floor(api.score() / 10) * 6);
+          this.placeFood();
+        } else {
+          this.body.pop();
+        }
+      }
+    },
+    onKey: function (kk) {
+      var nd = null;
+      if (kk === "arrowup" || kk === "w") nd = { x: 0, y: -1 };
+      else if (kk === "arrowdown" || kk === "s") nd = { x: 0, y: 1 };
+      else if (kk === "arrowleft" || kk === "a") nd = { x: -1, y: 0 };
+      else if (kk === "arrowright" || kk === "d") nd = { x: 1, y: 0 };
+      if (nd && running && (nd.x !== -this.dir.x || nd.y !== -this.dir.y)) this.pendingDir = nd;
+    },
+    draw: function () {
+      var c = this.cell;
+      ctx.fillStyle = "#02120a";
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "rgba(255,255,255,0.03)";
+      for (var x = 0; x < this.cols; x++)
+        for (var y = 0; y < this.rows; y++)
+          if ((x + y) % 2 === 0) ctx.fillRect(x * c, y * c, c, c);
+      ctx.fillStyle = "#ff4040";
+      ctx.beginPath();
+      ctx.arc(this.food.x * c + c / 2, this.food.y * c + c / 2, c / 2 - 3, 0, Math.PI * 2);
+      ctx.fill();
+      var self = this;
+      this.body.forEach(function (s, i) {
+        ctx.fillStyle = i === 0 ? "#7dff7d" : i % 2 === 0 ? "#3fbf3f" : "#2f9f2f";
+        ctx.fillRect(s.x * c + 1, s.y * c + 1, c - 2, c - 2);
+      });
+    },
+    help: "SNAKELOR.EXE\n\nArrow keys or WASD to steer. Eat the serpent eggs.\nDo not eat yourself. SERPENT is family.\n\nEsc backs out. (Gary has the record. Gary says.)",
+  };
+
+  // ============================================================
+  // XENORIUM.EXE — breakout (mine the Xenorium-279 bricks)
+  // ============================================================
+  var XENO = {
+    rows: 6,
+    cols: 10,
+    brickW: 30,
+    brickH: 12,
+    gap: 2,
+    top: 40,
+    colors: ["#b14aed", "#8a2be2", "#6a5acd", "#4b9fe0", "#20b2aa", "#2f9f2f"],
+    padW: 48,
+    padH: 8,
+    padY: 232,
+    ballR: 4,
+    baseSpeed: 130,
+
+    bricks: [],
+    padX: 136,
+    ball: null,
+    lives: 3,
+    wave: 1,
+    speed: 130,
+
+    reset: function () {
+      this.padX = (W - this.padW) / 2;
+      this.lives = 3;
+      this.wave = 1;
+      this.buildBricks();
+      this.holdBall();
+    },
+    buildBricks: function () {
+      this.bricks = [];
+      for (var r = 0; r < this.rows; r++)
+        for (var c = 0; c < this.cols; c++)
+          this.bricks.push({ x: 10 + c * (this.brickW + this.gap), y: this.top + r * (this.brickH + this.gap), r: r, alive: true });
+    },
+    holdBall: function () {
+      this.ball = { x: this.padX + this.padW / 2, y: this.padY - this.ballR - 1, vx: 0, vy: 0, held: true };
+    },
+    launch: function () {
+      if (!this.ball.held) return;
+      this.speed = this.baseSpeed + (this.wave - 1) * 15;
+      var ang = (-Math.PI / 2) + (Math.random() - 0.5) * 0.8;
+      this.ball.vx = Math.cos(ang) * this.speed;
+      this.ball.vy = Math.sin(ang) * this.speed;
+      this.ball.held = false;
+    },
+    step: function (dt, api) {
+      // paddle: arrows / A D held
+      var pv = 220 * dt;
+      if (keysDown["arrowleft"] || keysDown["a"]) this.padX -= pv;
+      if (keysDown["arrowright"] || keysDown["d"]) this.padX += pv;
+      if (this.padX < 0) this.padX = 0;
+      if (this.padX > W - this.padW) this.padX = W - this.padW;
+      if (this.ball.held) {
+        this.ball.x = this.padX + this.padW / 2;
+        this.ball.y = this.padY - this.ballR - 1;
+        return;
+      }
+      var b = this.ball;
+      var steps = Math.max(1, Math.ceil((Math.hypot(b.vx, b.vy) * dt) / 4));
+      var sdt = dt / steps;
+      for (var s = 0; s < steps; s++) {
+        b.x += b.vx * sdt;
+        b.y += b.vy * sdt;
+        if (b.x < this.ballR) { b.x = this.ballR; b.vx = Math.abs(b.vx); }
+        if (b.x > W - this.ballR) { b.x = W - this.ballR; b.vx = -Math.abs(b.vx); }
+        if (b.y < this.ballR) { b.y = this.ballR; b.vy = Math.abs(b.vy); }
+        // paddle bounce: angle depends on where it lands
+        if (b.vy > 0 && b.y >= this.padY - this.ballR && b.y <= this.padY + this.padH && b.x > this.padX - this.ballR && b.x < this.padX + this.padW + this.ballR) {
+          b.y = this.padY - this.ballR;
+          var rel = ((b.x - this.padX) / this.padW - 0.5) * 2; // -1..1
+          var a = -Math.PI / 2 + rel * (Math.PI / 3);
+          var sp = Math.hypot(b.vx, b.vy) * 1.02;
+          b.vx = Math.cos(a) * sp;
+          b.vy = Math.sin(a) * sp;
+        }
+        // bricks
+        for (var i = 0; i < this.bricks.length; i++) {
+          var br = this.bricks[i];
+          if (!br.alive) continue;
+          if (b.x > br.x - this.ballR && b.x < br.x + this.brickW + this.ballR && b.y > br.y - this.ballR && b.y < br.y + this.brickH + this.ballR) {
+            br.alive = false;
+            api.addScore(10);
+            // bounce axis: compare penetration depths
+            var dx = Math.min(Math.abs(b.x - br.x), Math.abs(b.x - (br.x + this.brickW)));
+            var dy = Math.min(Math.abs(b.y - br.y), Math.abs(b.y - (br.y + this.brickH)));
+            if (dx < dy) b.vx = -b.vx; else b.vy = -b.vy;
+            break;
+          }
+        }
+        // dropped the core
+        if (b.y > H + this.ballR) {
+          this.lives--;
+          if (this.lives <= 0) { api.gameOver(); return; }
+          this.holdBall();
+          api.setState("CORE LOST — " + this.lives + " LEFT. ENTER TO LAUNCH");
+          return;
+        }
+      }
+      // wave cleared
+      if (this.bricks.every(function (br) { return !br.alive; })) {
+        this.wave++;
+        this.buildBricks();
+        this.holdBall();
+        api.setState("SEAM " + this.wave + " — ENTER TO LAUNCH");
+      }
+    },
+    onKey: function (kk) {
+      if (kk === "enter") this.launch();
+    },
+    draw: function () {
+      ctx.fillStyle = "#0a0212";
+      ctx.fillRect(0, 0, W, H);
+      var self = this;
+      this.bricks.forEach(function (br) {
+        if (!br.alive) return;
+        ctx.fillStyle = self.colors[br.r % self.colors.length];
+        ctx.fillRect(br.x, br.y, self.brickW, self.brickH);
+        ctx.fillStyle = "rgba(255,255,255,0.25)";
+        ctx.fillRect(br.x, br.y, self.brickW, 2);
+      });
+      ctx.fillStyle = "#7dff7d";
+      ctx.fillRect(this.padX, this.padY, this.padW, this.padH);
+      ctx.fillStyle = "#fff";
+      ctx.beginPath();
+      ctx.arc(this.ball.x, this.ball.y, this.ballR, 0, Math.PI * 2);
+      ctx.fill();
+      // lives as small cores in the corner
+      for (var l = 0; l < this.lives; l++) {
+        ctx.beginPath();
+        ctx.arc(8 + l * 12, H - 8, 3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    },
+    help: "XENORIUM.EXE\n\nArrow keys or A/D to move the mining rig. Enter launches the probe core.\nMine every Xenorium-279 brick. The Order of Hades must not get it first.\n\nClearing a seam starts a fresh one, faster. Three cores per agent.",
+  };
+
+  var IMPL = { snakelor: SNAKE, xenorium: XENO };
+
+  // ---------- shared game flow ----------
+  function api() {
+    return {
+      addScore: function (n) {
+        score += n;
+        scoreEl.textContent = String(score);
+      },
+      score: function () { return score; },
+      setState: function (t) { stateEl.textContent = t; },
+      gameOver: gameOver,
+    };
+  }
+
+  function startRound() {
     score = 0;
-    tickMs = BASE_MS;
-    placeFood();
     scoreEl.textContent = "0";
-  }
-
-  function start() {
-    reset();
+    IMPL[game.id].reset();
     running = true;
-    stateEl.textContent = "GOOD LUCK, AGENT";
-    lastTick = performance.now();
+    if (game.id === "xenorium") stateEl.textContent = "ENTER TO LAUNCH THE CORE";
+    else stateEl.textContent = "GOOD LUCK, AGENT";
   }
 
   function gameOver() {
     running = false;
-    window.serpentTrack && window.serpentTrack("arcade_game_over", { score: score });
+    window.serpentTrack && window.serpentTrack("arcade_game_over", { game: game.id, score: score });
     if (score > hi) {
       hi = score;
-      localStorage.setItem("snakelor_hi", String(hi));
+      localStorage.setItem(game.hiKey, String(hi));
       hiEl.textContent = String(hi);
     }
-    stateEl.textContent = "SNAKELOR FEEDS. ENTER TO RETRY";
-  }
-
-  function tick() {
-    dir = pendingDir;
-    const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
-    const hitWall = head.x < 0 || head.y < 0 || head.x >= COLS || head.y >= ROWS;
-    const hitSelf = snake.some((s) => s.x === head.x && s.y === head.y);
-    if (hitWall || hitSelf) { gameOver(); return; }
-    snake.unshift(head);
-    if (head.x === food.x && head.y === food.y) {
-      score += 10;
-      scoreEl.textContent = String(score);
-      tickMs = Math.max(MIN_MS, BASE_MS - Math.floor(score / 10) * 6);
-      placeFood();
-    } else {
-      snake.pop();
-    }
-  }
-
-  function draw() {
-    // CRT-dark field
-    ctx.fillStyle = "#02120a";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    // faint grid
-    ctx.fillStyle = "rgba(255,255,255,0.03)";
-    for (let x = 0; x < COLS; x++)
-      for (let y = 0; y < ROWS; y++)
-        if ((x + y) % 2 === 0) ctx.fillRect(x * CELL, y * CELL, CELL, CELL);
-    // food (serpent egg)
-    ctx.fillStyle = "#ff4040";
-    ctx.beginPath();
-    ctx.arc(food.x * CELL + CELL / 2, food.y * CELL + CELL / 2, CELL / 2 - 3, 0, Math.PI * 2);
-    ctx.fill();
-    // snake (snakelor itself)
-    snake.forEach((s, i) => {
-      ctx.fillStyle = i === 0 ? "#7dff7d" : i % 2 === 0 ? "#3fbf3f" : "#2f9f2f";
-      ctx.fillRect(s.x * CELL + 1, s.y * CELL + 1, CELL - 2, CELL - 2);
-    });
+    submitScore(game, score);
+    stateEl.textContent = (game.id === "snakelor" ? "SNAKELOR FEEDS" : "CORE EXHAUSTED") + ". ENTER TO RETRY";
   }
 
   function loop(now) {
-    if (!open) return;
-    if (running && now - lastTick >= tickMs) {
-      lastTick = now;
-      tick();
-    }
-    draw();
+    if (!open || view !== "game") return;
+    var dt = Math.min((now - lastFrame) / 1000, 0.1);
+    lastFrame = now;
+    if (running) IMPL[game.id].step(dt, api());
+    IMPL[game.id].draw();
+    raf = requestAnimationFrame(loop);
+  }
+
+  function showPicker() {
+    view = "picker";
+    game = null;
+    running = false;
+    gameEl.classList.add("hidden");
+    pickerEl.classList.remove("hidden");
+    titleEl.textContent = "SERPENT ARCADE — Entertainment Division";
+    buildPicker();
+  }
+
+  function launch(i) {
+    game = GAMES[i];
+    sel = i;
+    hi = loadHi(game);
+    hiEl.textContent = String(hi);
+    view = "game";
+    pickerEl.classList.add("hidden");
+    gameEl.classList.remove("hidden");
+    titleEl.textContent = game.exe + " — SERPENT Entertainment Division";
+    IMPL[game.id].reset();
+    running = false;
+    score = 0;
+    scoreEl.textContent = "0";
+    stateEl.textContent = "PRESS ENTER TO PLAY";
+    lastFrame = performance.now();
+    cancelAnimationFrame(raf);
     raf = requestAnimationFrame(loop);
   }
 
@@ -157,43 +459,57 @@
     overlay.classList.toggle("hidden", !o);
     dispatch(o);
     if (o) {
-      reset();
-      running = false;
-      stateEl.textContent = "PRESS ENTER TO PLAY";
-      lastTick = performance.now();
-      raf = requestAnimationFrame(loop);
+      showPicker();
     } else {
       running = false;
       cancelAnimationFrame(raf);
     }
   }
 
-  window.addEventListener("keydown", (e) => {
+  // ---------- input ----------
+  window.addEventListener("keydown", function (e) {
     if (!open) return;
-    if (["arrowup", "arrowdown", "arrowleft", "arrowright", " "].includes(e.key.toLowerCase()))
-      e.preventDefault();
+    var kk = e.key.toLowerCase();
+    if (["arrowup", "arrowdown", "arrowleft", "arrowright", " "].includes(kk)) e.preventDefault();
     if (e.target instanceof HTMLInputElement) return;
-    const kk = e.key.toLowerCase();
-    if (kk === "escape") { setOpen(false); return; }
-    if (kk === "enter") { if (!running) start(); return; }
-    let nd = null;
-    if (kk === "arrowup" || kk === "w") nd = { x: 0, y: -1 };
-    else if (kk === "arrowdown" || kk === "s") nd = { x: 0, y: 1 };
-    else if (kk === "arrowleft" || kk === "a") nd = { x: -1, y: 0 };
-    else if (kk === "arrowright" || kk === "d") nd = { x: 1, y: 0 };
-    if (nd && running) {
-      // no 180-degree turns into yourself
-      if (nd.x !== -dir.x || nd.y !== -dir.y) pendingDir = nd;
+    keysDown[kk] = true;
+
+    if (kk === "escape") {
+      if (view === "game") showPicker();
+      else setOpen(false);
+      return;
     }
+    if (view === "picker") {
+      var n = parseInt(kk, 10);
+      if (n >= 1 && n <= GAMES.length) { launch(n - 1); return; }
+      if (kk === "arrowdown" || kk === "s") { sel = Math.min(sel + 1, GAMES.length - 1); buildPicker(); return; }
+      if (kk === "arrowup" || kk === "w") { sel = Math.max(sel - 1, 0); buildPicker(); return; }
+      if (kk === "enter") { launch(sel); return; }
+      return;
+    }
+    // game view
+    if (kk === "enter") {
+      if (!running) startRound();
+      else IMPL[game.id].onKey(kk);
+      return;
+    }
+    IMPL[game.id].onKey(kk);
   });
 
-  (overlay.querySelector(".arc-close")).onclick = () => setOpen(false);
-  helpMenu.onclick = () => {
-    alert("SNAKELOR.EXE\n\nArrow keys or WASD to steer. Eat the serpent eggs.\nDo not eat yourself. SERPENT is family.\n\nEsc walks away. High score is stored on this machine only. (Gary has the record. Gary says.)");
+  window.addEventListener("keyup", function (e) {
+    keysDown[e.key.toLowerCase()] = false;
+  });
+
+  overlay.querySelector(".arc-close").onclick = function () { setOpen(false); };
+  overlay.querySelector("#arc-menu-games").onclick = function () { if (view === "game") showPicker(); };
+  overlay.querySelector(".am-help").onclick = function () {
+    alert(view === "game" && game ? IMPL[game.id].help
+      : "SERPENT ARCADE\n\nPick a game with the mouse, number keys, or arrows + Enter.\nEsc backs out. High scores are filed to HQ if you are signed in.\n\nArcade scores are not anti-cheat protected. We know, Gary. We know.");
   };
 
+  // Public API (main.ts opens any "arcade-machine*" hotspot through this).
   window.SNAKELOR = {
-    open: () => setOpen(true),
-    close: () => setOpen(false),
+    open: function () { setOpen(true); },
+    close: function () { setOpen(false); },
   };
 })();
