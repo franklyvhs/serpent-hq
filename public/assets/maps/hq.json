@@ -433,6 +433,52 @@
         }, 
         {
          "draworder":"topdown",
+         "id":18,
+         "name":"arcade-machine-2",
+         "objects":[
+                {
+                 "height":10.5,
+                 "id":14,
+                 "name":"arcade-machine-2",
+                 "opacity":1,
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":10.75,
+                 "x":514.75,
+                 "y":114.25
+                }],
+         "opacity":1,
+         "type":"objectgroup",
+         "visible":true,
+         "x":0,
+         "y":0
+        }, 
+        {
+         "draworder":"topdown",
+         "id":17,
+         "name":"arcade-machine-1",
+         "objects":[
+                {
+                 "height":11,
+                 "id":15,
+                 "name":"arcade-machine-1",
+                 "opacity":1,
+                 "rotation":0,
+                 "type":"point",
+                 "visible":true,
+                 "width":11.75,
+                 "x":497.5,
+                 "y":114
+                }],
+         "opacity":1,
+         "type":"objectgroup",
+         "visible":true,
+         "x":0,
+         "y":0
+        }, 
+        {
+         "draworder":"topdown",
          "id":4,
          "name":"Objects",
          "objects":[
@@ -536,12 +582,12 @@
          "offsety":6.66666666666667,
          "opacity":1,
          "type":"objectgroup",
-         "visible":false,
+         "visible":true,
          "x":0,
          "y":0
         }],
- "nextlayerid":17,
- "nextobjectid":14,
+ "nextlayerid":19,
+ "nextobjectid":16,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",
