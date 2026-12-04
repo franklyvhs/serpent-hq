@@ -131,7 +131,7 @@ let facing: "right" | "up" | "left" | "down" = "down";
 let walkTimer = 0; // seconds, drives the manual walk animation
 let idleTimer = 0; // seconds, drives the idle sway while standing
 const range = (n: number) => Array.from({ length: n }, (_i) => _i);
-// Agent K is one whole-set sheet from the LimeZu Character Generator
+// Special Agent K is one whole-set sheet from the LimeZu Character Generator
 // (serpent_agent_k.png, 896x640 = 56x20 slices of 16x32). Row 0 is the
 // static band (frames 0-3: right/up/left/down), row 1 the idle sway,
 // row 2 the walk cycle. Inside an animation band, frames group by
@@ -210,14 +210,25 @@ window.addEventListener("serpent-arcade", ((e: CustomEvent) => {
   if (arcadeOpen) for (const kk of Object.keys(keys)) keys[kk] = false;
 }) as EventListener);
 
+// The personnel filing cabinet (src/personnel.js) pauses movement too.
+let personnelOpen = false;
+window.addEventListener("serpent-personnel", ((e: CustomEvent) => {
+  personnelOpen = !!e.detail?.open;
+  if (personnelOpen) for (const kk of Object.keys(keys)) keys[kk] = false;
+}) as EventListener);
+
 const INTERACTABLES: Record<string, { label: string; action: () => void }> = {
   "contract-console": {
-    label: "Agent K's computer",
+    label: "Special Agent K's computer",
     action: () => (window as any).SERPENT_COMPUTER?.open(),
   },
   "arcade-machine": {
     label: "Arcade machine",
     action: () => (window as any).SNAKELOR?.open(),
+  },
+  "personnel-file": {
+    label: "Personnel files",
+    action: () => (window as any).PERSONNEL?.open(),
   },
   "notice-board": {
     label: "HQ notice board",
@@ -248,6 +259,9 @@ const INTERACTABLES: Record<string, { label: string; action: () => void }> = {
 function interactableDef(name: string): { label: string; action: () => void } | undefined {
   if (INTERACTABLES[name]) return INTERACTABLES[name];
   if (name.startsWith("arcade-machine")) return INTERACTABLES["arcade-machine"];
+  // Personnel cabinets: any "personnel-file" / "personnel-file-<n>"
+  // point object opens the same filing window.
+  if (name.startsWith("personnel-file")) return INTERACTABLES["personnel-file"];
   // Radios: every "radio" / "radio-<n>" point object toggles the SAME
   // player (one shared broadcast across HQ), so multiple radios on the
   // map all control the one radio stream.
@@ -271,7 +285,7 @@ function nearestInteractable(): { spot: Hotspot; def: { label: string; action: (
 // The cast lives in public/content/npcs.json (Frank edits it there);
 // each NPC is placed via a Tiled point object named "npc-<id>" on the
 // map's "Objects" layer (a plain x/y in the JSON works as a fallback).
-// Sprites follow the same whole-set export pattern as Agent K
+// Sprites follow the same whole-set export pattern as Special Agent K
 // (896x640 = 56x20 slices of 16x32, band order verified Nov 21).
 // Until a sprite PNG exists at the configured path the NPC renders as
 // a colored placeholder block with a name tag, so the cast can be
@@ -993,7 +1007,7 @@ async function buildWorld() {
   if (c) consolePos = { x: c.x, y: c.y + (c.height || 0) };
   fitCamera();
 
-  // Agent K: the whole-set generator export, one PNG. (Earlier this ran
+  // Special Agent K: the whole-set generator export, one PNG. (Earlier this ran
   // as one PNG per animation, and before that as a `frames` quad array —
   // the quad path renders blank outside the sheet's top-left 64x64 px,
   // root cause unknown; slices work everywhere, keep using slices.)
@@ -1202,7 +1216,7 @@ window.addEventListener("keyup", (e) => {
 
 function overlaysDown(): boolean {
   return modal.classList.contains("hidden") && authOverlay.classList.contains("hidden")
-    && !computerOpen && !whiteboardOpen && !arcadeOpen && !dialogueOpen && !welcomeOpen;
+    && !computerOpen && !whiteboardOpen && !arcadeOpen && !personnelOpen && !dialogueOpen && !welcomeOpen;
 }
 
 // ---------- first-visit welcome ----------
@@ -1260,7 +1274,7 @@ async function initAuth() {
   else authOverlay.classList.remove("hidden");
   supabase.auth.onAuthStateChange(async (_event, s) => {
     if (s) { authOverlay.classList.add("hidden"); await onSignedIn(); }
-    else { authOverlay.classList.remove("hidden"); userId = null; solved.clear(); score = 0; agentEl.textContent = "Agent K"; scoreEl.textContent = "0 pts"; }
+    else { authOverlay.classList.remove("hidden"); userId = null; solved.clear(); score = 0; agentEl.textContent = "Special Agent K"; scoreEl.textContent = "0 pts"; }
   });
 }
 
@@ -1507,7 +1521,7 @@ async function loadDevAnswers() {
 
 // ---------- boot ----------
 scoreEl.textContent = "0 pts";
-agentEl.textContent = "Agent K";
+agentEl.textContent = "Special Agent K";
 // Loading watchdog (Dec 4): a GPU/driver wedge can freeze the load
 // forever with NO error and NO message (prompted by a player's
 // full-system crash during a load). After 25s, replace the silent
@@ -1547,61 +1561,3 @@ buildWorld()
   submitAnswer: async (c: Contract, answer: string) => {
     let res: { correct: boolean; error?: string };
     try {
-      res = await checkAnswer(c, answer);
-    } catch {
-      return { correct: false, error: "Connection error. Try again." };
-    }
-    if (res.correct && !solved.has(c.slug)) {
-      solved.add(c.slug);
-      score += c.points;
-      scoreEl.textContent = score + " pts";
-    }
-    return res;
-  },
-  getLeaderboard: async () => {
-    if (!supabase) return [];
-    const { data } = await supabase
-      .from("leaderboard")
-      .select("codename, points, contracts_solved")
-      .order("points", { ascending: false })
-      .limit(50);
-    return data ?? [];
-  },
-  getCodename: () => codenameInput.value || agentEl.textContent || "Agent K",
-  saveCodename: async (name: string) => {
-    if (!supabase || !userId) return { ok: false, error: "Sign in first, Agent." };
-    const { error } = await supabase.from("profiles").update({ codename: name }).eq("id", userId);
-    if (error) {
-      return {
-        ok: false,
-        error: error.message.includes("duplicate")
-          ? "Codename taken. You are not the only agent with taste."
-          : "Rename failed: " + error.message,
-      };
-    }
-    agentEl.textContent = name;
-    codenameInput.value = name;
-    return { ok: true };
-  },
-  // Arcade (src/arcade.js): persistent but NOT anti-cheat protected by design.
-  submitArcadeScore: async (game: string, arcScore: number) => {
-    if (!supabase || !userId) return { ok: false, error: "Sign in first, Agent." };
-    const { error } = await supabase
-      .from("arcade_scores")
-      .insert({ profile_id: userId, game, score: arcScore });
-    if (error) return { ok: false, error: error.message };
-    return { ok: true };
-  },
-  getArcadeScores: async (game: string) => {
-    if (!supabase) return [];
-    const { data } = await supabase
-      .from("arcade_top")
-      .select("codename, score")
-      .eq("game", game)
-      .order("score", { ascending: false })
-      .limit(10);
-    return data ?? [];
-  },
-  logout: () => logoutBtn.click(),
-};
-
