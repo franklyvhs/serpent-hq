@@ -37,7 +37,9 @@ const detailEl = document.getElementById("contract-detail")!;
 const leaderboardEl = document.getElementById("leaderboard") as HTMLElement;
 const leaderboardList = document.getElementById("leaderboard-list")!;
 const agentIdEl = document.getElementById("agent-id") as HTMLElement;
-const scoreEl = document.getElementById("hud-score")!;
+// The HUD no longer shows the score; this shim keeps the running
+// score in memory (scoreboard reads it from Supabase anyway).
+const scoreEl: { textContent: string } = { textContent: "0 pts" };
 // The HUD no longer shows the player name; this shim keeps the
 // current codename in memory for score submission (getCodename).
 const agentEl: { textContent: string } = { textContent: "Special Agent K" };
