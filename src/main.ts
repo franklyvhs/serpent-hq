@@ -968,7 +968,15 @@ function playerSolidAt(px: number, py: number): boolean {
 function npcBlockingAt(px: number, py: number): boolean {
   for (const npc of npcs) {
     if (npc.hidden) continue;
-    if (Math.abs(px - npc.px) < 14 && py > npc.py - 20 && py < npc.py + 4) return true;
+    // Seated NPCs block their WHOLE chair footprint (Frank Dec 4: the
+    // slim torso box still let the player squeeze onto the chair,
+    // between a sitter and the backrest): wider and 2 tiles taller
+    // than the standing box, so nobody can stand "inside" the chair
+    // from any side. Standing NPCs keep the slim torso box.
+    const sit = !!npc.sit;
+    const hw = sit ? 16 : 14;
+    const top = npc.py - (sit ? 36 : 20);
+    if (Math.abs(px - npc.px) < hw && py > top && py < npc.py + 4) return true;
   }
   return false;
 }
