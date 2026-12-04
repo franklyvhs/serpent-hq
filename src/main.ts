@@ -218,6 +218,19 @@ const INTERACTABLES: Record<string, { label: string; action: () => void }> = {
     label: "Coffee machine",
     action: () => toast("The machine sputters to life. Morale restored. Back to work, Agent."),
   },
+  "radio": {
+    label: "Radio",
+    action: () => {
+      // src/radio.js: E toggles the HQ radio. Ambient music (constant
+      // volume, whole map); plays /assets/audio/radio-loop.mp3 if Frank
+      // drops one in, otherwise the built-in WebAudio synth vamp.
+      const on = (window as any).SERPENT_RADIO?.toggle?.();
+      window.serpentTrack?.("radio_toggled", { state: on ? "on" : "off" });
+      toast(on
+        ? "The radio crackles to life. Morale Division thanks you for your cooperation."
+        : "The radio clicks off. Suspiciously quiet in here, Agent.");
+    },
+  },
 };
 
 // Hotspot name lookup: exact entries first; any extra machine named
