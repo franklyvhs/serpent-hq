@@ -1,11 +1,13 @@
 // ============================================================
 // SERPENT HQ — PERSONNEL.EXE (the personnel filing cabinet)
-// A SERPENT OS window with a classified dossier per staff
-// member, plus one for Special Agent K (that's you).
+// A SERPENT OS window with a dossier per staff member plus
+// one for Special Agent K (the player). Structure per file:
+// DETAILS / STATS / BIO / NOTES. Portraits load from
+// /assets/personnel/<id>.png and fall back to a color block
+// with the agent's initials when no PNG exists.
 // Frank paints a Tiled point object named "personnel-file"
-// (or "personnel-file-<n>") on the map; main.ts opens this
-// via window.PERSONNEL.open(). Files marked "REDACTED" stay
-// that way until the Oversight Directorate says otherwise.
+// (or "personnel-file-<n>"); main.ts opens this via
+// window.PERSONNEL.open().
 // ============================================================
 (function () {
   "use strict";
@@ -14,189 +16,253 @@
     {
       id: "k",
       name: "Special Agent K",
-      photo: "K",
+      unit: "Field Operations",
+      role: "Field Operative",
+      initials: "K",
       color: "#4b9fe0",
       fileNo: "SER-000-001",
-      role: "Field Operative (that is you)",
-      dept: "Field Operations",
-      clearance: "LEVEL 5 (self-reported)",
-      status: "ACTIVE",
+      details: {
+        role: "Field Operative",
+        dept: "Field Operations",
+        clearance: "LEVEL 5",
+        status: "ACTIVE — CONTRACT ASSIGNMENTS",
+      },
+      stats: null, // withheld
+      bio: "SERPENT's primary field operative, assigned to contract work conducted outside headquarters. Responsible for reconnaissance, intelligence gathering and target verification on behalf of the agency. The subject maintains this file personally; the full history is sealed at Level 6 and may be requested from the Directorate of Operations.",
       notes: [
-        "This file is you. Writing in it is a conflict of interest, which is exactly how SERPENT does things.",
-        "Competence rating: under review by the subject. The review keeps going well.",
-        "Known associates: one rubber spoon (lost), one coffee machine (loyal), one notice board (write-only).",
-        "The remainder of this page is REDACTED pending the subject's own authorization. Take it up with yourself.",
+        "Current assignments are tracked through the Contract Console.",
+        "Field reports are filed after each contract.",
+        "Corrections to this record should be addressed to the subject directly.",
       ],
     },
     {
       id: "klumgongyn",
       name: "Klumgongyn",
-      photo: "KL",
+      unit: "Xenodiplomatic Liaison",
+      role: "Liaison Officer",
+      initials: "KL",
       color: "#6edc8c",
       fileNo: "SER-000-007",
-      role: "Xenodiplomatic Liaison",
-      dept: "Middle Management (allegedly)",
-      clearance: "COSMIC (own term)",
-      status: "IN REVIEW. PERMANENTLY.",
+      details: {
+        role: "Liaison Officer",
+        dept: "Xenodiplomatic Liaison Office",
+        clearance: "COSMIC",
+        status: "ASSIGNED TO HQ — PERMANENT",
+      },
+      stats: { FIELDWORK: 4, ANALYSIS: 8, COMBAT: 5, DIPLOMACY: 10 },
+      bio: "Official delegate from the Volrac people of the planet Varnyr, seconded to SERPENT as xenodiplomatic liaison. Manages off-world relations, equipment requisitions and the agency's financial administration, which runs through Tiberian Dynamics Worldwide. Operates under standing arrangements negotiated with the founding directorate.",
       notes: [
-        "Point of contact for all off-world matters. Home system: Varnyr. Three (3) moons. Do not schedule meetings during tide season.",
-        "Signs requisitions in blue ink or blood. Blood is faster. Both are on file as valid Form 27-B completions.",
-        "Chess doubles partner of Agent Meyer. Undefeated. Declines rematches with Analyst Huang. This is the only known weakness on record.",
-        "Cover employer: Tiberian Dynamics Worldwide, a perfectly normal software company. Stop asking.",
+        "Native system: Varnyr (three moons).",
+        "Authorizes equipment requisitions; Form 27-B applies.",
+        "Financial records held by Tiberian Dynamics Worldwide.",
+        "Maintains an active chess rating; ranked doubles with Agent Meyer.",
       ],
     },
     {
       id: "julia",
       name: "Julia Sharpe",
-      photo: "JS",
+      unit: "Directorate of Operations",
+      role: "The Overseer",
+      initials: "JS",
       color: "#aa82c8",
       fileNo: "SER-000-002",
-      role: "The Overseer",
-      dept: "Directorate of Operations",
-      clearance: "LEVEL 6",
-      status: "ON SITE. KNOCK.",
+      details: {
+        role: "The Overseer",
+        dept: "Directorate of Operations",
+        clearance: "LEVEL 6",
+        status: "ON SITE",
+      },
+      stats: { FIELDWORK: 7, ANALYSIS: 9, COMBAT: 6, DIPLOMACY: 10 },
+      bio: "Former MI6 officer, callsign Sable. Joined SERPENT after the Prague exchange, in which a hostage operation she was handling was revealed as a setup and turned inside out, resulting in the capture of an entire Order of Hades cell. Recruited personally by Edmund Vance. Oversees the political cover of the entire operation and directs the Directorate of Operations from HQ.",
       notes: [
-        "Ex-MI6. Callsign: Sable. A negotiator's callsign should be something the other side can't quite catch.",
-        "Recruited via postcard by Edmund Vance. The postcard read 'You'll know when it's time.' Infuriating man. He was right.",
-        "The Prague Exchange: officially logged as 'a routine debrief.' For the unofficial version, see clearance LEVEL 6 and above. You have LEVEL 5. Self-reported.",
-        "Maintains political cover for the entire operation. Three parliaments have quietly forgotten SERPENT exists. She intends to keep it that way.",
+        "Maintains political cover for the operation across three parliaments.",
+        "Prague operation record sealed at Level 6.",
+        "Recruited via personal correspondence by E. Vance.",
+        "Direct superior for all field personnel matters.",
       ],
     },
     {
       id: "oriana",
       name: "Oriana Olivetti",
-      photo: "OO",
+      unit: "Field Operations — Signals",
+      role: "Counter-Surveillance",
+      initials: "OO",
       color: "#5aaae6",
       fileNo: "SER-000-011",
-      role: "Counter-Surveillance (SIGINT)",
-      dept: "Field Operations — Signals",
-      clearance: "LEVEL 4",
-      status: "AT HER TERMINAL. DO NOT TOUCH THE MATE GOURD.",
+      details: {
+        role: "Counter-Surveillance (SIGINT)",
+        dept: "Field Operations — Signals",
+        clearance: "LEVEL 4",
+        status: "AT HER TERMINAL",
+      },
+      stats: { FIELDWORK: 6, ANALYSIS: 9, COMBAT: 4, TECHNICAL: 10 },
+      bio: "Signals intelligence specialist focused on counter-surveillance: detection of hostile telemetry, interception, and operational security for field teams. Conducted Operation Runner, in which civilian vacation photography was repurposed as location intelligence. Runs signal diagnostics on all devices entering headquarters.",
       notes: [
-        "Detects leaks: phone telemetry, hostile signals, and gossip, in ascending order of accuracy.",
-        "Operation Runner: her vacation photos became location intelligence. Hobbies are officially on-the-record productivity.",
-        "Mate protocol: boiling water, metal straw, no sugar. Violations will be continued in Spanish.",
-        "Assessed your phone on her way past. You will hear about it after lunch.",
+        "All personal devices are subject to inspection on entry.",
+        "Author of the HQ signal-security protocols.",
+        "Operational reference: Operation Runner (successful).",
+        "Personal effects on her desk are not to be handled.",
       ],
     },
     {
       id: "dmitri",
       name: "Dmitri Zechev",
-      photo: "DZ",
+      unit: "Offensive Security",
+      role: "Red Team Lead",
+      initials: "DZ",
       color: "#e6aa5a",
       fileNo: "SER-000-009",
-      role: "Red Team Lead",
-      dept: "Offensive Security",
-      clearance: "LEVEL 4",
-      status: "INSIDE SOMEONE'S FIREWALL.",
+      details: {
+        role: "Red Team Lead",
+        dept: "Offensive Security",
+        clearance: "LEVEL 4",
+        status: "ON OPERATIONS",
+      },
+      stats: { FIELDWORK: 5, ANALYSIS: 8, COMBAT: 3, TECHNICAL: 10 },
+      bio: "Self-taught programmer and former investigative journalist. Early exposés contributed to the collapse of a corrupt government; the resulting indictment is preserved in his office. Leads the red team, running offensive operations against hostile infrastructure, including intrusion campaigns attributed to the Order of Hades.",
       notes: [
-        "Self-taught at age seven, on a machine that booted out of pure spite. Do not lend him equipment you like.",
-        "Returns hostile phishing campaigns with the sender's own infrastructure inside. Petty is on file as a core competency.",
-        "First exposé helped take down a corrupt government. The indictment is framed above his desk at a suspiciously convenient angle.",
-        "Rule one of red team: if you are polite to the firewall, you deserve to be logged.",
+        "Authorized for offensive operations against designated hostile networks.",
+        "Handles hostile intrusion attempts on SERPENT infrastructure.",
+        "Early career: investigative journalism; first indictment on office display.",
+        "Red team protocol: document everything, log everyone.",
       ],
     },
     {
       id: "mei",
       name: "Mei Huang",
-      photo: "MH",
+      unit: "Directorate of Analysis",
+      role: "Profiler / Linguist",
+      initials: "MH",
       color: "#dc78a0",
       fileNo: "SER-000-005",
-      role: "Profiler / Linguist",
-      dept: "Directorate of Analysis",
-      clearance: "LEVEL 4",
-      status: "AVAILABLE FOR CHESS ON THURSDAY.",
+      details: {
+        role: "Profiler / Linguist",
+        dept: "Directorate of Analysis",
+        clearance: "LEVEL 4",
+        status: "ON SITE",
+      },
+      stats: { FIELDWORK: 3, ANALYSIS: 10, COMBAT: 2, LINGUISTICS: 10 },
+      bio: "Linguist and profiler with command of twelve languages, including Volrac glyph script. Her thesis on the subject was assessed by MI6 as academic curiosity; the same work is now considered central to several standing operations. Profiles Order of Hades recruitment pipelines: cultures, dialects, sects and sigils.",
       notes: [
-        "Twelve languages. The only one that matters here is Volrac glyph script. Both statements are on file and both are correct.",
-        "Thesis assessed by MI6 as 'academic curiosity.' Also the reason this building still stands. Both assessments are on file.",
-        "Profiles Order of Hades recruitment pipelines: cultures, dialects, sects, sigils. The paper trail is a fingerprint. She reads fingerprints.",
-        "The only person in HQ Klumgongyn refuses a chess rematch. Draw your own conclusions. She already drew yours.",
+        "Volrac glyph script: primary analysis asset.",
+        "Profiles hostile recruitment pipelines from documentary evidence.",
+        "Advises field teams on cultural and sectarian context.",
+        "Assessment available on request for active operations.",
       ],
     },
     {
       id: "fox",
       name: "Fox Meyer",
-      photo: "FM",
+      unit: "Directorate of Analysis",
+      role: "Xeno-Anomalies",
+      initials: "FM",
       color: "#78d2be",
       fileNo: "SER-000-008",
-      role: "Xeno-Anomalies",
-      dept: "Directorate of Analysis",
-      clearance: "LEVEL 3",
-      status: "FOLLOWING A LEAD (STANDING).",
+      details: {
+        role: "Xeno-Anomalies",
+        dept: "Directorate of Analysis",
+        clearance: "LEVEL 3",
+        status: "ON INVESTIGATION",
+      },
+      stats: { FIELDWORK: 8, ANALYSIS: 9, COMBAT: 5, TECHNICAL: 6 },
+      bio: "Former TFBI investigator who separated from the bureau, leaving a single paper record behind. In 2015 in Nevada he logged Krondakhyr telemetry before the source self-destructed; the event remains officially filed as weather balloon debris. Currently attached to the Directorate of Analysis for anomalous materials and xeno-telemetry.",
       notes: [
-        "Formerly TFBI. 'Separated.' That is the single paper record he left. Everything else he erased himself.",
-        "2015, Nevada: logged Krondakhyr telemetry before it self-destructed. Officially weather balloon debris. Balloons do not scream in forty frequencies.",
-        "The mug, the file, and the entire career read I WANT TO BELIEVE. It is not a motto. It is a filing condition.",
-        "Chess doubles with Klumgongyn: undefeated. It is the only statistic he cares about.",
+        "Sole documented witness of the 2015 Nevada telemetry event.",
+        "Maintains the anomalous materials registry.",
+        "Files standing requests for investigation of unexplained events.",
+        "Telemetry logs from Nevada 2015 archived at Level 3.",
       ],
     },
     {
       id: "cassandra",
       name: "Cassandra Laurent",
-      photo: "CL",
+      unit: "Directorate of Analysis",
+      role: "Human Intelligence",
+      initials: "CL",
       color: "#a08ce6",
       fileNo: "SER-000-006",
-      role: "Human Intelligence / OSINT Liaison",
-      dept: "Directorate of Analysis",
-      clearance: "LEVEL 4",
-      status: "ON THE PHONE WITH BOTH HALVES.",
+      details: {
+        role: "Human Intelligence",
+        dept: "Directorate of Analysis",
+        clearance: "LEVEL 4",
+        status: "ON CALLS",
+      },
+      stats: { FIELDWORK: 6, ANALYSIS: 9, COMBAT: 3, DIPLOMACY: 8 },
+      bio: "Human intelligence specialist with a contact network spanning political and journalistic circles in fifteen languages. Identified the Brussels leak ahead of the relevant intelligence committee. Manages SERPENT's relationships with both the intelligence community and the open-source intelligence community.",
       notes: [
-        "Knows where power leaks. In fifteen languages.",
-        "Found the Brussels leak before the intelligence committee did. Keeps both communities. Only one of them returns her calls.",
-        "Half her contact book owes her unspecified favors. The other half owes her specified ones. Both halves are useful.",
-        "Can end an argument with Klumgongyn in under a minute by being more polite than he is. Devastating.",
+        "Contact book audited and classified at Level 4.",
+        "Operational reference: Brussels leak (identified ahead of committee).",
+        "Liaison for the French OSINT community.",
+        "Handles informal information exchanges on the Directorate's behalf.",
       ],
     },
     {
       id: "mikko",
       name: "Mikko Häyhä",
-      photo: "MH",
+      unit: "BTRU",
+      role: "Marksman / Recon",
+      initials: "MH",
       color: "#b4dce6",
       fileNo: "SER-000-010",
-      role: "Marksman / Recon, BTRU",
-      dept: "BTRU — Field Reconnaissance",
-      clearance: "LEVEL 4",
-      status: "AT THE TREADMILL. OR NOWHERE.",
+      details: {
+        role: "Marksman / Reconnaissance",
+        dept: "BTRU",
+        clearance: "LEVEL 4",
+        status: "ON SITE",
+      },
+      stats: { FIELDWORK: 10, ANALYSIS: 6, COMBAT: 9, STEALTH: 9 },
+      bio: "Reconnaissance specialist and precision marksman from eastern Finland. Served eleven days at minus forty in Svalbard guarding a site officially logged as a meteor impact, where SERPENT recruited him. Assigned to BTRU field reconnaissance alongside Adams and Hussaini.",
       notes: [
-        "Eastern Finland. The region produces silence, patience, and marksmen, in that order.",
-        "Svalbard: eleven days at minus forty, guarding a 'meteor impact site' that was no meteor. Took the SERPENT job on the spot. It was the warmest thing that happened all month.",
-        "Rifle's name is Aila, after his grandmother. Whether that is a compliment is between the three of them.",
-        "Any relation to a certain legendary Winter War sniper: neither confirmed nor denied. He appreciates the question.",
-        "BTRU runs three deep: Hussaini, Adams, Häyhä. Small units leave quiet footprints. He has stood in footprints. He prefers the quiet ones.",
+        "Cold-weather operations specialist.",
+        "Designated rifle on the equipment register: Aila.",
+        "Possible relation to a Winter War-era marksman: unconfirmed.",
+        "BTRU field reconnaissance: primary assignment.",
       ],
     },
     {
       id: "gabriel",
       name: "Gabriel Adams",
-      photo: "GA",
+      unit: "BTRU",
+      role: "Field Medic",
+      initials: "GA",
       color: "#78b4e6",
       fileNo: "SER-000-012",
-      role: "Field Medic, BTRU",
-      dept: "BTRU — Medical",
-      clearance: "LEVEL 3",
-      status: "DO NOT KNOCK. HE WILL KNOW.",
+      details: {
+        role: "Field Medic",
+        dept: "BTRU",
+        clearance: "LEVEL 3",
+        status: "ON SITE",
+      },
+      stats: { FIELDWORK: 8, ANALYSIS: 6, COMBAT: 7, MEDICAL: 10 },
+      bio: "Field medic assigned to BTRU. Manages medical support for field operations and unit readiness. Background includes combat training in the Baltimore area; further details are not on record. Cleared for autonomous medical decision-making in the field.",
       notes: [
-        "Describes the stall as a SCIF for the next four minutes. This is not regulation. This is also not challenged.",
-        "Patched Hussaini up after more than one 'experiment.' Calls him mostly reliable. From a man who eats last, that is a love letter.",
-        "Any question regarding a boxing gym in Baltimore will be answered with a denial and a subject change, in that order.",
-        "Trusts the math. The math has never once asked him a personal question.",
+        "Certified for field trauma care.",
+        "Maintains BTRU medical supplies and readiness.",
+        "Personal training background: partially documented.",
+        "Medical assessments filed after every field operation.",
       ],
     },
     {
       id: "amir",
       name: "Amir Hussaini",
-      photo: "AH",
+      unit: "BTRU",
+      role: "Command",
+      initials: "AH",
       color: "#e69678",
       fileNo: "SER-000-003",
-      role: "BTRU Command / Demolitions",
-      dept: "BTRU — Command",
-      clearance: "LEVEL 4",
-      status: "AT THE PUNCHING BAG.",
+      details: {
+        role: "Commanding Officer",
+        dept: "BTRU",
+        clearance: "LEVEL 4",
+        status: "ON SITE",
+      },
+      stats: { FIELDWORK: 9, ANALYSIS: 7, COMBAT: 8, DEMOLITIONS: 10 },
+      bio: "Commanding officer of BTRU. Demolitions specialist with a background in structural engineering learned from his father. In a prior field operation he mapped a bazaar's blasting requirements from memory ahead of the briefing. Promoted to command by the Agency after extensive field service.",
       notes: [
-        "Command of BTRU is his now. The Agency does not hand out promotions for fun. He intends to be worth the paperwork.",
-        "His father taught him how buildings stand up. Then all the interesting ways they change their mind.",
-        "Mapped a bazaar's blasting requirements from memory before the briefing started. People looked at him strangely. They also looked at the detonators strangely.",
-        "Everything is an explosive if you respect it enough.",
+        "Authorized for demolition planning and execution.",
+        "Structural engineering background (family trade).",
+        "BTRU reports directly to the Directorate of Operations.",
+        "Unit strength: three (Hussaini, Adams, Häyhä).",
       ],
     },
   ];
@@ -227,7 +293,7 @@
   var body = document.createElement("div");
   body.className = "pf-body";
 
-  // sidebar
+  // sidebar: unit first, then role
   var sidebar = document.createElement("div");
   sidebar.className = "pf-sidebar";
   var sbTitle = document.createElement("div");
@@ -245,11 +311,11 @@
     var nm = document.createElement("span");
     nm.className = "pf-row-name";
     nm.textContent = f.name;
-    var rl = document.createElement("span");
-    rl.className = "pf-row-role";
-    rl.textContent = f.role;
+    var un = document.createElement("span");
+    un.className = "pf-row-role";
+    un.textContent = f.unit + " · " + f.role;
     row.appendChild(nm);
-    row.appendChild(rl);
+    row.appendChild(un);
     row.onclick = function () { show(i); };
     list.appendChild(row);
     rows.push(row);
@@ -266,7 +332,7 @@
 
   var statusbar = document.createElement("div");
   statusbar.className = "pf-status";
-  statusbar.textContent = "Confidential. Misfiling personnel is a form 88-P offense.";
+  statusbar.textContent = "Confidential. Unauthorized access is a Form 88-P offense.";
   win.appendChild(statusbar);
 
   overlay.appendChild(win);
@@ -282,30 +348,77 @@
     return '<div class="pf-field"><span class="pf-fl">' + esc(label) + '</span><span class="pf-fv">' + esc(value) + "</span></div>";
   }
 
+  function statRow(label, val) {
+    var pct = Math.max(0, Math.min(10, val)) * 10;
+    return (
+      '<div class="pf-stat">' +
+      '<span class="pf-stat-l">' + esc(label) + "</span>" +
+      '<span class="pf-bar"><span class="pf-bar-fill" style="width:' + pct + '%"></span></span>' +
+      '<span class="pf-stat-v">' + val + "/10</span>" +
+      "</div>"
+    );
+  }
+
   function render() {
     rows.forEach(function (r, i) {
       r.classList.toggle("sel", i === sel);
     });
     var f = FILES[sel];
     var html = '<div class="pf-stamp">CLASSIFIED</div>';
+
+    // head: portrait (larger) + name
     html += '<div class="pf-head">';
-    html += '<div class="pf-photo" style="background:' + f.color + '">' + esc(f.photo) + "</div>";
+    html += '<div class="pf-photo-frame" data-pid="' + esc(f.id) + '" data-ini="' + esc(f.initials) + '" data-col="' + f.color + '"></div>';
     html += '<div><div class="pf-name">' + esc(f.name) + "</div>";
     html += '<div class="pf-fileno">FILE NO. ' + esc(f.fileNo) + " \u2014 EYES ONLY</div></div></div>";
+
+    // DETAILS
+    html += '<div class="pf-sec">DETAILS</div>';
     html += '<div class="pf-grid">';
-    html += fieldRow("ROLE", f.role);
-    html += fieldRow("DEPARTMENT", f.dept);
-    html += fieldRow("CLEARANCE", f.clearance);
-    html += fieldRow("STATUS", f.status);
+    html += fieldRow("ROLE", f.details.role);
+    html += fieldRow("DEPARTMENT", f.details.dept);
+    html += fieldRow("CLEARANCE", f.details.clearance);
+    html += fieldRow("STATUS", f.details.status);
     html += "</div>";
-    html += '<div class="pf-notes-title">FIELD NOTES (COMPLIANCE-EDITED)</div>';
+
+    // STATS
+    html += '<div class="pf-sec">STATS</div>';
+    if (f.stats) {
+      html += '<div class="pf-stats">';
+      for (var sl in f.stats) html += statRow(sl, f.stats[sl]);
+      html += "</div>";
+    } else {
+      html += '<div class="pf-stats pf-stats-void">WITHHELD PENDING ASSESSMENT</div>';
+    }
+
+    // BIO
+    html += '<div class="pf-sec">BIO</div>';
+    html += '<p class="pf-bio">' + esc(f.bio) + "</p>";
+
+    // NOTES
+    html += '<div class="pf-sec">NOTES</div>';
     html += '<ul class="pf-notes">';
     f.notes.forEach(function (n) {
       html += "<li>" + esc(n) + "</li>";
     });
     html += "</ul>";
+
     page.innerHTML = html;
     page.scrollTop = 0;
+
+    // portrait: real PNG, initials block as fallback
+    var frame = page.querySelector(".pf-photo-frame");
+    if (frame) {
+      var img = document.createElement("img");
+      img.className = "pf-photo-img";
+      img.alt = f.name;
+      img.src = "/assets/personnel/" + f.id + ".png";
+      img.onerror = function () {
+        frame.innerHTML = '<div class="pf-photo" style="background:' + f.color + '">' + esc(f.initials) + "</div>";
+      };
+      frame.appendChild(img);
+    }
+
     if (lastTracked !== f.id) {
       lastTracked = f.id;
       window.serpentTrack && window.serpentTrack("personnel_profile_viewed", { profile: f.id });
