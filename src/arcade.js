@@ -6,7 +6,7 @@
 // attract-mode game picker: pick a game with the mouse, 1-9, or
 // arrows + Enter. Esc backs out to the picker; Esc again powers
 // down (walks away).
-// Games: SNAKELOR.EXE (snake), XENORIUM.EXE (breakout) and INVADERS.EXE (space invaders).
+// Games: SNAKELOR.EXE (snake), XENORIUM.EXE (breakout), INVADERS.EXE (space invaders), PAPERWORK.EXE (tetris), PONG.EXE (pong) and MOLE.EXE (whack-a-mole).
 // High scores: local hiscore per game in localStorage; if the
 // agent is signed in, scores are also filed to Supabase
 // (arcade_scores / arcade_top view) and the picker shows TOP
@@ -40,6 +40,24 @@
       exe: "INVADERS.EXE",
       blurb: "Hold the line. The swarm refuses to file Form 88-I.",
       hiKey: "invaders_hi",
+    },
+    {
+      id: "paperwork",
+      exe: "PAPERWORK.EXE",
+      blurb: "File the falling forms. Gaps in the archive are punished.",
+      hiKey: "paperwork_hi",
+    },
+    {
+      id: "pong",
+      exe: "PONG.EXE",
+      blurb: "First to 7 against Agent Gary. Gary does not miss.",
+      hiKey: "pong_hi",
+    },
+    {
+      id: "mole",
+      exe: "MOLE.EXE",
+      blurb: "Whack the moles with keys 1-9. Spare the interns.",
+      hiKey: "mole_hi",
     },
   ];
 
@@ -135,6 +153,9 @@
     else if (name === "wall") blip(170, 0.045, "square", 0.05);
     else if (name === "lost") blip(420, 0.35, "sawtooth", 0.09, 70);
     else if (name === "seam") { blip(440, 0.08, "square", 0.07); setTimeout(function () { blip(550, 0.08, "square", 0.07); }, 90); setTimeout(function () { blip(660, 0.12, "square", 0.07); }, 180); }
+    else if (name === "line") { blip(620, 0.07, "square", 0.08); setTimeout(function () { blip(830, 0.1, "square", 0.08); }, 80); }
+    else if (name === "whack") blip(180, 0.07, "square", 0.09, 60);
+    else if (name === "rally") blip(500, 0.04, "square", 0.05, 700);
     else if (name === "shoot") blip(900, 0.05, "square", 0.045, 240);
     else if (name === "kill") blip(300, 0.09, "square", 0.07, 80);
     else if (name === "tick") blip([150, 134, 120, 112][arg || 0] || 150, 0.06, "square", 0.03);
@@ -657,7 +678,432 @@
     help: "INVADERS.EXE\n\nArrow keys or A/D to move. Space (or Up/W) fires.\nThe swarm has not filed Form 88-I (Notice of Intent to Invade).\nHQ legal advises: shoot first, file later.\n\nEsc backs out. Gary claims the high score is classified.",
   };
 
-  var IMPL = { snakelor: SNAKE, xenorium: XENO, invaders: INVADERS };
+  // ============================================================
+  // PAPERWORK.EXE — tetris (file the forms, agent)
+  // ============================================================
+  var PAPER_SHAPES = {
+    I: { c: "#5ad0ff", r: [[[0, 1], [1, 1], [2, 1], [3, 1]], [[2, 0], [2, 1], [2, 2], [2, 3]]] },
+    O: { c: "#ffe14d", r: [[[1, 0], [2, 0], [1, 1], [2, 1]]] },
+    T: { c: "#b14aed", r: [[[0, 1], [1, 1], [2, 1], [1, 0]], [[1, 0], [1, 1], [1, 2], [2, 1]], [[0, 1], [1, 1], [2, 1], [1, 2]], [[1, 0], [1, 1], [1, 2], [0, 1]]] },
+    S: { c: "#3fbf3f", r: [[[1, 0], [2, 0], [0, 1], [1, 1]], [[1, 0], [1, 1], [2, 1], [2, 2]]] },
+    Z: { c: "#ff5a5a", r: [[[0, 0], [1, 0], [1, 1], [2, 1]], [[2, 0], [1, 1], [2, 1], [1, 2]]] },
+    J: { c: "#4b9fe0", r: [[[0, 0], [0, 1], [1, 1], [2, 1]], [[1, 0], [2, 0], [1, 1], [1, 2]]] },
+    L: { c: "#ffb14d", r: [[[2, 0], [0, 1], [1, 1], [2, 1]], [[1, 0], [1, 1], [1, 2], [2, 2]]] },
+  };
+  var PAPER_KEYS = ["I", "O", "T", "S", "Z", "J", "L"];
+  var PAPERWORK = {
+    cols: 10,
+    rows: 18,
+    cell: 12,
+    offX: 30,
+    offY: 26,
+    grid: [],
+    cur: null,
+    next: null,
+    bag: [],
+    lines: 0,
+    gravMs: 800,
+    acc: 0,
+
+    reset: function () {
+      this.grid = [];
+      for (var r = 0; r < this.rows; r++) this.grid.push(new Array(this.cols).fill(null));
+      this.bag = [];
+      this.lines = 0;
+      this.gravMs = 800;
+      this.acc = 0;
+      this.next = this.pull();
+      this.spawn();
+    },
+    pull: function () {
+      if (!this.bag.length) {
+        this.bag = PAPER_KEYS.slice();
+        for (var i = this.bag.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = this.bag[i]; this.bag[i] = this.bag[j]; this.bag[j] = t;
+        }
+      }
+      return this.bag.pop();
+    },
+    spawn: function () {
+      var k = this.next;
+      this.next = this.pull();
+      this.cur = { k: k, rot: 0, x: 3, y: 0 };
+      if (this.hit(this.cells(), 3, 0)) this.dead = true;
+    },
+    cells: function () {
+      return PAPER_SHAPES[this.cur.k].r[this.cur.rot % PAPER_SHAPES[this.cur.k].r.length];
+    },
+    hit: function (cells, px, py) {
+      var self = this;
+      for (var i = 0; i < cells.length; i++) {
+        var cx = px + cells[i][0], cy = py + cells[i][1];
+        if (cx < 0 || cx >= this.cols || cy >= this.rows) return true;
+        if (cy >= 0 && self.grid[cy][cx]) return true;
+      }
+      return false;
+    },
+    lockPiece: function (api) {
+      var cells = this.cells();
+      var col = PAPER_SHAPES[this.cur.k].c;
+      var self = this;
+      cells.forEach(function (cc) {
+        var cx = self.cur.x + cc[0], cy = self.cur.y + cc[1];
+        if (cy >= 0) self.grid[cy][cx] = col;
+      });
+      // clear full rows
+      var cleared = 0;
+      for (var r = this.rows - 1; r >= 0; r--) {
+        if (this.grid[r].every(function (v) { return v; })) {
+          this.grid.splice(r, 1);
+          this.grid.unshift(new Array(this.cols).fill(null));
+          cleared++;
+          r++;
+        }
+      }
+      if (cleared) {
+        this.lines += cleared;
+        sfx("line");
+        api.addScore([0, 40, 100, 300, 1200][cleared] || 1200);
+        this.gravMs = Math.max(110, 800 - this.lines * 18);
+      }
+      this.spawn();
+      if (this.dead) api.gameOver();
+    },
+    step: function (dt, api) {
+      if (this.dead) return;
+      // held soft-drop
+      var g = (keysDown["arrowdown"] || keysDown["s"]) ? 55 : this.gravMs;
+      this.acc += dt * 1000;
+      while (this.acc >= g) {
+        this.acc -= g;
+        if (!this.hit(this.cells(), this.cur.x, this.cur.y + 1)) {
+          this.cur.y++;
+        } else {
+          this.lockPiece(api);
+          if (this.dead) return;
+        }
+      }
+    },
+    onKey: function (kk, api) {
+      if (this.dead || !this.cur) return;
+      if (kk === "arrowleft" || kk === "a") {
+        if (!this.hit(this.cells(), this.cur.x - 1, this.cur.y)) this.cur.x--;
+      } else if (kk === "arrowright" || kk === "d") {
+        if (!this.hit(this.cells(), this.cur.x + 1, this.cur.y)) this.cur.x++;
+      } else if (kk === "arrowup" || kk === "w") {
+        var nr = (this.cur.rot + 1) % PAPER_SHAPES[this.cur.k].r.length;
+        var oldRot = this.cur.rot;
+        this.cur.rot = nr;
+        if (this.hit(this.cells(), this.cur.x, this.cur.y)) {
+          // try wall kicks
+          if (!this.hit(this.cells(), this.cur.x - 1, this.cur.y)) this.cur.x--;
+          else if (!this.hit(this.cells(), this.cur.x + 1, this.cur.y)) this.cur.x++;
+          else this.cur.rot = oldRot;
+        }
+        if (this.cur.rot === oldRot) return;
+        sfx("paddle");
+      } else if (kk === " ") {
+        while (!this.hit(this.cells(), this.cur.x, this.cur.y + 1)) this.cur.y++;
+        this.lockPiece(api);
+      }
+    },
+    drawCell: function (x, y, col) {
+      ctx.fillStyle = col;
+      ctx.fillRect(x, y, this.cell - 1, this.cell - 1);
+      ctx.fillStyle = "rgba(255,255,255,0.25)";
+      ctx.fillRect(x, y, this.cell - 1, 2);
+    },
+    draw: function () {
+      ctx.fillStyle = "#0a0a10";
+      ctx.fillRect(0, 0, W, H);
+      // frame
+      ctx.fillStyle = "#333";
+      ctx.fillRect(this.offX - 3, this.offY - 3, this.cols * this.cell + 6, this.rows * this.cell + 6);
+      ctx.fillStyle = "#101018";
+      ctx.fillRect(this.offX, this.offY, this.cols * this.cell, this.rows * this.cell);
+      var self = this;
+      for (var r = 0; r < this.rows; r++)
+        for (var c = 0; c < this.cols; c++)
+          if (this.grid[r][c]) this.drawCell(this.offX + c * this.cell, this.offY + r * this.cell, this.grid[r][c]);
+      if (this.cur) {
+        var col = PAPER_SHAPES[this.cur.k].c;
+        this.cells().forEach(function (cc) {
+          var cy = self.cur.y + cc[1];
+          if (cy >= 0) self.drawCell(self.offX + (self.cur.x + cc[0]) * self.cell, self.offY + cy * self.cell, col);
+        });
+      }
+      // side panel: next form + lines
+      ctx.fillStyle = "#7dff7d";
+      ctx.font = "8px monospace";
+      ctx.fillText("NEXT", this.offX + this.cols * this.cell + 16, this.offY + 8);
+      ctx.fillText("FORMS", this.offX + this.cols * this.cell + 16, this.offY + 76);
+      ctx.fillText(String(this.lines), this.offX + this.cols * this.cell + 16, this.offY + 88);
+      if (this.next) {
+        var ncol = PAPER_SHAPES[this.next].c;
+        var ncells = PAPER_SHAPES[this.next].r[0];
+        var nx = this.offX + this.cols * this.cell + 18, ny = this.offY + 22;
+        ncells.forEach(function (cc) {
+          ctx.fillStyle = ncol;
+          ctx.fillRect(nx + cc[0] * 10, ny + cc[1] * 10, 9, 9);
+        });
+      }
+    },
+    help: "PAPERWORK.EXE\n\nArrows or A/D to slide a form. Up/W rotates. Space files it instantly.\nDown/S holds the form in the intake tray.\nComplete rows are archived. Gaps in the archive are noted\nby Compliance and Compliance never forgets.\n\nEsc backs out.",
+  };
+
+  // ============================================================
+  // PONG.EXE — pong vs Agent Gary
+  // ============================================================
+  var PONG = {
+    padW: 6,
+    padH: 40,
+    pX: 16,
+    aX: 0,
+    pY: 108,
+    aY: 108,
+    ball: null,
+    baseSpeed: 150,
+    aiPts: 0,
+    mePts: 0,
+    target: 7,
+    aiSpeed: 130,
+
+    reset: function () {
+      this.pY = (H - this.padH) / 2;
+      this.aY = (H - this.padH) / 2;
+      this.aX = W - 16 - this.padW;
+      this.aiPts = 0;
+      this.mePts = 0;
+      this.aiSpeed = 130;
+      this.serve(1);
+    },
+    serve: function (dir) {
+      var ang = (Math.random() - 0.5) * 0.9;
+      this.ball = {
+        x: W / 2, y: H / 2,
+        vx: Math.cos(ang) * this.baseSpeed * dir,
+        vy: Math.sin(ang) * this.baseSpeed,
+      };
+    },
+    step: function (dt, api) {
+      var pv = 200 * dt;
+      if (keysDown["arrowup"] || keysDown["w"]) this.pY -= pv;
+      if (keysDown["arrowdown"] || keysDown["s"]) this.pY += pv;
+      if (this.pY < 0) this.pY = 0;
+      if (this.pY > H - this.padH) this.pY = H - this.padH;
+      // Agent Gary: hunts the ball, with exactly enough effort
+      var aim = this.ball.vx > 0 ? this.ball.y - this.aY - this.padH / 2 : H / 2 - this.aY - this.padH / 2;
+      if (Math.abs(aim) > 6) {
+        this.aY += Math.max(-this.aiSpeed * dt, Math.min(this.aiSpeed * dt, aim));
+      }
+      if (this.aY < 0) this.aY = 0;
+      if (this.aY > H - this.padH) this.aY = H - this.padH;
+
+      var b = this.ball;
+      var steps = Math.max(1, Math.ceil((Math.hypot(b.vx, b.vy) * dt) / 4));
+      var sdt = dt / steps;
+      for (var i = 0; i < steps; i++) {
+        b.x += b.vx * sdt;
+        b.y += b.vy * sdt;
+        if (b.y < 4) { b.y = 4; b.vy = Math.abs(b.vy); sfx("wall"); }
+        if (b.y > H - 4) { b.y = H - 4; b.vy = -Math.abs(b.vy); sfx("wall"); }
+        // player paddle
+        if (b.vx < 0 && b.x - 4 <= this.pX + this.padW && b.x - 4 >= this.pX && b.y > this.pY - 4 && b.y < this.pY + this.padH + 4) {
+          b.x = this.pX + this.padW + 4;
+          this.bounce(b, this.pY);
+        }
+        // Gary paddle
+        if (b.vx > 0 && b.x + 4 >= this.aX && b.x + 4 <= this.aX + this.padW + 4 && b.y > this.aY - 4 && b.y < this.aY + this.padH + 4) {
+          b.x = this.aX - 4;
+          this.bounce(b, this.aY);
+        }
+      }
+      if (b.x < -10) {
+        this.aiPts++;
+        sfx("lost");
+        if (this.aiPts >= this.target) { api.gameOver(); return; }
+        api.setState("GARY SCORES — " + this.mePts + " : " + this.aiPts);
+        this.serve(1);
+        return;
+      }
+      if (b.x > W + 10) {
+        this.mePts++;
+        this.aiSpeed += 10;
+        api.addScore(100);
+        sfx("seam");
+        if (this.mePts >= this.target) {
+          // Gary demands a rematch
+          this.aiSpeed = Math.min(300, this.aiSpeed + 25);
+          api.setState("MATCH WON — GARY DEMANDS A REMATCH (HIS SPEED INCREASES)");
+          this.mePts = 0;
+          this.aiPts = 0;
+        }
+        this.serve(-1);
+      }
+    },
+    bounce: function (b, padY) {
+      var rel = ((b.y - padY) / this.padH - 0.5) * 2;
+      var sp = Math.min(420, Math.hypot(b.vx, b.vy) * 1.04);
+      var a = (b.vx < 0 ? 0 : Math.PI) + rel * (Math.PI / 4);
+      b.vx = Math.cos(a) * sp;
+      b.vy = Math.sin(a) * sp;
+      sfx("rally");
+    },
+    onKey: function () {},
+    draw: function () {
+      ctx.fillStyle = "#040c04";
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "rgba(125,255,125,0.25)";
+      for (var y = 0; y < H; y += 12) ctx.fillRect(W / 2 - 1, y, 2, 6);
+      ctx.fillStyle = "#7dff7d";
+      ctx.fillRect(this.pX, this.pY, this.padW, this.padH);
+      ctx.fillStyle = "#ff5a5a";
+      ctx.fillRect(this.aX, this.aY, this.padW, this.padH);
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(this.ball.x - 3, this.ball.y - 3, 6, 6);
+      ctx.fillStyle = "#7dff7d";
+      ctx.font = "10px monospace";
+      ctx.fillText(String(this.mePts), W / 2 - 30, 14);
+      ctx.fillStyle = "#ff5a5a";
+      ctx.fillText(String(this.aiPts), W / 2 + 22, 14);
+      ctx.fillStyle = "#556";
+      ctx.font = "7px monospace";
+      ctx.fillText("YOU", 16, H - 4);
+      ctx.fillText("GARY", W - 38, H - 4);
+    },
+    help: "PONG.EXE\n\nArrows or W/S to move the paddle. First to 7 wins the match.\nAgent Gary has been informed that losing is a fireable offense,\nso he gets faster every match.\n\nEsc backs out.",
+  };
+
+  // ============================================================
+  // MOLE.EXE — whack-a-mole (internal security training)
+  // ============================================================
+  var MOLE = {
+    cols: 3,
+    rows: 3,
+    cx: [70, 160, 250],
+    cy: [60, 130, 200],
+    holes: [],
+    spawnMs: 1000,
+    spawnAcc: 0,
+    upMs: 1100,
+    timeLeft: 45,
+    whacked: 0,
+    escaped: 0,
+
+    reset: function () {
+      this.holes = [];
+      for (var i = 0; i < 9; i++) this.holes.push(null);
+      this.spawnMs = 1000;
+      this.spawnAcc = 0;
+      this.upMs = 1100;
+      this.timeLeft = 45;
+      this.whacked = 0;
+      this.escaped = 0;
+    },
+    idx: function (n) { return n - 1; },
+    step: function (dt, api) {
+      this.timeLeft -= dt;
+      if (this.timeLeft <= 0) { api.gameOver(); return; }
+      // difficulty ramp
+      var frac = 1 - this.timeLeft / 45;
+      this.spawnMs = Math.max(360, 1000 - frac * 640);
+      this.upMs = Math.max(520, 1100 - frac * 580);
+      // pop-up timer
+      this.spawnAcc += dt * 1000;
+      if (this.spawnAcc >= this.spawnMs) {
+        this.spawnAcc = 0;
+        var free = [];
+        for (var i = 0; i < 9; i++) if (!this.holes[i]) free.push(i);
+        if (free.length) {
+          var h = free[Math.floor(Math.random() * free.length)];
+          this.holes[h] = { intern: Math.random() < 0.22, t: this.upMs };
+        }
+      }
+      // retreats
+      for (var j = 0; j < 9; j++) {
+        var m = this.holes[j];
+        if (!m) continue;
+        m.t -= dt * 1000;
+        if (m.t <= 0) {
+          this.holes[j] = null;
+          if (!m.intern) this.escaped++;
+          if (this.escaped >= 10) { api.gameOver(); return; }
+          api.setState("MOLES ESCAPED: " + this.escaped + "/10");
+        }
+      }
+    },
+    onKey: function (kk, api) {
+      var n = parseInt(kk, 10);
+      if (!n || n < 1 || n > 9) return;
+      var m = this.holes[n - 1];
+      if (m && !m.intern) {
+        this.holes[n - 1] = null;
+        this.whacked++;
+        var bonus = m.t > this.upMs * 0.6 ? 10 : 20; // fast whack pays more
+        api.addScore(bonus);
+        sfx("whack");
+      } else if (m && m.intern) {
+        this.holes[n - 1] = null;
+        // HR incident. -15, floor at 0.
+        if (api.score() > 0) api.addScore(Math.min(15, api.score()) * -1);
+        sfx("lost");
+        api.setState("THAT WAS AN INTERN. HR HAS BEEN NOTIFIED.");
+      } else {
+        sfx("wall");
+      }
+    },
+    draw: function () {
+      ctx.fillStyle = "#140f08";
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "#2f9f2f";
+      ctx.font = "7px monospace";
+      for (var i = 0; i < 9; i++) {
+        var col = i % 3, row = Math.floor(i / 3);
+        var x = this.cx[col], y = this.cy[row];
+        // hole
+        ctx.fillStyle = "#050403";
+        ctx.beginPath();
+        ctx.ellipse(x, y + 12, 30, 11, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#2f9f2f";
+        ctx.fillText(String(i + 1), x - 2, y + 34);
+        var m = this.holes[i];
+        if (m) {
+          // rise proportional to remaining time (pop in/out)
+          var up = Math.min(1, m.t / 200);
+          var my = y + 6 - up * 18;
+          if (m.intern) {
+            ctx.fillStyle = "#4b9fe0";
+            ctx.beginPath(); ctx.arc(x, my, 12, Math.PI, Math.PI * 2); ctx.fill();
+            ctx.fillRect(x - 12, my, 24, 14);
+            ctx.fillStyle = "#fff";
+            ctx.fillRect(x - 6, my + 4, 3, 3);
+            ctx.fillRect(x + 3, my + 4, 3, 3);
+            ctx.fillStyle = "#ffe14d";
+            ctx.fillRect(x - 8, my + 16, 16, 3); // intern lanyard. very legal.
+          } else {
+            ctx.fillStyle = "#8a5a2a";
+            ctx.beginPath(); ctx.arc(x, my, 12, Math.PI, Math.PI * 2); ctx.fill();
+            ctx.fillRect(x - 12, my, 24, 14);
+            ctx.fillStyle = "#000";
+            ctx.fillRect(x - 6, my + 4, 3, 3);
+            ctx.fillRect(x + 3, my + 4, 3, 3);
+            ctx.fillStyle = "#ffb14d"; // snout
+            ctx.beginPath(); ctx.arc(x, my + 9, 4, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+      }
+      // HUD
+      ctx.fillStyle = "#7dff7d";
+      ctx.font = "9px monospace";
+      ctx.fillText("TIME " + Math.ceil(this.timeLeft), 10, H - 8);
+      ctx.fillText("ESC " + this.escaped + "/10", W - 70, H - 8);
+    },
+    help: "MOLE.EXE\n\nKeys 1-9 whack the hole in that position.\nBrown moles are moles (+10, +20 for speed-whacking).\nBlue lanyard ones are interns. Whacking an intern costs 15\nand generates an HR incident report.\n\n45 seconds per shift. Let 10 moles escape and the shift ends early.",
+  };
+
+  var IMPL = { snakelor: SNAKE, xenorium: XENO, invaders: INVADERS, paperwork: PAPERWORK, pong: PONG, mole: MOLE };
 
   // ---------- shared game flow ----------
   function api() {
@@ -691,7 +1137,7 @@
       hiEl.textContent = String(hi);
     }
     submitScore(game, score);
-    var goMsg = { snakelor: "SNAKELOR FEEDS", xenorium: "CORE EXHAUSTED", invaders: "SECTOR LOST" };
+    var goMsg = { snakelor: "SNAKELOR FEEDS", xenorium: "CORE EXHAUSTED", invaders: "SECTOR LOST", paperwork: "ARCHIVE COLLAPSED", pong: "GARY TAKES THE MATCH", mole: "SHIFT OVER" };
     stateEl.textContent = (goMsg[game.id] || "GAME OVER") + ". ENTER TO RETRY";
   }
 
@@ -768,10 +1214,10 @@
     // game view
     if (kk === "enter") {
       if (!running) startRound();
-      else IMPL[game.id].onKey(kk);
+      else IMPL[game.id].onKey(kk, api());
       return;
     }
-    IMPL[game.id].onKey(kk);
+    IMPL[game.id].onKey(kk, api());
   });
 
   window.addEventListener("keyup", function (e) {
