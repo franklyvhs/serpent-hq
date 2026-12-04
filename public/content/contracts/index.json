@@ -21,5 +21,28 @@
       }
     ],
     "answerInstruction": "Full URL of the article\n\nExample: https://www.site.com/article.html"
+  },
+  {
+    "slug": "appalachian-aliens",
+    "emoji": "👽",
+    "title": "Appalachian Aliens",
+    "discipline": "Internet",
+    "difficulty": "Hard",
+    "points": 400,
+    "brief": "Greetings, Special Agent K.\n\nWe've got ourselves an interesting case today. A man who identified himself as \"Dave\" dropped off a USB stick at the Danville Police Department in Virginia, USA. It contained an audio file of what appears to be electronic dance music. However, upon connecting the USB stick, the Klumgon cruiser Boromyr intercepted a signal being transmitted from one of the nearby cellphone towers.\n\nThe signal continued for exactly 10 minutes, after which the USB stick caught fire. Luckily the officers had already copied its contents to one of their computers. The Danville Police Department contacted the FBI, who promptly came over to fetch the burned device, as well as a copy of the file. And for good measure, they took the computer too.\n\nUpon arriving at the nearest FBI field office in Richmond, they inserted the USB stick in an air gapped machine. Upon insertion, the agents suffered terrible headaches and drowsiness, almost going near complete insanity. They removed the USB stick and contacted the Tiberian Order. With the help of Kumgon engineers, we were able to isolate the audio file for your analysis. We have no clue where this will lead, that's for you to figure out.\n\nAs always, Special Agent K. The Contract is yours, if you choose to accept.",
+    "hint": "The EDM file is more than music. Inspect the audio itself, not just listen to it.",
+    "hints": [
+      "The EDM file is more than music. Inspect the audio itself, not just listen to it.",
+      "The audio hides two secrets: a warning and a hexadecimal string. Decode the hex, it points to a website.",
+      "The hidden message on the website spells the coordinates of the landing site out loud. Where they land, find the road next to the facility."
+    ],
+    "materials": [
+      {
+        "name": "interstellar-intercept.zip",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/appalachian-aliens/interstellar-intercept.zip"
+      }
+    ],
+    "answerInstruction": "The answer is the coordinate of the impending alien attack plus the name of the road next to the facility. Format the answer as only the numbers of the coordinate, then the road.\n\nAnswer format: 12345678-12345678-sterling-rd"
   }
 ]
