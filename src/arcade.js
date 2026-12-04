@@ -6,7 +6,7 @@
 // attract-mode game picker: pick a game with the mouse, 1-9, or
 // arrows + Enter. Esc backs out to the picker; Esc again powers
 // down (walks away).
-// Games: SNAKELOR.EXE (snake) and XENORIUM.EXE (breakout).
+// Games: SNAKELOR.EXE (snake), XENORIUM.EXE (breakout) and INVADERS.EXE (space invaders).
 // High scores: local hiscore per game in localStorage; if the
 // agent is signed in, scores are also filed to Supabase
 // (arcade_scores / arcade_top view) and the picker shows TOP
@@ -34,6 +34,12 @@
       exe: "XENORIUM.EXE",
       blurb: "Bounce the probe core. Mine every Xenorium-279 brick.",
       hiKey: "xenorium_hi",
+    },
+    {
+      id: "invaders",
+      exe: "INVADERS.EXE",
+      blurb: "Hold the line. The swarm refuses to file Form 88-I.",
+      hiKey: "invaders_hi",
     },
   ];
 
@@ -129,6 +135,9 @@
     else if (name === "wall") blip(170, 0.045, "square", 0.05);
     else if (name === "lost") blip(420, 0.35, "sawtooth", 0.09, 70);
     else if (name === "seam") { blip(440, 0.08, "square", 0.07); setTimeout(function () { blip(550, 0.08, "square", 0.07); }, 90); setTimeout(function () { blip(660, 0.12, "square", 0.07); }, 180); }
+    else if (name === "shoot") blip(900, 0.05, "square", 0.045, 240);
+    else if (name === "kill") blip(300, 0.09, "square", 0.07, 80);
+    else if (name === "tick") blip([150, 134, 120, 112][arg || 0] || 150, 0.06, "square", 0.03);
     else if (name === "over") blip(320, 0.45, "sawtooth", 0.09, 55);
   }
 
@@ -427,7 +436,228 @@
     help: "XENORIUM.EXE\n\nArrow keys or A/D to move the mining rig. Enter launches the probe core.\nMine every Xenorium-279 brick. The Order of Hades must not get it first.\n\nClearing a seam starts a fresh one, faster. Three cores per agent.",
   };
 
-  var IMPL = { snakelor: SNAKE, xenorium: XENO };
+  // ============================================================
+  // INVADERS.EXE — space invaders (the swarm did not file Form 88-I)
+  // ============================================================
+  var SPR_A = [
+    "00100000100",
+    "00010001000",
+    "00111111100",
+    "01101110110",
+    "11111111111",
+    "10111111101",
+    "10100000101",
+    "00011011000",
+  ];
+  var SPR_B = [
+    "00100000100",
+    "10010001001",
+    "10111111101",
+    "11101110111",
+    "11111111111",
+    "01111111110",
+    "00100000100",
+    "01000000010",
+  ];
+  var INVADERS = {
+    cols: 9,
+    rows: 4,
+    cellW: 18,
+    cellH: 14,
+    sprW: 11,
+    sprH: 8,
+    gridX: 0,
+    gridY: 0,
+    dir: 1,
+    baseMs: 560,
+    minMs: 70,
+    moveMs: 560,
+    acc: 0,
+    frame: 0,
+    moveCount: 0,
+    colors: ["#ff5a5a", "#ffb14d", "#ffe14d", "#8ad14d"],
+    shipW: 22,
+    shipH: 10,
+    shipY: 238,
+    shipX: 0,
+    shot: null,
+    bombs: [],
+    bombMs: 1000,
+    bombAcc: 0,
+    lives: 3,
+    wave: 1,
+    cooldown: 0,
+
+    reset: function () {
+      this.lives = 3;
+      this.wave = 1;
+      this.startWave();
+    },
+    startWave: function () {
+      this.alive = [];
+      for (var r = 0; r < this.rows; r++)
+        for (var c = 0; c < this.cols; c++)
+          this.alive.push({ c: c, r: r, alive: true });
+      this.gridX = 24;
+      this.gridY = 36;
+      this.dir = 1;
+      this.baseMs = Math.max(220, 560 - (this.wave - 1) * 60);
+      this.moveMs = this.baseMs;
+      this.acc = 0;
+      this.bombAcc = 0;
+      this.moveCount = 0;
+      this.frame = 0;
+      this.shot = null;
+      this.bombs = [];
+      this.cooldown = 0;
+      this.shipX = (W - this.shipW) / 2;
+    },
+    invRect: function (inv) {
+      return {
+        x: this.gridX + inv.c * this.cellW,
+        y: this.gridY + inv.r * this.cellH,
+        w: this.sprW,
+        h: this.sprH,
+      };
+    },
+    step: function (dt, api) {
+      // ship movement: arrows / A D held
+      var pv = 180 * dt;
+      if (keysDown["arrowleft"] || keysDown["a"]) this.shipX -= pv;
+      if (keysDown["arrowright"] || keysDown["d"]) this.shipX += pv;
+      if (this.shipX < 4) this.shipX = 4;
+      if (this.shipX > W - this.shipW - 4) this.shipX = W - this.shipW - 4;
+      if (this.cooldown > 0) this.cooldown -= dt;
+
+      // swarm march (classic tick-move, faster as it thins)
+      var living = this.alive.filter(function (i) { return i.alive; });
+      this.moveMs = Math.max(this.minMs, this.baseMs * (living.length / (this.cols * this.rows)));
+      this.acc += dt * 1000;
+      while (this.acc >= this.moveMs) {
+        this.acc -= this.moveMs;
+        var minC = 99, maxC = -1;
+        living.forEach(function (i) { minC = Math.min(minC, i.c); maxC = Math.max(maxC, i.c); });
+        if (maxC < 0) break;
+        var leftPx = this.gridX + minC * this.cellW;
+        var rightPx = this.gridX + maxC * this.cellW + this.sprW;
+        if ((this.dir > 0 && rightPx >= W - 6) || (this.dir < 0 && leftPx <= 6)) {
+          this.dir = -this.dir;
+          this.gridY += 10;
+        } else {
+          this.gridX += this.dir * 8;
+        }
+        this.frame ^= 1;
+        this.moveCount++;
+        sfx("tick", this.moveCount % 4);
+        living = this.alive.filter(function (i) { return i.alive; });
+      }
+
+      // swarm reached the ground installation
+      var bottom = this.gridY + (this.rows - 1) * this.cellH + this.sprH;
+      if (living.length && bottom >= this.shipY - 2) { api.gameOver(); return; }
+
+      // player shot
+      if (this.shot) {
+        this.shot.y -= 300 * dt;
+        if (this.shot.y < 6) { this.shot = null; }
+        else {
+          for (var i = 0; i < this.alive.length; i++) {
+            var inv = this.alive[i];
+            if (!inv.alive) continue;
+            var rc = this.invRect(inv);
+            if (this.shot.x >= rc.x - 1 && this.shot.x <= rc.x + rc.w + 1 && this.shot.y <= rc.y + rc.h && this.shot.y >= rc.y - 4) {
+              inv.alive = false;
+              this.shot = null;
+              sfx("kill");
+              api.addScore((this.rows - inv.r) * 10);
+              break;
+            }
+          }
+        }
+      }
+
+      // swarm bombs
+      this.bombAcc += dt * 1000;
+      var bombRate = Math.max(320, this.bombMs - (this.wave - 1) * 90);
+      if (living.length && this.bombAcc >= bombRate && this.bombs.length < 2 + this.wave) {
+        this.bombAcc = 0;
+        var shooters = {};
+        living.forEach(function (inv) {
+          if (!shooters[inv.c] || inv.r > shooters[inv.c].r) shooters[inv.c] = inv;
+        });
+        var colKeys = Object.keys(shooters);
+        var pick = shooters[colKeys[Math.floor(Math.random() * colKeys.length)]];
+        var prc = this.invRect(pick);
+        this.bombs.push({ x: prc.x + this.sprW / 2, y: prc.y + this.sprH });
+      }
+      var shipBox = { x: this.shipX, y: this.shipY, w: this.shipW, h: this.shipH };
+      for (var b = this.bombs.length - 1; b >= 0; b--) {
+        var bo = this.bombs[b];
+        bo.y += (150 + this.wave * 12) * dt;
+        if (bo.y > H - 4) { this.bombs.splice(b, 1); continue; }
+        if (bo.x >= shipBox.x - 1 && bo.x <= shipBox.x + shipBox.w + 1 && bo.y + 6 >= shipBox.y && bo.y <= shipBox.y + shipBox.h) {
+          this.bombs.length = 0;
+          this.lives--;
+          if (this.lives <= 0) { api.gameOver(); return; }
+          sfx("lost");
+          api.setState("AGENT DOWN — " + this.lives + " LEFT");
+          return;
+        }
+      }
+
+      // wave cleared
+      if (!this.alive.some(function (i2) { return i2.alive; })) {
+        this.wave++;
+        sfx("seam");
+        this.startWave();
+        api.setState("WAVE " + this.wave + " — THE SWARM RE-GROUPS");
+      }
+    },
+    onKey: function (kk) {
+      if (kk === " " || kk === "arrowup" || kk === "w") {
+        if (!this.shot && this.cooldown <= 0) {
+          this.shot = { x: this.shipX + this.shipW / 2, y: this.shipY - 2 };
+          this.cooldown = 0.3;
+          sfx("shoot");
+        }
+      }
+    },
+    draw: function () {
+      ctx.fillStyle = "#020208";
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "#334";
+      for (var st = 0; st < 40; st++) {
+        var sx = (st * 89) % W;
+        var sy = (st * 137) % (this.shipY - 10);
+        ctx.fillRect(sx, sy, 1, 1);
+      }
+      ctx.fillStyle = "#2f9f2f";
+      ctx.fillRect(0, this.shipY + this.shipH + 4, W, 1);
+      var spr = this.frame ? SPR_B : SPR_A;
+      var self = this;
+      this.alive.forEach(function (inv) {
+        if (!inv.alive) return;
+        var rc = self.invRect(inv);
+        ctx.fillStyle = self.colors[inv.r % self.colors.length];
+        for (var y = 0; y < self.sprH; y++)
+          for (var x = 0; x < self.sprW; x++)
+            if (spr[y][x] === "1") ctx.fillRect(rc.x + x, rc.y + y, 1, 1);
+      });
+      ctx.fillStyle = "#7dff7d";
+      ctx.fillRect(this.shipX, this.shipY + 3, this.shipW, this.shipH - 3);
+      ctx.fillRect(this.shipX + this.shipW / 2 - 2, this.shipY, 4, 4);
+      if (this.shot) { ctx.fillStyle = "#fff"; ctx.fillRect(this.shot.x - 1, this.shot.y - 6, 2, 6); }
+      ctx.fillStyle = "#ff5a5a";
+      this.bombs.forEach(function (bo) { ctx.fillRect(bo.x - 1, bo.y, 2, 6); });
+      for (var l = 0; l < this.lives; l++) {
+        ctx.fillStyle = "#7dff7d";
+        ctx.fillRect(8 + l * 16, H - 8, 10, 4);
+      }
+    },
+    help: "INVADERS.EXE\n\nArrow keys or A/D to move. Space (or Up/W) fires.\nThe swarm has not filed Form 88-I (Notice of Intent to Invade).\nHQ legal advises: shoot first, file later.\n\nEsc backs out. Gary claims the high score is classified.",
+  };
+
+  var IMPL = { snakelor: SNAKE, xenorium: XENO, invaders: INVADERS };
 
   // ---------- shared game flow ----------
   function api() {
@@ -461,7 +691,8 @@
       hiEl.textContent = String(hi);
     }
     submitScore(game, score);
-    stateEl.textContent = (game.id === "snakelor" ? "SNAKELOR FEEDS" : "CORE EXHAUSTED") + ". ENTER TO RETRY";
+    var goMsg = { snakelor: "SNAKELOR FEEDS", xenorium: "CORE EXHAUSTED", invaders: "SECTOR LOST" };
+    stateEl.textContent = (goMsg[game.id] || "GAME OVER") + ". ENTER TO RETRY";
   }
 
   function loop(now) {
