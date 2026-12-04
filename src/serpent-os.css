@@ -63,8 +63,9 @@
 #computer-overlay .window {
   position: absolute;
   background: var(--s95-gray);
-  border: 2px solid var(--s95-dk) var(--s95-hi) var(--s95-hi) var(--s95-dk);
-  box-shadow: inset 1px 1px 0 var(--s95-hi), inset -1px -1px 0 var(--s95-lo);
+  border: 2px solid;
+  border-color: var(--s95-hi) var(--s95-dk) var(--s95-dk) var(--s95-hi);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.4);
   display: flex;
   flex-direction: column;
   touch-action: none;

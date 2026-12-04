@@ -48,10 +48,8 @@
     <canvas id="game" style="display:block; width:100vw; height:100vh; image-rendering:pixelated;"></canvas>
     <div id="prompt" class="hidden">Press E to open the Contract Console</div>
     <div id="hud">
-      <span id="hud-agent">Special Agent K</span>
       <span id="hud-score">0 pts</span>
     </div>
-    <div id="movement-controls">WASD / arrow keys to move · E to interact</div>
 
     <!-- Loading overlay: shown until the world has rendered -->
     <div id="loading-overlay">
@@ -68,14 +66,17 @@
       <div id="welcome-card">
         <div class="wo-head">SERPENT OS &mdash; ORIENTATION</div>
         <div class="wo-body">
-          <p class="wo-intro">Welcome to HQ, Agent. A few things before you start wandering:</p>
+          <p class="wo-intro">Welcome to our new headquarters, Special Agent K. Let me show you around.</p>
+          <p>First, to move around, use the WASD or the arrow keys. E to interact, and Esc to close things.</p>
           <ul>
-            <li><b>Your desk</b> is in the ASIC room &mdash; the one with all the monitors. Walk up to it and press <b>E</b> to open the <b>Contract Console</b>: pick up contracts and check the scoreboard.</li>
-            <li>Check the <b>notice board</b> for HQ updates. Mandatory reading, allegedly.</li>
-            <li>Your <b>team mates</b> are all over HQ. Walk up and press <b>E</b> to talk.</li>
-            <li>The <b>arcade machines</b> are fair game once your paperwork is filed.</li>
+            <li>There's an <b>arcade machine</b> in the living room, let's see if you can beat the others.</li>
+            <li>Your <b>desk</b> is in the ASIC room, at the end of the room, the one with all the monitors. Just as you requested. Use your computer to access the <b>Contracts</b>, <b>Scoreboard</b> and change your <b>username</b>.</li>
+            <li>Check the <b>notice board</b> in the ASIC room for important information. We'll also hide fun riddles and side quests here.</li>
+            <li>Check the <b>personal terminal</b> in the ASIC for the <b>personnel files</b>.</li>
+            <li>You can <b>talk to your teammates</b>, do so, it improves morale. Or so I've heard.</li>
+            <li>If it's <b>too quiet</b>, turn on the <b>radio</b>.</li>
           </ul>
-          <p class="wo-foot">WASD or arrow keys to walk &middot; E to interact &middot; Esc closes things.</p>
+          <p class="wo-foot">Welcome to the team, Special Agent K.</p>
         </div>
         <div class="wo-actions"><button id="welcome-ok">UNDERSTOOD</button></div>
       </div>

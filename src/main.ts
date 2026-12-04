@@ -38,7 +38,9 @@ const leaderboardEl = document.getElementById("leaderboard") as HTMLElement;
 const leaderboardList = document.getElementById("leaderboard-list")!;
 const agentIdEl = document.getElementById("agent-id") as HTMLElement;
 const scoreEl = document.getElementById("hud-score")!;
-const agentEl = document.getElementById("hud-agent")!;
+// The HUD no longer shows the player name; this shim keeps the
+// current codename in memory for score submission (getCodename).
+const agentEl: { textContent: string } = { textContent: "Special Agent K" };
 const authOverlay = document.getElementById("auth-overlay")!;
 const authStatus = document.getElementById("auth-status")!;
 const authEmail = document.getElementById("auth-email") as HTMLInputElement;
@@ -1049,13 +1051,6 @@ async function buildWorld() {
     const hx = o.x;
     const hy = o.y + (o.height || 0);
     hotspots.push({ name: o.name, x: hx, y: hy });
-    k.add([
-      k.pos(hx, hy),
-      k.circle(6),
-      k.color(34, 211, 238),
-      k.opacity(0.35),
-      k.anchor("center"),
-    ]);
   }
 
   k.onUpdate(() => {
