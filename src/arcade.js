@@ -188,7 +188,7 @@
         if (!flat.length) { list.innerHTML = "<li>NO SCORES ON FILE</li>"; return; }
         list.innerHTML = flat
           .map(function (r, i) {
-            return "<li>" + (i + 1) + ". " + escapeHtml(r.name) + " — " + r.score + "</li>";
+            return "<li><span class=\"tl-rank\">" + (i + 1) + ".</span><span class=\"tl-name\">" + escapeHtml(r.name) + "</span><span class=\"tl-score\">" + r.score + "</span></li>";
           })
           .join("");
       })

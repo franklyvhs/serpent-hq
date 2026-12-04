@@ -1049,15 +1049,20 @@ table.scores tr.me td { background: #ffffcc; }
 }
 #arcade-overlay #arc-toplist {
   margin: 6px 0 0;
-  padding: 0;
+  padding: 0 6px;
   list-style: none;
   font-size: 12px;
+  line-height: 1.6;
   color: #9adfb8;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 18px;
-  justify-content: center;
+  text-align: left;
 }
+#arcade-overlay #arc-toplist li {
+  display: flex;
+  column-gap: 12px;
+}
+#arcade-overlay #arc-toplist .tl-rank { width: 22px; flex: none; color: #6ee7ff; }
+#arcade-overlay #arc-toplist .tl-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#arcade-overlay #arc-toplist .tl-score { flex: none; min-width: 64px; text-align: right; color: #ffd23d; }
 #arcade-overlay .ap-foot { text-align: center; font-size: 10px; letter-spacing: 2px; color: #4c8f6d; }
 
 /* in-game */
