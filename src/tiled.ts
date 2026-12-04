@@ -115,6 +115,26 @@ export async function loadTiled(k: any, mapUrl: string): Promise<TiledWorld> {
   // Resolve tileset image paths against the map URL (handles "../").
   const mapPath = new URL(mapUrl, location.origin);
   const loaded: { ts: TiledTileset; name: string; chunkRows: number; chunked: boolean; drawable: (frame: number) => DrawableSource | null }[] = [];
+  // Which tilesets does the map actually PAINT? A Tiled project often
+  // still references tilesets whose art has since been moved or deleted
+  // (Dec 4: the old klumgongyn strip outlived its PNG). A tileset with
+  // zero painted tiles is harmless: probe its image and SKIP it with a
+  // warning when the image fails, instead of killing the whole world
+  // load. A tileset the map does paint keeps failing loudly, as it
+  // should (missing real art must be visible, not silently blank).
+  const usedGids = new Set<number>();
+  for (const l of map.layers ?? []) {
+    if (l.type !== "tilelayer" || !Array.isArray(l.data)) continue;
+    for (const gid of l.data) {
+      const g = gid & 0x1fffffff; // strip Tiled's flip-flag bits
+      if (g) usedGids.add(g);
+    }
+  }
+  const tsIsUsed = (ts: TiledTileset): boolean => {
+    const lo = ts.firstgid, hi = ts.firstgid + (ts.tilecount ?? 0) - 1;
+    for (const g of usedGids) if (g >= lo && g <= hi) return true;
+    return false;
+  };
   // GPU textures have a maximum size (4096 on weak/mobile GPUs, up to
   // 16384 on desktops). Tileset images taller than that (e.g.
   // Interiors_16x16 is 256x17024) render as SOLID BLACK in the browser,
@@ -128,6 +148,20 @@ export async function loadTiled(k: any, mapUrl: string): Promise<TiledWorld> {
     const imgPath = ts.image.startsWith("data:")
       ? ts.image
       : new URL(ts.image, mapPath).pathname;
+    // Unused tileset with a broken/missing image: warn and skip
+    if (!ts.image.startsWith("data:") && !tsIsUsed(ts)) {
+      const probe = new Image();
+      probe.src = imgPath;
+      let probeOk = true;
+      await new Promise<void>((r) => {
+        probe.onload = () => r();
+        probe.onerror = () => { probeOk = false; r(); };
+      });
+      if (!probeOk) {
+        console.warn("Skipping unused tileset (image failed to load): " + ts.name + " -> " + imgPath);
+        continue;
+      }
+    }
     const sliceX = ts.columns;
     const sliceY = Math.ceil(ts.tilecount / ts.columns);
     const sheetH = ts.tileheight * sliceY;

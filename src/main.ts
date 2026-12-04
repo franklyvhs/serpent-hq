@@ -151,6 +151,12 @@ const SIT_FRAME: Record<string, number> = { right: 0, down: 0, left: 6, up: 6 };
 // silhouette-match the south standing pose); frame group is the whole
 // band as one 12-frame glance-down-at-phone loop.
 const PHONE_ROW = 6 * 56;
+// Punch pose: band 19 of the whole-set sheet, same generator layout as
+// walk/idle (right/up/left/down, six frames each), frame 0 = neutral
+// guard stance, middle frames extended punches. Verified against Amir's
+// export Dec 4.
+const PUNCH_ROW = 19 * 56;
+const PUNCH_FPS = 8; // punch animation, frames per second
 const WALK_FPS = 10; // walk animation, frames per second
 const IDLE_FPS = 4;  // idle sway, frames per second
 
@@ -288,6 +294,12 @@ interface NpcDef {
   // All other NPC features (wander, sprites, sit, dx/dy) keep working
   // for NPCs that don't set this.
   hidden?: boolean;
+  // "punch": true = play the 6-frame punch cycle (band 19) in place,
+  // facing whichever way "face" set (Amir's boxing bag).
+  punch?: boolean;
+  // "treadmill": true = play the walk cycle in place without moving
+  // (Mikko's treadmill), facing whichever way "face" set.
+  treadmill?: boolean;
   // "phone": true = standing, facing the player, checking the phone
   // (band 6 of the whole-set sheet, 12-frame glance loop)
   phone?: boolean;
@@ -573,7 +585,14 @@ function updateNpcs(dt: number) {
       } else {
         npc.walkObj.hidden = true;
         npc.idleObj.hidden = false;
-        if (npc.phone) {
+        if (npc.punch) {
+          // 6-frame punch cycle for the faced direction (band 19)
+          npc.idleObj.frame = PUNCH_ROW + ANIM_FRAME[dirName] + (Math.floor(npc.animTimer * PUNCH_FPS) % 6);
+        } else if (npc.treadmill) {
+          // walk cycle played in place: the character "runs" on a
+          // treadmill (or similar) facing whichever way "face" set
+          npc.idleObj.frame = WALK_ROW + ANIM_FRAME[dirName] + (Math.floor(npc.animTimer * WALK_FPS) % 6);
+        } else if (npc.phone) {
           // one 12-frame loop, drawn facing the camera regardless of "face"
           npc.idleObj.frame = PHONE_ROW + (Math.floor(npc.animTimer * IDLE_FPS) % 12);
         } else {
