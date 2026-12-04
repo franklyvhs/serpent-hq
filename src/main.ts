@@ -239,6 +239,10 @@ const INTERACTABLES: Record<string, { label: string; action: () => void }> = {
 function interactableDef(name: string): { label: string; action: () => void } | undefined {
   if (INTERACTABLES[name]) return INTERACTABLES[name];
   if (name.startsWith("arcade-machine")) return INTERACTABLES["arcade-machine"];
+  // Radios: every "radio" / "radio-<n>" point object toggles the SAME
+  // player (one shared broadcast across HQ), so multiple radios on the
+  // map all control the one radio stream.
+  if (name === "radio" || name.startsWith("radio-")) return INTERACTABLES["radio"];
   return undefined;
 }
 
