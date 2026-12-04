@@ -90,7 +90,8 @@
         ]
       }
     ],
-    "dy": 3.7
+    "dy": 3.7,
+    "zBias": 24
   },
   {
     "id": "oriana",
@@ -110,7 +111,8 @@
     ],
     "sit": true,
     "face": "right",
-    "dy": -2.8
+    "dy": -22.8,
+    "zBias": 16
   },
   {
     "id": "dmitri",
@@ -130,7 +132,8 @@
     ],
     "sit": true,
     "face": "right",
-    "dy": 0
+    "dy": -1.2,
+    "zBias": 12
   },
   {
     "id": "mei",
@@ -151,7 +154,8 @@
     ],
     "sit": true,
     "face": "left",
-    "dy": 0
+    "dy": 0,
+    "zBias": 24
   },
   {
     "id": "fox",
@@ -171,7 +175,8 @@
     ],
     "sit": true,
     "face": "right",
-    "dy": 0
+    "dy": 0,
+    "zBias": 24
   },
   {
     "id": "cassandra",

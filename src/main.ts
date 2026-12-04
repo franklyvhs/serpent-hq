@@ -153,14 +153,13 @@ const SIT_FRAME: Record<string, number> = { right: 0, down: 0, left: 6, up: 6 };
 const PHONE_ROW = 6 * 56;
 // Punch pose: band 18 of the whole-set sheet (band 19 is the take-damage band), same generator layout as
 // walk/idle (right/up/left/down, six frames each), frame 0 = neutral
-// guard stance, middle frames extended punches. Verified against Amir's
-// export Dec 4.
-const PUNCH_ROW = 18 * 56;
+// guard stance, frames 3-4 extended punches. Frank's authoritative row map
+// (Dec 4): sheet row 14 = punching/boxing, cols 0-5 = right-facing. Bands
+// 18/17 turned out to be the notepad/letter rows (read as "remote control").
+const PUNCH_ROW = 13 * 56;
 const PUNCH_FPS = 8; // punch animation, frames per second
-// Fixed right-facing jab loop: three jab frames from band 18, then the
-// right-facing guard bounce from band 17 (band 18's frames 3-5 are front/back
-// guard frames, which made the old 6-frame slice of it read as "spinning").
-const PUNCH_FRAMES = [18 * 56, 18 * 56 + 1, 18 * 56 + 2, 17 * 56, 17 * 56 + 1, 17 * 56 + 2];
+// Fixed right-facing jab loop from band 13 (guard stance, extended hits).
+const PUNCH_FRAMES = [13 * 56, 13 * 56 + 1, 13 * 56 + 2, 13 * 56 + 3, 13 * 56 + 4, 13 * 56 + 5];
 const WALK_FPS = 10; // walk animation, frames per second
 const IDLE_FPS = 4;  // idle sway, frames per second
 
@@ -292,6 +291,12 @@ interface NpcDef {
   // and chair backrest layer correctly)
   dx?: number;
   dy?: number;
+  // render-depth lift in px, added to the sprite's z on top of py. Needed
+  // for seated NPCs: a correctly seated sprite always sorts BELOW its
+  // chair/couch cushion art (the cushion's map row is south of the seat),
+  // so without this the character reads as sitting on the floor BEHIND
+  // the chair.
+  zBias?: number;
   // "hidden": true = render nothing: the character is authored as map
   // art (e.g. an animated Tiled sprite on its own layer) and this NPC
   // exists only as an invisible E-talk dialogue trigger at its spot.
@@ -494,12 +499,13 @@ async function spawnNpcs() {
       } catch { /* fall through to placeholder */ }
     }
     const col = def.color ?? [200, 200, 200];
+    const zBias = def.zBias ?? 0;
     if (npc.hasSheet) {
       npc.walkObj = k.add([
         k.pos(npc.px, npc.py),
         k.sprite("npc-" + def.id, { frame: WALK_ROW + ANIM_FRAME.down }),
         k.anchor("bot"),
-        k.z(npc.py),
+        k.z(npc.py + zBias),
       ]);
       npc.idleObj = k.add([
         k.pos(npc.px, npc.py),
@@ -577,8 +583,8 @@ function updateNpcs(dt: number) {
       }
     }
     // render
-    if (npc.walkObj) { npc.walkObj.pos.x = npc.px; npc.walkObj.pos.y = npc.py; npc.walkObj.z = npc.py; }
-    if (npc.idleObj) { npc.idleObj.pos.x = npc.px; npc.idleObj.pos.y = npc.py; npc.idleObj.z = npc.py; }
+    if (npc.walkObj) { npc.walkObj.pos.x = npc.px; npc.walkObj.pos.y = npc.py; npc.walkObj.z = npc.py + (npc.zBias ?? 0); }
+    if (npc.idleObj) { npc.idleObj.pos.x = npc.px; npc.idleObj.pos.y = npc.py; npc.idleObj.z = npc.py + (npc.zBias ?? 0); }
     if (npc.tagObj) { npc.tagObj.pos.x = npc.px; npc.tagObj.pos.y = npc.py - 26; }
     if (npc.hasSheet && npc.idleObj && npc.walkObj) {
       const dirName = npc.fx === 1 ? "right" : npc.fx === -1 ? "left" : npc.fy === -1 ? "up" : "down";
