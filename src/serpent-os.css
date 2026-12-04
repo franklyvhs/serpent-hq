@@ -1137,8 +1137,9 @@ table.scores tr.me td { background: #ffffcc; }
   flex-direction: column;
 }
 .pf-titlebar {
-  background: var(--s95-navy);
+  background: linear-gradient(90deg, var(--s95-navy), #1084d0);
   color: #fff;
+  font-size: 11px;
   padding: 4px 6px;
   display: flex;
   align-items: center;
@@ -1148,9 +1149,10 @@ table.scores tr.me td { background: #ffffcc; }
 }
 .pf-close {
   background: var(--s95-gray);
-  border: 2px solid var(--s95-hi) var(--s95-dk) var(--s95-dk) var(--s95-hi);
-  width: 20px;
-  height: 17px;
+  border: 1px solid #000;
+  box-shadow: inset 1px 1px 0 var(--s95-hi), inset -1px -1px 0 var(--s95-dk);
+  width: 16px;
+  height: 14px;
   font-weight: bold;
   line-height: 1;
   cursor: pointer;

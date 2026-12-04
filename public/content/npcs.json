@@ -207,8 +207,9 @@
       55
     ],
     "wander": false,
-    "face": "down",
+    "face": "left",
     "dialogue": [
+      "Don't mind the glasses, Special Agent K. I'm exactly four martinis in, which the field manual defines as 'operational.'",
       "Brown. James Brown. Yes, the name does most of the work. The paperwork still insists I introduce myself.",
       "I've destroyed four company vehicles this quarter. Klumgongyn calls it 'a perfectly normal insurance curve.'",
       "A martini should be shaken. Stirring is just wetting the gin and telling it lies.",
@@ -235,7 +236,10 @@
           "Once. Filed it myself: Form 88-F, Mission-Related Emotional Incident. Very brave of me."
         ]
       }
-    ]
+    ],
+    "sit": true,
+    "dy": 0,
+    "zBias": 10
   },
   {
     "id": "mikko",
