@@ -3,7 +3,11 @@
     "id": "klumgongyn",
     "name": "Klumgongyn",
     "sprite": "/assets/characters/serpent_klumgongyn.png",
-    "color": [110, 220, 140],
+    "color": [
+      110,
+      220,
+      140
+    ],
     "wander": false,
     "phone": true,
     "face": "down",
@@ -11,7 +15,8 @@
       "Ah, Agent K. Have you filed your xenodiplomatic paperwork yet? No? Fascinating species.",
       "Varnyr has three moons, Agent. Your coffee has zero. I rest my case.",
       "Tiberian Dynamics Worldwide is a perfectly normal software company. Say it with me.",
-      "I have reviewed your planet's reports on the Order of Hades. Deeply rude organization."
+      "I have reviewed your planet's reports on the Order of Hades. Deeply rude organization.",
+      "While you were in the field, Agent, I processed your expense reports, requisitioned your equipment, and audited the vending machine. All hail middle management."
     ],
     "choices": [
       {
@@ -34,6 +39,13 @@
           "Bold. Mei is the only one in this building I refuse a rematch with. But for you, Agent K, I shall be merciful.",
           "Fox and I remain undefeated as doubles. Challenge us and I will show you what a Krondakhyr invasion feels like."
         ]
+      },
+      {
+        "label": "Can I get some new gear?",
+        "reply": [
+          "Form 27-B: Equipment Requisition, in triplicate, signed in blue or blood. I accept both. Blood is faster.",
+          "Your last requisition is still in review. It has been in review since the Cretaceous. This is normal for a perfectly normal software company."
+        ]
       }
     ]
   },
@@ -41,14 +53,19 @@
     "id": "overseer",
     "name": "Julia Sharpe",
     "sprite": "/assets/characters/serpent_julia.png",
-    "color": [170, 130, 200],
+    "color": [
+      170,
+      130,
+      200
+    ],
     "wander": false,
     "sit": true,
     "face": "up",
     "dialogue": [
       "Agent K. Good. I was starting to think the coffee machine was my only visitor with clearance.",
       "Edmund Vance recruited me with a postcard that read 'You'll know when it's time.' Infuriating man. He was right.",
-      "Whatever you're about to ask: yes, the postcards above my desk are coded. No, I won't tell you what they say."
+      "Whatever you're about to ask: yes, the postcards above my desk are coded. No, I won't tell you what they say.",
+      "The political side of this operation is mine, Agent K. Three parliaments have quietly forgotten SERPENT exists. I intend to keep it that way."
     ],
     "choices": [
       {
@@ -78,7 +95,11 @@
     "id": "oriana",
     "name": "Oriana Olivetti",
     "sprite": "/assets/characters/serpent_oriana.png",
-    "color": [90, 170, 230],
+    "color": [
+      90,
+      170,
+      230
+    ],
     "wander": false,
     "dialogue": [
       "If you touch my mate gourd, Agent, I will treat it as a hostile signal intrusion.",
@@ -91,7 +112,11 @@
     "id": "dmitri",
     "name": "Dmitri Zechev",
     "sprite": "/assets/characters/serpent_dmitri.png",
-    "color": [230, 170, 90],
+    "color": [
+      230,
+      170,
+      90
+    ],
     "wander": true,
     "wanderRadius": 48,
     "speed": 36,
@@ -106,33 +131,29 @@
     "id": "mei",
     "name": "Mei Huang",
     "sprite": "/assets/characters/serpent_mei.png",
-    "color": [220, 120, 160],
+    "color": [
+      220,
+      120,
+      160
+    ],
     "wander": false,
     "dialogue": [
       "You have the posture of someone withholding something, Agent K. Sit down before I profile you out loud.",
       "Twelve languages, and the only one that matters here is Volrac glyph script. MI6 called my thesis 'academic curiosity.' It's the reason this building still stands.",
       "Klumgongyn says my thesis is dangerous. It's only dangerous to people in cults. Statistically, you're fine. Probably.",
-      "Chess on Thursday? Careful. I'm the only person in this HQ he won't give a rematch."
-    ]
-  },
-  {
-    "id": "isabella",
-    "name": "Isabella Moreno",
-    "sprite": "/assets/characters/serpent_isabella.png",
-    "color": [230, 120, 80],
-    "wander": false,
-    "dialogue": [
-      "Four centuries of archives, Agent. The Order of Hades was hiding in plain sight the whole time. In triplicate, usually.",
-      "My grandmother's documents found them before any satellite did. Respect the paper trail.",
-      "The photos on my desk are my parents. Everything I do in this building is for them.",
-      "An artifact is genuine if the paperwork survives. The Order kept excellent records. That was their mistake."
+      "Chess on Thursday? Careful. I'm the only person in this HQ he won't give a rematch.",
+      "Cultures, dialects, sects, sigils: if the Order of Hades recruits it, I profile it. The paper trail is a fingerprint, Agent. I read fingerprints."
     ]
   },
   {
     "id": "fox",
     "name": "Fox Meyer",
     "sprite": "/assets/characters/serpent_fox.png",
-    "color": [120, 210, 190],
+    "color": [
+      120,
+      210,
+      190
+    ],
     "wander": false,
     "dialogue": [
       "I really do want to believe, Agent K. It's on my coffee mug, my file, and my entire career.",
@@ -142,66 +163,54 @@
     ]
   },
   {
-    "id": "james",
-    "name": "James Brown",
-    "sprite": "/assets/characters/serpent_james.png",
-    "color": [200, 200, 110],
-    "wander": false,
-    "dialogue": [
-      "Shaken, not stirred, Agent K. If you have to ask why, you're not ready for the tuxedo missions.",
-      "Five years undercover in Halston & Grey. An auction house. An Order of Hades front. I got very good at nodding at vases.",
-      "Poker night: I win through statistics, not cheating. The statistics of other people's tells, specifically.",
-      "Julia called, I left MI6. Some costs you only pay once. A decade of forged relationships, one real marriage. I don't recommend the write-up."
-    ]
-  },
-  {
     "id": "cassandra",
     "name": "Cassandra Laurent",
     "sprite": "/assets/characters/serpent_cassandra.png",
-    "color": [160, 140, 230],
+    "color": [
+      160,
+      140,
+      230
+    ],
     "wander": false,
     "dialogue": [
       "Power leaks, Agent K. My job is knowing where, in fifteen languages.",
-      "Brussels ignored my dossier for six years while it quietly killed anomaly legislation in three parliaments. SERPENT acted in a month.",
+      "The French OSINT scene found the Brussels leak before the intelligence committee did. I keep both communities, Agent K. Only one of them returns my calls.",
       "I can end an argument with Klumgongyn in under a minute. The trick is to be more polite than he is. It's devastating.",
       "Half my contact book owes me unspecified favors. The other half owes me specified ones. Both halves are useful."
-    ]
-  },
-  {
-    "id": "gabriel",
-    "name": "Gabriel Adams",
-    "sprite": "/assets/characters/serpent_gabriel.png",
-    "color": [120, 180, 230],
-    "wander": false,
-    "dialogue": [
-      "BTRU eats after everyone else, Agent. That includes you, on days the coffee machine is empty.",
-      "Afghanistan, second deployment. Six objects in that crash zone that belonged to nothing human. Seven days holding it. Three people at the debrief. I've been here since.",
-      "I don't know anything about a boxing gym in Baltimore. Ask me again and I still won't.",
-      "SERPENT is not a hit squad. But if a firefight starts, stand behind me and don't apologize."
     ]
   },
   {
     "id": "mikko",
     "name": "Mikko Häyhä",
     "sprite": "/assets/characters/serpent_mikko.png",
-    "color": [180, 220, 230],
+    "color": [
+      180,
+      220,
+      230
+    ],
     "wander": false,
     "dialogue": [
       "Eastern Finland. The region produces silence, patience, and marksmen. In that order.",
       "Eleven days at minus forty in Svalbard, guarding a 'meteor impact site' that was no meteor. When SERPENT offered me a job on the spot, it was the warmest thing that happened all month.",
       "My rifle's name is Aila. After my grandmother. Whether that was a compliment is between the three of us.",
-      "Am I related to a certain legendary Winter War sniper? I neither confirm nor deny, Agent. But I appreciate the question."
+      "Am I related to a certain legendary Winter War sniper? I neither confirm nor deny, Agent. But I appreciate the question.",
+      "BTRU runs three deep now: Amir, Liam, me. A small unit leaves a quiet footprint. I have stood in footprints. I prefer the quiet ones."
     ]
   },
   {
     "id": "amir",
     "name": "Amir Hussaini",
     "sprite": "/assets/characters/serpent_amir.png",
-    "color": [230, 150, 120],
+    "color": [
+      230,
+      150,
+      120
+    ],
     "wander": true,
     "wanderRadius": 40,
     "speed": 34,
     "dialogue": [
+      "Command of BTRU is mine now. Gabriel Adams earned his retirement the hard way, and the Agency pays its debts in full. I intend to be worth the invoice.",
       "My father taught me how buildings stand up. Then he taught me all the interesting ways they change their mind.",
       "By the time the briefing started, I had the bazaar's blasting requirements mapped from memory. People looked at me strangely. People looked at the detonators strangely too.",
       "Liam has patched me up after more than one 'experiment.' He calls me mostly reliable. From him, that's a love letter.",
@@ -212,7 +221,11 @@
     "id": "liam",
     "name": "Liam Irwin",
     "sprite": "/assets/characters/serpent_liam.png",
-    "color": [150, 220, 120],
+    "color": [
+      150,
+      220,
+      120
+    ],
     "wander": true,
     "wanderRadius": 48,
     "speed": 38,
