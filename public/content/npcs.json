@@ -194,7 +194,25 @@
       "Eleven days at minus forty in Svalbard, guarding a 'meteor impact site' that was no meteor. When SERPENT offered me a job on the spot, it was the warmest thing that happened all month.",
       "My rifle's name is Aila. After my grandmother. Whether that was a compliment is between the three of us.",
       "Am I related to a certain legendary Winter War sniper? I neither confirm nor deny, Agent. But I appreciate the question.",
-      "BTRU runs three deep now: Amir, Liam, me. A small unit leaves a quiet footprint. I have stood in footprints. I prefer the quiet ones."
+      "BTRU runs three deep now: Amir, Gabriel, me. A small unit leaves a quiet footprint. I have stood in footprints. I prefer the quiet ones."
+    ]
+  },
+  {
+    "id": "gabriel",
+    "name": "Gabriel Adams",
+    "sprite": "/assets/characters/serpent_gabriel.png",
+    "color": [
+      120,
+      180,
+      230
+    ],
+    "wander": false,
+    "dialogue": [
+      "BTRU eats after everyone else, Agent. That includes you, on days the coffee machine is empty.",
+      "Afghanistan, second deployment. Six objects in that crash zone that belonged to nothing human. Seven days holding it. Three people at the debrief. I've been here since.",
+      "I don't know anything about a boxing gym in Baltimore. Ask me again and I still won't.",
+      "SERPENT is not a hit squad. But if a firefight starts, stand behind me and don't apologize.",
+      "Amir runs the unit now, and that's the right call. I eat last. He's learning to eat second. The system holds."
     ]
   },
   {
@@ -210,30 +228,11 @@
     "wanderRadius": 40,
     "speed": 34,
     "dialogue": [
-      "Command of BTRU is mine now. Gabriel Adams earned his retirement the hard way, and the Agency pays its debts in full. I intend to be worth the invoice.",
+      "Command of BTRU is mine now. The Agency doesn't hand out promotions for fun, Agent K. I intend to be worth the paperwork.",
       "My father taught me how buildings stand up. Then he taught me all the interesting ways they change their mind.",
       "By the time the briefing started, I had the bazaar's blasting requirements mapped from memory. People looked at me strangely. People looked at the detonators strangely too.",
-      "Liam has patched me up after more than one 'experiment.' He calls me mostly reliable. From him, that's a love letter.",
+      "Gabriel has patched me up after more than one 'experiment.' He calls me mostly reliable. From a man who eats last, that's a love letter.",
       "Everything is an explosive if you respect it enough, Agent K."
-    ]
-  },
-  {
-    "id": "liam",
-    "name": "Liam Irwin",
-    "sprite": "/assets/characters/serpent_liam.png",
-    "color": [
-      150,
-      220,
-      120
-    ],
-    "wander": true,
-    "wanderRadius": 48,
-    "speed": 38,
-    "dialogue": [
-      "Three weeks alone in jungle, injured, with a broken radio. The search teams wrote me off. I call that a long weekend.",
-      "Snakebite, gunshot, or Amir's experiments. I've treated all three. At least the snake apologized.",
-      "Fox and Klumgongyn are unbeaten at chess doubles. It has ended at least one of my friendships. I remain young. I remain hopeful.",
-      "Nature settles all arguments, Agent. Our job is making sure the Order of Hades never gets a rematch."
     ]
   }
 ]
