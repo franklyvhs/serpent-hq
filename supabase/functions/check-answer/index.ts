@@ -44,6 +44,34 @@ async function sha256Hex(s: string): Promise<string> {
 
 const RATE_LIMIT = { maxAttempts: 12, windowSeconds: 300 };
 
+// Hardening (2026-12-05 audit): best-effort per-IP throttle (per isolate;
+// the per-profile DB limit below remains the authoritative check). Open
+// signup means per-profile limiting alone is cheap to bypass.
+const IP_LIMIT = { maxRequests: 30, windowSeconds: 300 };
+const ipHits = new Map<string, number[]>();
+
+function clientIp(req: Request): string {
+  const fwd = req.headers.get("x-forwarded-for") ?? "";
+  const first = fwd.split(",")[0].trim();
+  return first || req.headers.get("cf-connecting-ip") || "unknown";
+}
+
+function ipAllowed(ip: string): boolean {
+  const now = Date.now();
+  const cutoff = now - IP_LIMIT.windowSeconds * 1000;
+  const hits = (ipHits.get(ip) ?? []).filter((t) => t > cutoff);
+  if (hits.length >= IP_LIMIT.maxRequests) {
+    ipHits.set(ip, hits);
+    return false;
+  }
+  hits.push(now);
+  ipHits.set(ip, hits);
+  if (ipHits.size > 5000) { // opportunistic cleanup
+    for (const [k, v] of ipHits) if (v.every((t) => t <= cutoff)) ipHits.delete(k);
+  }
+  return true;
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: CORS });
@@ -53,6 +81,9 @@ Deno.serve(async (req) => {
 
   if (req.method !== "POST") {
     return json({ error: "method not allowed" }, 405);
+  }
+  if (!ipAllowed(clientIp(req))) {
+    return json({ error: "rate limited, slow down Agent" }, 429);
   }
 
   const authHeader = req.headers.get("Authorization") ?? "";
@@ -76,6 +107,10 @@ Deno.serve(async (req) => {
   if (!slug || !answer) {
     return json({ error: "slug and answer required" }, 400);
   }
+  // Hardening (2026-12-05 audit): cap input sizes; no reason to hash megabytes.
+  if (answer.length > 256 || slug.length > 64) {
+    return json({ error: "input too long" }, 400);
+  }
 
   const admin = createClient(SUPABASE_URL, SERVICE_KEY);
 
@@ -98,10 +133,10 @@ Deno.serve(async (req) => {
     .maybeSingle();
   if (rowErr) {
     console.log("answers query error:", rowErr.message, "(service key length:", SERVICE_KEY.length + ")");
-    return json({ error: "answer lookup failed: " + rowErr.message }, 500);
+    return json({ error: "check failed" }, 500);
   }
   if (!row) {
-    return json({ error: "no answer seeded for this contract" }, 404);
+    return json({ error: "contract not available" }, 404);
   }
 
   // Lookup 2: contract metadata (points + enabled).
@@ -112,10 +147,10 @@ Deno.serve(async (req) => {
     .maybeSingle();
   if (cErr) {
     console.log("contracts query error:", cErr.message);
-    return json({ error: "contract lookup failed: " + cErr.message }, 500);
+    return json({ error: "check failed" }, 500);
   }
   if (!contract?.enabled) {
-    return json({ error: "contract metadata missing" }, 404);
+    return json({ error: "contract not available" }, 404);
   }
 
   const guess = await sha256Hex(normalize(answer));

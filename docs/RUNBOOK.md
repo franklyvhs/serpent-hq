@@ -17,8 +17,10 @@ the places marked ⚠️ (your own dashboards/terminals, never into chat or the 
    add a row using `supabase/functions/check-answer/GENERATE_HASHES.md` to compute
    the SHA-256 of each normalized answer (⚠️ do this only in the dashboard; never
    commit hashes to the repo).
-   - `ghost-domain` → 2021 · `impostor-handler` → varnyr · `rack-radiation` → ser
-   - `forensic-first-contact` → west · `serpents-cipher` → 10 · `ghost-ship` → 7
+   ⚠️ NEVER write answers (fixture placeholder answers included) in this
+   repo, in this doc, or in chat. The repo is PUBLIC: anything written
+   here can be submitted straight to the live check-answer endpoint.
+   (Removed 2026-12-05 security audit: fixture answers were listed here.)
 
 ## 2. Auth (magic links only)
 1. Dashboard → **Authentication → Providers → Email**: ensure **Confirm email** is ON

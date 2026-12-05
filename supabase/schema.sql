@@ -143,14 +143,14 @@ grant all on all sequences in schema public to service_role;
 -- contract_answers: intentionally NO grants to anon/authenticated.
 
 -- ---------- seed contracts ----------
-insert into public.contracts (slug, emoji, title, discipline, difficulty, points, display_order) values
-  ('ghost-domain', '🌐', 'The Ghost Domain', 'Internet', 'Easy', 100, 10),
-  ('impostor-handler', '🥸', 'The Impostor Handler', 'Social', 'Easy', 150, 20),
-  ('rack-radiation', '💾', 'Rack Radiation', 'Data', 'Medium', 250, 30),
-  ('forensic-first-contact', '🔎', 'Forensic First Contact', 'Forensics', 'Medium', 250, 40),
-  ('serpents-cipher', '🧩', 'The Serpent''s Cipher', 'Logic', 'Easy', 100, 50),
-  ('ghost-ship', '🚢', 'Ghost Ship of the Gulf', 'Maritime', 'Hard', 400, 60)
-on conflict (slug) do nothing;
+-- Seed contracts: NONE.
+-- The original six fixture contracts (ghost-domain, impostor-handler,
+-- rack-radiation, forensic-first-contact, serpents-cipher, ghost-ship)
+-- were REMOVED 2026-12-05 (security audit): their placeholder answers were
+-- published in this public repo, and the check-answer endpoint accepted
+-- them for live points. Do NOT re-add fixture contracts whose answers are
+-- public. Real contracts are seeded out-of-band (Notion is the source of
+-- truth; answer hashes only ever enter the dashboard, never this repo).
 
 -- NOTE: seed contract_answers out-of-band (do not commit hashes to the repo).
 -- One-shot seeding for the six fixture placeholder contracts:
@@ -196,3 +196,30 @@ grant insert on public.arcade_scores to authenticated;
 grant all on all tables in schema public to service_role;
 grant all on all sequences in schema public to service_role;
 -- (intentionally NO select grant on public.arcade_scores to clients)
+
+
+-- ============================================================
+-- v0.7 — security hardening (2026-12-05 audit). Safe to re-run.
+-- ============================================================
+
+-- Codename constraints: the client's maxlength=24 is advisory only;
+-- direct API updates must be constrained in the DB (leaderboard abuse,
+-- homoglyph impersonation, storage abuse).
+-- NOTE: if a constraint fails because an EXISTING row violates it, find
+-- the offending row(s) first:  select id, codename from public.profiles;
+do $$ begin
+  alter table public.profiles add constraint codename_length_check
+    check (char_length(codename) between 3 and 24);
+exception when duplicate_object then null; end $$;
+
+do $$ begin
+  alter table public.profiles add constraint codename_charset_check
+    check (codename ~ '^[A-Za-z0-9][A-Za-z0-9 _.-]*$');
+exception when duplicate_object then null; end $$;
+
+-- Remove the leaked fixture contracts (cascades to contract_answers and
+-- submissions; keeps every real contract).
+delete from public.contracts where slug in (
+  'ghost-domain', 'impostor-handler', 'rack-radiation',
+  'forensic-first-contact', 'serpents-cipher', 'ghost-ship'
+);
