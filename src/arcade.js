@@ -175,7 +175,15 @@
     if (!window.SERPENT_GAME || s <= 0) return;
     window.serpentTrack && window.serpentTrack("arcade_score_submitted", { game: g.id, score: s });
     Promise.resolve(window.SERPENT_GAME.submitArcadeScore(g.id, s))
-      .then(function () { refreshTop(); })
+      .then(function (res) {
+        if (res && res.ok === false) {
+          // Score rejected server-side (RLS/grant/table issue): make it
+          // visible in analytics + console instead of failing silently.
+          window.serpentTrack && window.serpentTrack("arcade_score_rejected", { game: g.id, score: s, error: String(res.error || "").slice(0, 120) });
+          console.warn("SERPENT ARCADE: score rejected:", res.error);
+        }
+        refreshTop();
+      })
       .catch(function () { /* offline is fine, Agent */ });
   }
 
