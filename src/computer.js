@@ -110,6 +110,13 @@
       '  <div class="mtitle" data-menu="cm-file">File</div>' +
       '  <div class="mtitle" data-menu="cm-contracts">Contracts</div>' +
       '  <div class="mtitle" data-menu="cm-help">Help</div>' +
+      '  <span style="font-size:11px;color:#606;margin-left:8px;">Sort:</span>' +
+      '  <select class="field" id="cm-sort" style="height:20px;width:auto;font-size:11px;padding:0 2px;margin-left:2px;">' +
+      '    <option value="default">HQ order</option>' +
+      '    <option value="difficulty">Difficulty</option>' +
+      '    <option value="category">Category</option>' +
+      '    <option value="points">Points</option>' +
+      '  </select>' +
       '  <div style="flex:1"></div>' +
       '  <div style="padding:2px 8px;color:#606;font-size:11px;" id="cm-count"></div>' +
       '</div>' +
@@ -187,6 +194,8 @@
     desk.insertBefore(nw, desk.firstChild);
     desk.insertBefore(sc, desk.firstChild);
     desk.insertBefore(cm, desk.firstChild);
+    var ssel = $("#cm-sort");
+    if (ssel) ssel.value = cmSort;
   }
 
   // ---------- open / close the computer ----------
@@ -410,9 +419,39 @@
   var hintsUsed = {}; // slug -> hints revealed (localStorage; server-side later)
   try { hintsUsed = JSON.parse(localStorage.getItem("serpent_hints") || "{}") || {}; } catch (e) { hintsUsed = {}; }
 
+  // Sorter (player-requested): re-order the contract list. "sel" always
+  // indexes the sorted array, so every contracts()[sel] lookup stays in sync.
+  var cmSort = "default";
+  try { cmSort = localStorage.getItem("serpent_cm_sort") || "default"; } catch (e) { cmSort = "default"; }
+
+  var DIFF_ORDER = { easy: 0, medium: 1, hard: 2 };
+  function sortContracts(cs) {
+    if (cmSort === "default" || !cs.length) return cs;
+    var orig = {};
+    cs.forEach(function (c, i) { orig[c.slug] = i; });
+    var out = cs.slice();
+    if (cmSort === "difficulty") {
+      out.sort(function (a, b) {
+        return (DIFF_ORDER[String(a.difficulty || "").toLowerCase()] || 9) -
+               (DIFF_ORDER[String(b.difficulty || "").toLowerCase()] || 9) ||
+               orig[a.slug] - orig[b.slug];
+      });
+    } else if (cmSort === "category") {
+      out.sort(function (a, b) {
+        return String(a.discipline || "").localeCompare(String(b.discipline || "")) ||
+               orig[a.slug] - orig[b.slug];
+      });
+    } else if (cmSort === "points") {
+      out.sort(function (a, b) {
+        return (b.points || 0) - (a.points || 0) || orig[a.slug] - orig[b.slug];
+      });
+    }
+    return out;
+  }
+
   function contracts() {
     var g = game();
-    return g ? (g.getContracts() || []) : [];
+    return sortContracts(g ? (g.getContracts() || []) : []);
   }
   function hintsOf(c) { return (c && c.hints && c.hints.length) ? c.hints : (c && c.hint ? [c.hint] : []); }
 
@@ -633,6 +672,31 @@
       e.preventDefault();
     }
   }, true);
+
+  // Sorter dropdown: re-order the list, keep the selected contract in view.
+  overlay.addEventListener("change", function (e) {
+    if (!e.target || e.target.id !== "cm-sort") return;
+    var prev = contracts()[sel];
+    cmSort = e.target.value;
+    try { localStorage.setItem("serpent_cm_sort", cmSort); } catch (e2) {}
+    var cs = contracts();
+    sel = 0;
+    if (prev) {
+      for (var i = 0; i < cs.length; i++) {
+        if (cs[i].slug === prev.slug) { sel = i; break; }
+      }
+    }
+    var label = {
+      default: "HQ order restored",
+      difficulty: "Sorted by difficulty \u2014 easiest first, Agent. Baby steps.",
+      category: "Sorted by category \u2014 filed like it should be.",
+      points: "Sorted by points \u2014 big fish first. Careful now."
+    }[cmSort];
+    renderList();
+    var st = $("#cm-status");
+    if (st) st.textContent = label + " \u00b7 " + cs.length + " contracts on file";
+    window.serpentTrack && window.serpentTrack("contracts_sorted", { by: cmSort });
+  });
 
   // ============================================================
   // SCOREBOARD (real leaderboard via SERPENT_GAME)
