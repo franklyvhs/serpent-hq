@@ -6,3 +6,5 @@
 <!-- deploy nudge 2026-11-28 -->
 
 <!-- deploy nudge 2026-12-05 -->
+
+<!-- deploy nudge 2026-12-05: contract material urls -->
