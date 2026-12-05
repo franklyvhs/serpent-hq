@@ -17,7 +17,7 @@
       {
         "name": "starting-image-alien-abduction.png",
         "label": "STARTING IMAGE",
-        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/alien-abduction/starting-image-alien-abduction.png"
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/starting-image-alien-abduction.png"
       }
     ],
     "answerInstruction": "Full URL of the article\n\nExample: https://www.site.com/article.html"
@@ -38,9 +38,9 @@
     ],
     "materials": [
       {
-        "name": "interstellar-intercept.zip",
+        "name": "appalachian-aliens-interstellar-intercept.zip",
         "label": "STARTING FILE",
-        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/appalachian-aliens/interstellar-intercept.zip"
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/appalachian-aliens-interstellar-intercept.zip"
       }
     ],
     "answerInstruction": "The answer is the coordinate of the impending alien attack plus the name of the road next to the facility. Format the answer as only the numbers of the coordinate, then the road.\n\nAnswer format: 12345678-12345678-sterling-rd"
