@@ -110,17 +110,11 @@
       '  <div class="mtitle" data-menu="cm-file">File</div>' +
       '  <div class="mtitle" data-action="cm-refresh">Refresh</div>' +
       '  <div class="mtitle" data-menu="cm-help">Help</div>' +
-      '  <span style="padding:2px 0;font-size:12px;">Sort:</span>' +
-      '  <select id="cm-sort">' +
-      '    <option value="default">HQ order</option>' +
-      '    <option value="difficulty">Difficulty</option>' +
-      '    <option value="category">Category</option>' +
-      '    <option value="points">Points</option>' +
-      '  </select>' +
       '  <div style="flex:1"></div>' +
       '  <div style="padding:2px 8px;color:#606;font-size:11px;" id="cm-count"></div>' +
       '</div>' +
       '<div class="win-body">' +
+      '  <div class="cm-toolbar" id="cm-toolbar"></div>' +
       '  <div class="cm-split">' +
       '    <div class="cm-list" id="cm-list"></div>' +
       '    <div class="cm-detail">' +
@@ -194,8 +188,6 @@
     desk.insertBefore(nw, desk.firstChild);
     desk.insertBefore(sc, desk.firstChild);
     desk.insertBefore(cm, desk.firstChild);
-    var ssel = $("#cm-sort");
-    if (ssel) ssel.value = cmSort;
   }
 
   // ---------- open / close the computer ----------
@@ -419,39 +411,89 @@
   var hintsUsed = {}; // slug -> hints revealed (localStorage; server-side later)
   try { hintsUsed = JSON.parse(localStorage.getItem("serpent_hints") || "{}") || {}; } catch (e) { hintsUsed = {}; }
 
-  // Sorter (player-requested): re-order the contract list. "sel" always
-  // indexes the sorted array, so every contracts()[sel] lookup stays in sync.
-  var cmSort = "default";
-  try { cmSort = localStorage.getItem("serpent_cm_sort") || "default"; } catch (e) { cmSort = "default"; }
-
-  var DIFF_ORDER = { easy: 0, medium: 1, hard: 2 };
-  function sortContracts(cs) {
-    if (cmSort === "default" || !cs.length) return cs;
-    var orig = {};
-    cs.forEach(function (c, i) { orig[c.slug] = i; });
-    var out = cs.slice();
-    if (cmSort === "difficulty") {
-      out.sort(function (a, b) {
-        return (DIFF_ORDER[String(a.difficulty || "").toLowerCase()] || 9) -
-               (DIFF_ORDER[String(b.difficulty || "").toLowerCase()] || 9) ||
-               orig[a.slug] - orig[b.slug];
-      });
-    } else if (cmSort === "category") {
-      out.sort(function (a, b) {
-        return String(a.discipline || "").localeCompare(String(b.discipline || "")) ||
-               orig[a.slug] - orig[b.slug];
-      });
-    } else if (cmSort === "points") {
-      out.sort(function (a, b) {
-        return (b.points || 0) - (a.points || 0) || orig[a.slug] - orig[b.slug];
-      });
+  // Filter bar (player-requested): checkbox filters for category and
+  // difficulty, living on a toolbar inside the program window (not the
+  // menu bar). Completed contracts are always pinned to the top; an extra
+  // toggle hides them entirely. Choices persist per player.
+  var cmFilters = { cats: [], diffs: [], hideDone: false };
+  try {
+    var savedF = JSON.parse(localStorage.getItem("serpent_cm_filters") || "null");
+    if (savedF && Array.isArray(savedF.cats)) {
+      cmFilters = { cats: savedF.cats, diffs: savedF.diffs || [], hideDone: !!savedF.hideDone };
     }
-    return out;
+  } catch (e) { cmFilters = { cats: [], diffs: [], hideDone: false }; }
+
+  function allContracts() {
+    var g = game();
+    return g ? (g.getContracts() || []) : [];
+  }
+  function catsOf(c) {
+    return String(c.discipline || "").split("/").map(function (s) { return s.trim(); }).filter(Boolean);
+  }
+  function passFilter(c) {
+    if (cmFilters.diffs.length && cmFilters.diffs.indexOf(String(c.difficulty || "").toLowerCase()) < 0) return false;
+    if (cmFilters.cats.length) {
+      var hit = false;
+      for (var i = 0; i < cmFilters.cats.length; i++) {
+        if (catsOf(c).indexOf(cmFilters.cats[i]) >= 0) { hit = true; break; }
+      }
+      if (!hit) return false;
+    }
+    return true;
   }
 
+  // The list everyone reads: filtered, completed pinned on top (unless hidden).
   function contracts() {
     var g = game();
-    return sortContracts(g ? (g.getContracts() || []) : []);
+    var done = [], open = [];
+    allContracts().forEach(function (c) {
+      var isDone = g ? g.isSolved(c.slug) : false;
+      if (isDone && cmFilters.hideDone) return;
+      if (!passFilter(c)) return;
+      (isDone ? done : open).push(c);
+    });
+    return done.concat(open);
+  }
+
+  function buildToolbar() {
+    var tb = $("#cm-toolbar");
+    if (!tb) return;
+    var all = allContracts();
+    var cats = [], diffs = [];
+    all.forEach(function (c) {
+      catsOf(c).forEach(function (d) { if (cats.indexOf(d) < 0) cats.push(d); });
+      var d2 = String(c.difficulty || "").toLowerCase();
+      if (d2 && diffs.indexOf(d2) < 0) diffs.push(d2);
+    });
+    diffs.sort(function (a, b) {
+      return ({ easy: 0, medium: 1, hard: 2 }[a] || 9) - ({ easy: 0, medium: 1, hard: 2 }[b] || 9);
+    });
+    tb.innerHTML = "";
+    function checkbox(kind, val, label) {
+      var lab = el("label", "cm-f");
+      var input = el("input");
+      input.type = "checkbox";
+      input.checked = cmFilters[kind].indexOf(val) >= 0;
+      input.setAttribute("data-fkind", kind);
+      input.setAttribute("data-fval", val);
+      lab.appendChild(input);
+      lab.appendChild(document.createTextNode(label || val));
+      tb.appendChild(lab);
+    }
+    cats.forEach(function (c) { checkbox("cats", c); });
+    if (diffs.length) {
+      tb.appendChild(el("span", "cm-fsep", ""));
+      diffs.forEach(function (d) { checkbox("diffs", d, d.charAt(0).toUpperCase() + d.slice(1)); });
+    }
+    tb.appendChild(el("span", "cm-fsep", ""));
+    var lab = el("label", "cm-f");
+    var input = el("input");
+    input.type = "checkbox";
+    input.id = "cmf-hidedone";
+    input.checked = cmFilters.hideDone;
+    lab.appendChild(input);
+    lab.appendChild(document.createTextNode("Hide completed"));
+    tb.appendChild(lab);
   }
   function hintsOf(c) { return (c && c.hints && c.hints.length) ? c.hints : (c && c.hint ? [c.hint] : []); }
 
@@ -469,18 +511,22 @@
   function renderList() {
     var l = $("#cm-list");
     if (!l) return;
+    buildToolbar();
     var cs = contracts();
+    var all = allContracts();
     var g = game();
     l.innerHTML = "";
     if (!cs.length) {
-      l.innerHTML = "<div class='cm-item'>(no contracts on file)</div>";
-      return;
+      l.innerHTML = "<div class='cm-item'>(no contracts on file" +
+        (all.length ? " \u2014 filters matched nothing" : "") + ")</div>";
     }
     if (sel >= cs.length) sel = 0;
     var solvedCount = 0;
+    all.forEach(function (c) {
+      if (g && g.isSolved(c.slug)) solvedCount++;
+    });
     cs.forEach(function (c, i) {
       var solved = g ? g.isSolved(c.slug) : false;
-      if (solved) solvedCount++;
       // Medal for solved contracts (from local hint count, same stance as
       // arcade scores: not anti-cheat). Shown on its own row in the list.
       var medal = solved ? medalOf(c) : null;
@@ -494,9 +540,10 @@
       l.appendChild(d);
     });
     var cc = $("#cm-count");
-    if (cc) cc.textContent = "\u26A1 " + solvedCount + "/" + cs.length + " solved";
+    if (cc) cc.textContent = "\u26A1 " + solvedCount + "/" + all.length + " solved";
     var st = $("#cm-status");
-    if (st) st.textContent = cs.length + " contracts on file \u00b7 solved: " + solvedCount;
+    if (st) st.textContent = (cs.length === all.length ? all.length + " contracts on file" : cs.length + " of " + all.length + " shown") +
+      " \u00b7 solved: " + solvedCount + (cmFilters.hideDone ? " \u00b7 completed hidden" : "");
     renderDetail();
   }
 
@@ -673,29 +720,37 @@
     }
   }, true);
 
-  // Sorter dropdown: re-order the list, keep the selected contract in view.
+  // Filter toolbar checkboxes: narrow the list, keep the selected contract
+  // in view if it survives the filter.
   overlay.addEventListener("change", function (e) {
-    if (!e.target || e.target.id !== "cm-sort") return;
+    var t = e.target;
+    if (!t || t.type !== "checkbox" || !t.closest || !t.closest("#cm-toolbar")) return;
+    if (t.id === "cmf-hidedone") {
+      cmFilters.hideDone = t.checked;
+    } else {
+      var kind = t.getAttribute("data-fkind");
+      var val = t.getAttribute("data-fval");
+      if (!kind || val == null) return;
+      var arr = cmFilters[kind];
+      var i = arr.indexOf(val);
+      if (t.checked && i < 0) arr.push(val);
+      if (!t.checked && i >= 0) arr.splice(i, 1);
+    }
+    try { localStorage.setItem("serpent_cm_filters", JSON.stringify(cmFilters)); } catch (e2) {}
     var prev = contracts()[sel];
-    cmSort = e.target.value;
-    try { localStorage.setItem("serpent_cm_sort", cmSort); } catch (e2) {}
     var cs = contracts();
     sel = 0;
     if (prev) {
-      for (var i = 0; i < cs.length; i++) {
-        if (cs[i].slug === prev.slug) { sel = i; break; }
+      for (var j = 0; j < cs.length; j++) {
+        if (cs[j].slug === prev.slug) { sel = j; break; }
       }
     }
-    var label = {
-      default: "HQ order restored",
-      difficulty: "Sorted by difficulty \u2014 easiest first, Agent. Baby steps.",
-      category: "Sorted by category \u2014 filed like it should be.",
-      points: "Sorted by points \u2014 big fish first. Careful now."
-    }[cmSort];
     renderList();
-    var st = $("#cm-status");
-    if (st) st.textContent = label + " \u00b7 " + cs.length + " contracts on file";
-    window.serpentTrack && window.serpentTrack("contracts_sorted", { by: cmSort });
+    window.serpentTrack && window.serpentTrack("contracts_filtered", {
+      cats: cmFilters.cats.join(","),
+      diffs: cmFilters.diffs.join(","),
+      hideDone: cmFilters.hideDone
+    });
   });
 
   // ============================================================
