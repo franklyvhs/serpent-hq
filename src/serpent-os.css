@@ -13,32 +13,15 @@
   --s95-teal: #008080;
 }
 
-/* ---------- SERPENT OS pixel font (Frank commits the TTFs locally) ----------
-   Path convention: public/assets/fonts/pixelated-ms-sans-regular.ttf
-   and pixelated-ms-sans-bold.ttf. Until the files exist, the stack below
-   falls back to Tahoma/system sans in every browser. */
-@font-face {
-  font-family: "Pixelated MS Sans";
-  src: url("/assets/fonts/pixelated-ms-sans-regular.ttf") format("truetype");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Pixelated MS Sans";
-  src: url("/assets/fonts/pixelated-ms-sans-bold.ttf") format("truetype");
-  font-weight: bold;
-  font-style: normal;
-  font-display: swap;
-}
+
 
 /* ---------- shared controls (inside the overlay) ---------- */
 #computer-overlay {
-  font-family: "Pixelated MS Sans", Tahoma, Geneva, Verdana, sans-serif;
+  font-family: Tahoma, Verdana, Geneva, "DejaVu Sans", sans-serif;
   font-size: 12px;
   color: #000;
   user-select: none;
-  -webkit-font-smoothing: none;
+
 }
 #computer-overlay * { box-sizing: border-box; }
 #computer-overlay .field {
@@ -612,7 +595,7 @@ table.scores tr.me td { background: #ffffcc; }
    ============================================================ */
 #auth-overlay {
   background: #008080 !important;
-  font-family: "Pixelated MS Sans", Tahoma, Geneva, Verdana, sans-serif;
+  font-family: Tahoma, Verdana, Geneva, "DejaVu Sans", sans-serif;
 }
 #auth-card {
   width: 400px !important;
@@ -767,7 +750,7 @@ table.scores tr.me td { background: #ffffcc; }
   border: 2px solid;
   border-color: #fff #000 #000 #fff;
   box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #808080, 3px 3px 0 rgba(0, 0, 0, 0.4);
-  font-family: "Pixelated MS Sans", Tahoma, Geneva, Verdana, sans-serif;
+  font-family: Tahoma, Verdana, Geneva, "DejaVu Sans", sans-serif;
   font-size: 13px;
   color: #000;
   user-select: none;
@@ -870,7 +853,7 @@ table.scores tr.me td { background: #ffffcc; }
 #loading-logo .ll-os { color: #ffd54a; }
 #loading-sub {
   margin-top: 10px;
-  font-family: "Pixelated MS Sans", Tahoma, Geneva, Verdana, sans-serif;
+  font-family: Tahoma, Verdana, Geneva, "DejaVu Sans", sans-serif;
   font-size: 10px;
   letter-spacing: 2px;
   color: rgba(255, 255, 255, 0.85);
@@ -922,7 +905,7 @@ table.scores tr.me td { background: #ffffcc; }
   border: 2px solid;
   border-color: #fff #000 #000 #fff;
   box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #808080, 4px 4px 0 rgba(0, 0, 0, 0.45);
-  font-family: "Pixelated MS Sans", Tahoma, Geneva, Verdana, sans-serif;
+  font-family: Tahoma, Verdana, Geneva, "DejaVu Sans", sans-serif;
   font-size: 13px;
   color: #000;
   user-select: none;
@@ -1187,7 +1170,7 @@ table.scores tr.me td { background: #ffffcc; }
   align-items: center;
   justify-content: center;
   background: rgba(0, 0, 8, 0.55);
-  font-family: "Pixelated MS Sans", Tahoma, Geneva, Verdana, sans-serif;
+  font-family: Tahoma, Verdana, Geneva, "DejaVu Sans", sans-serif;
   font-size: 12px;
   color: #000;
 }
@@ -1446,7 +1429,7 @@ table.scores tr.me td { background: #ffffcc; }
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: "Pixelated MS Sans", Tahoma, Geneva, Verdana, sans-serif;
+  font-family: Tahoma, Verdana, Geneva, "DejaVu Sans", sans-serif;
   font-size: 13px;
   color: #000;
   user-select: none;
