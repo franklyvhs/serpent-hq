@@ -32,6 +32,11 @@ create trigger on_auth_user_created
   after insert on auth.users
   for each row execute function public.handle_new_user();
 
+-- Supabase linter (2026-12-05): the function must not be callable via
+-- /rest/v1/rpc by anon or authenticated. The trigger fires as
+-- supabase_auth_admin, which keeps EXECUTE.
+revoke execute on function public.handle_new_user() from anon, authenticated;
+
 -- ---------- contracts (metadata only; answers live elsewhere) ----------
 create table public.contracts (
   slug text primary key,
@@ -111,7 +116,7 @@ alter table public.submissions enable row level security;
 -- profiles: public read, self update (codename rename)
 create policy "profiles are public" on public.profiles for select using (true);
 create policy "own profile update" on public.profiles for update
-  using (auth.uid() = id) with check (auth.uid() = id);
+  using ((select auth.uid()) = id) with check ((select auth.uid()) = id);
 
 -- contracts: everyone can read enabled contracts
 create policy "enabled contracts are public" on public.contracts for select using (enabled);
@@ -123,7 +128,7 @@ create policy "enabled contracts are public" on public.contracts for select usin
 -- writes happen only via the service-role Edge Function.
 create policy "agents read own submissions"
   on public.submissions for select
-  using (auth.uid() = profile_id);
+  using ((select auth.uid()) = profile_id);
 
 -- ---------- Grants ----------
 -- LESSON (learned the hard way, 2026-11-20): RLS policies filter ROWS,
@@ -216,6 +221,10 @@ do $$ begin
   alter table public.profiles add constraint codename_charset_check
     check (codename ~ '^[A-Za-z0-9][A-Za-z0-9 _.-]*$');
 exception when duplicate_object then null; end $$;
+
+-- RLS performance + RPC exposure fixes (Supabase linter, applied live
+-- 2026-12-05): (select auth.uid()) in policies above, and the revoke on
+-- handle_new_user(). New installs get both automatically.
 
 -- Remove the leaked fixture contracts (cascades to contract_answers and
 -- submissions; keeps every real contract).
