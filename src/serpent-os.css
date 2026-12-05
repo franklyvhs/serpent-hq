@@ -949,6 +949,11 @@ table.scores tr.me td { background: #ffffcc; }
   border-color: #808080 #fff #fff #808080;
   line-height: 1.5;
 }
+#welcome-card .wo-alert {
+  margin: 0 0 10px;
+  color: #c00000;
+  font-weight: bold;
+}
 #welcome-card .wo-intro { margin: 0 0 8px; }
 #welcome-card .wo-body ul { margin: 0; padding-left: 18px; }
 #welcome-card .wo-body li { margin-bottom: 7px; }
