@@ -307,7 +307,7 @@
         "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/materials-the-russian-blackmailer.zip"
       }
     ],
-    "answerInstruction": "The answer will be the blackmailer's name and home address. Use the full name and capitalization.\n\nAnswer example:\n\n```javascript\n{Artem_Bolzov_69_Parkway_Road}\n```"
+    "answerInstruction": "The answer will be the blackmailer's name and home address. Use the full name and capitalization.\n\nAnswer example:\n\n{Artem_Bolzov_69_Parkway_Road}"
   },
   {
     "slug": "the-midnight-slayer",
@@ -491,7 +491,7 @@
         "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/materials-operation-bloodhound.zip"
       }
     ],
-    "answerInstruction": "Use the name of the hotel, the city and phone number listed on Google Maps to create the answer.\n\nAnswer example:\n\n```javascript\nsummerset-hotel-london-+442055512345\n```"
+    "answerInstruction": "Use the name of the hotel, the city and phone number listed on Google Maps to create the answer.\n\nAnswer example:\n\nsummerset-hotel-london-+442055512345"
   },
   {
     "slug": "peepeekun",
@@ -761,7 +761,7 @@
         "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/line-of-control-telegram-intercept.zip"
       }
     ],
-    "answerInstruction": "Find the 3 airbases being targeted, the commander's name and the day and time of the attack.\n\nPlace the cities where the airbases are located, in the order as found in the materials (target 1, 2, 3).\n\nAnswer example:\n\n```javascript\nmumbai-surat-raipur-friday-1350-bashir-rashid\n```"
+    "answerInstruction": "Find the 3 airbases being targeted, the commander's name and the day and time of the attack.\n\nPlace the cities where the airbases are located, in the order as found in the materials (target 1, 2, 3).\n\nAnswer example:\n\nmumbai-surat-raipur-friday-1350-bashir-rashid"
   },
   {
     "slug": "kidnapped",
@@ -807,7 +807,7 @@
         "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/starting-image-kanonniers.png"
       }
     ],
-    "answerInstruction": "Use your findings to generate the answer. For this you will need the service: [https://what3words.com/](https://what3words.com/)\n\nFormat: areacode-city-what-three-words<br />Example: 5555-lyon-belt-hamburger-phone"
+    "answerInstruction": "Use your findings to generate the answer. For this you will need the service: https://what3words.com/\n\nFormat: areacode-city-what-three-words\nExample: 5555-lyon-belt-hamburger-phone"
   },
   {
     "slug": "last-flight",
@@ -876,7 +876,7 @@
         "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/materials-lost-in-time.zip"
       }
     ],
-    "answerInstruction": "Combine the initial crash location with the official name of the hiding place, all in English, with the year of going into hiding.\n\nExample answer format:\n\n```javascript\nbilly-castle-dim-sum-gang-palace-1820\n```"
+    "answerInstruction": "Combine the initial crash location with the official name of the hiding place, all in English, with the year of going into hiding.\n\nExample answer format:\n\nbilly-castle-dim-sum-gang-palace-1820"
   },
   {
     "slug": "intergalactic-warfare",
@@ -991,7 +991,7 @@
         "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/faw-away-outpost-starting-images.zip"
       }
     ],
-    "answerInstruction": "Put together the answer as, all lowercase letters:<br />country-county-road-nearest-t-split-road\n\nExample (leave out words like road/rd):<br />france-champagne-nicelane-escargot"
+    "answerInstruction": "Put together the answer as, all lowercase letters:\ncountry-county-road-nearest-t-split-road\n\nExample (leave out words like road/rd):\nfrance-champagne-nicelane-escargot"
   },
   {
     "slug": "emergency-transmission",
@@ -1014,7 +1014,7 @@
         "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/emergency-transmission-materials.zip"
       }
     ],
-    "answerInstruction": "Submit your findings in the following format:\n\n```javascript\n-0.000000,-00.000000,00\n```"
+    "answerInstruction": "Submit your findings in the following format:\n\n-0.000000,-00.000000,00"
   },
   {
     "slug": "a-strange-file",
@@ -1037,7 +1037,7 @@
         "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/strange-file.zip"
       }
     ],
-    "answerInstruction": "For this contract you will need to use the website [https://what3words.com](https://what3words.com)\n\nAnswer format:\n\n```javascript\nitaly-veneto-verona-045-hot-pasta-sauce-paper-mill\n```"
+    "answerInstruction": "For this contract you will need to use the website https://what3words.com\n\nAnswer format:\n\nitaly-veneto-verona-045-hot-pasta-sauce-paper-mill"
   },
   {
     "slug": "cold-war-enemies",
@@ -1060,7 +1060,7 @@
         "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/cold-war-enemies-target.jpg"
       }
     ],
-    "answerInstruction": "Locate the airfield to complete.\n\nAnswer format:\n\n```javascript\ncountry-governate-district-airbasename-air-base\n```"
+    "answerInstruction": "Locate the airfield to complete.\n\nAnswer format:\n\ncountry-governate-district-airbasename-air-base"
   },
   {
     "slug": "dialogues-from-atlantis",
@@ -1106,7 +1106,7 @@
         "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/ExecutionPosition-echoes-of-retaliation.md"
       }
     ],
-    "answerInstruction": "Find the location with what3words, make sure to use the English site.\n\n[https://what3words.com/](https://what3words.com/)\n\nAnswer format: word1.word2.word3\n\nAnswer example: pineapple.road.willow"
+    "answerInstruction": "Find the location with what3words, make sure to use the English site.\n\nAnswer format: word1.word2.word3\n\nAnswer example: pineapple.road.willow"
   },
   {
     "slug": "chasing-bigfoot",
@@ -1123,6 +1123,6 @@
       "The article lives on The Crypto Crew blog, posted in June 2014."
     ],
     "materials": [],
-    "answerInstruction": "The answer is the full URL for the article.\n\nAnswer format:\n\n```javascript\nhttps://www.website.com/article\n```"
+    "answerInstruction": "The answer is the full URL for the article.\n\nAnswer format:\n\nhttps://www.website.com/article"
   }
 ]
