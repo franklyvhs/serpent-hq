@@ -56,7 +56,7 @@
     {
       id: "mole",
       exe: "MOLE.EXE",
-      blurb: "Whack the moles with keys 1-9. Spare the interns.",
+      blurb: "Whack the moles with keys 1-9 or clicks. Spare the interns.",
       hiKey: "mole_hi",
     },
   ];
@@ -1100,7 +1100,7 @@
       ctx.fillText("TIME " + Math.ceil(this.timeLeft), 10, H - 8);
       ctx.fillText("ESC " + this.escaped + "/10", W - 70, H - 8);
     },
-    help: "MOLE.EXE\n\nKeys 1-9 whack the hole in that position.\nBrown moles are moles (+10, +20 for speed-whacking).\nBlue lanyard ones are interns. Whacking an intern costs 15\nand generates an HR incident report.\n\n45 seconds per shift. Let 10 moles escape and the shift ends early.",
+    help: "MOLE.EXE\n\nKeys 1-9 (or a click/tap on the hole) whack it.\nBrown moles are moles (+10, +20 for speed-whacking).\nBlue lanyard ones are interns. Whacking an intern costs 15\nand generates an HR incident report.\n\n45 seconds per shift. Let 10 moles escape and the shift ends early.",
   };
 
   var IMPL = { snakelor: SNAKE, xenorium: XENO, invaders: INVADERS, paperwork: PAPERWORK, pong: PONG, mole: MOLE };
@@ -1224,6 +1224,26 @@
 
   window.addEventListener("keyup", function (e) {
     keysDown[e.key.toLowerCase()] = false;
+  });
+
+  // Mouse/touch whacking (MOLE.EXE): clicking a hole counts the same as
+  // pressing its number key.
+  canvas.addEventListener("pointerdown", function (e) {
+    if (!open || view !== "game" || !game || game.id !== "mole" || !running) return;
+    var r = canvas.getBoundingClientRect();
+    var x = (e.clientX - r.left) * (W / r.width);
+    var y = (e.clientY - r.top) * (H / r.height);
+    var best = -1, bestD = 44 * 44; // generous hit radius around hole centers
+    for (var i = 0; i < 9; i++) {
+      var col = i % 3, row = Math.floor(i / 3);
+      var dx = x - MOLE.cx[col], dy = y - (MOLE.cy[row] + 6);
+      var d = dx * dx + dy * dy;
+      if (d < bestD) { bestD = d; best = i; }
+    }
+    if (best >= 0) {
+      e.preventDefault();
+      MOLE.onKey(String(best + 1), api());
+    }
   });
 
   overlay.querySelector("#arc-power").onclick = function () { setOpen(false); };
