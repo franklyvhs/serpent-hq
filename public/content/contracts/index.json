@@ -44,5 +44,1085 @@
       }
     ],
     "answerInstruction": "The answer is the coordinate of the impending alien attack plus the name of the road next to the facility. Format the answer as only the numbers of the coordinate, then the road.\n\nAnswer format: 12345678-12345678-sterling-rd"
+  },
+  {
+    "slug": "road-to-nowhere",
+    "emoji": "🛣️",
+    "title": "road-to-nowhere",
+    "discipline": "Forensics/Geolocation",
+    "difficulty": "Medium",
+    "points": 200,
+    "brief": "Greetings, Special Agent.\n\nOur client is involved in fighting terrorist groups in Asia and Africa. Recently, they gained access to a Dropbox account filled with map data. Most of these seem to be related to safe houses used by a terrorist organization called \"The Meercats\". Indeed a strange name, but nonetheless, they mean business.\n\nAfter having located most safehouses, our client is still struggling to locate a few of them. Since the operation to take down all of these locations needs to be synchronized. There's an urgent need to identify them all before the next phase can begin.\n\nAttached, you'll find an image of what appears to be a village, with a red marker to indicate the exact location. It's your assignment to find where in the world this is. Currently we have reason to believe this to be either in Africa or Asia. But, given the organizations' widespread members, this is only a guess at this time.\n\nAs always, Special Agent, the contract is yours, if you choose to accept.",
+    "hint": "The number 1920 is a key, not a year; think about data hidden inside the image.",
+    "hints": [
+      "The number 1920 is a key, not a year; think about data hidden inside the image.",
+      "Steganography tools like steghide can extract embedded files; use 1920 as the passphrase.",
+      "The extracted file contains the coordinates of the red marker, in Myanmar; append the zoom level from the answer format."
+    ],
+    "materials": [
+      {
+        "name": "road-to-nowhere-challenge.jpg",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/road-to-nowhere-challenge.jpg"
+      }
+    ],
+    "answerInstruction": "Use the coordinates you find as the answer. Also, we heard the number 1920 is of importance in this case.\n\nAnswer format: 00.000000,00.000000,00"
+  },
+  {
+    "slug": "the-killer-clown",
+    "emoji": "🎪",
+    "title": "the-killer-clown",
+    "discipline": "Geolocation",
+    "difficulty": "Medium",
+    "points": 200,
+    "brief": "Greetings, Special Agent.\n\nWe have a very urgent case on our hands. The San Francisco Police Department is working on a true horror case this October. There is an actual killer clown roaming the streets of the greater San Francisco area.\n\nThe killer is dressed as a clown and strikes at night, mostly targeting women and younger men. The victims are drugged and bound tightly with a long rope, stretching all the way around the body. After this, the killer attaches an oxygen tank to the victim and puts them inside a coffin sized box.\n\nThe victim is then buried alive and a picture is taken of the location, which is then sent to the police. With the amount of oxygen in the tank, victims usually last about 24 hours. Though with the panic setting in, some die withing 6 hours. A few others suffered a heart attack from the panic.\n\nSan Francisco Police Department received a new picture from the clown. This time we have reason to believe the victim is Melany Parker, a 23 year old woman from Northwest Berkeley.\n\nYour assignment is simple, find the location of the picture.\n\nAs always, Special Agent, the contract is yours, if you choose to accept.",
+    "hint": "The victim is from Northwest Berkeley; the picture shows a green strip with a path.",
+    "hints": [
+      "The victim is from Northwest Berkeley; the picture shows a green strip with a path.",
+      "The intersecting paths are a giveaway: one is a well-known Berkeley greenway.",
+      "The picture matches the intersection of Cedar Rose Park and the Ohlone Greenway; answer is park name + path name."
+    ],
+    "materials": [
+      {
+        "name": "killer-clown-materials.png",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/killer-clown-materials.png"
+      }
+    ],
+    "answerInstruction": "Use the name of the park + name of the path,\n\nExample: local-park-name-dirty-mud-path"
+  },
+  {
+    "slug": "the-latvian-connection",
+    "emoji": "🧳",
+    "title": "the-latvian-connection",
+    "discipline": "Geolocation",
+    "difficulty": "Easy",
+    "points": 100,
+    "brief": "Greetings, Special Agent.\n\nLast week a man was apprehended by Latvian authorities on suspicion of espionage. Traveling with suspicious items and brandishing a fake passport. He's currently being held for questioning in Riga.\n\nAs far as the Latvian authorities know, he's part of a group called Ahemait. They're a terrorist organization known to operate without borders. Leaving us to believe this might not be local.\n\nAmong the items that were confiscated is a USB drive containing safe-house locations. They seem to rotate these locations, as most had past dates on them. However, one of them is currently still active. You might see where this is going, but we need you to figure out where the safe-house is.\n\nAs always, Special Agent, the contract is yours, if you choose to accept.",
+    "hint": "The photo shows a distinctive 3-story apartment building; reverse image search is your friend.",
+    "hints": [
+      "The photo shows a distinctive 3-story apartment building; reverse image search is your friend.",
+      "Real estate listings often reuse the same photos; find where this building is listed.",
+      "The building is in Jönköping, Sweden; anglicize the city and street names for the answer."
+    ],
+    "materials": [
+      {
+        "name": "starting-image-latvian-connection.png",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/starting-image-latvian-connection.png"
+      }
+    ],
+    "answerInstruction": "Get your findings in the following format, in English:\n\ncountry-city-streetname"
+  },
+  {
+    "slug": "the-butcher",
+    "emoji": "🔪",
+    "title": "the-butcher",
+    "discipline": "Data",
+    "difficulty": "Medium",
+    "points": 200,
+    "brief": "Greetings, Special Agent.\n\nThe city of Berlin in Germany is plagued by a serial killer, nicknamed \"The Butcher\". Autopsy reports conclude that the weapon for disposal is most likely a meat cleaver. The total body count currently sits at 18 people, mostly women and younger men. All victims were traveling alone at night, mostly through quiet areas.\n\nFortunately, yesterday the German police raided an apartment in the city center of Berlin. Neighbors had complained about a stale, metal like smell coming from the apartment. Upon closer inspection, the police found large quantities of plastic sheets, blood traces of several victims and an assortment of meat cleavers.\n\nSince the apartment was rented out to an individual who had used a fake ID, the police has hit a dead end in trying to find the killer. They did however retrieve several files from a personal laptop, including a large, encrypted archive. In the same location as the archive was stored, a file named \"password\" was found. However, this just contained a bunch of HEX values. We need you to make sense of this file, perhaps it leads to the password for the archive.\n\nAs always, Special Agent, the contract is yours, if you choose to accept.",
+    "hint": "The \"password\" file contains HEX values; decode them to see what the bytes actually are.",
+    "hints": [
+      "The \"password\" file contains HEX values; decode them to see what the bytes actually are.",
+      "CyberChef's \"From Hex\" operation reveals the real file type; save the output with the right extension.",
+      "Play the decoded file and listen carefully for the spoken password."
+    ],
+    "materials": [
+      {
+        "name": "data-the-butcher.zip",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/data-the-butcher.zip"
+      }
+    ],
+    "answerInstruction": "HINT: You will need to listen carefully..."
+  },
+  {
+    "slug": "the-cartel-connection",
+    "emoji": "💊",
+    "title": "the-cartel-connection",
+    "discipline": "Geolocation",
+    "difficulty": "Medium",
+    "points": 200,
+    "brief": "Greetings, Special Agent.\n\nWe were contacted by our friends at the National Police of Colombia. They've been investigating a drug cartel. Now this is not anything new, especially in their region. However, last week one of their undercover operatives went missing.\n\nSpecial Agent \"Diego Alejandro Martinez Nunez\" went dark for several days, after which his handler received a single photograph with the text \"help, they will kill me\". Not a trace was found after this contact, which occurred yesterday afternoon at 14:37 Colombia Standard Time.\n\nThere is a slim chance the special agent is still alive. We also know the cartel operates only inside Colombia, mostly involved in moving goods overseas using various ships. This should narrow our search down to mostly coastal regions.\n\nYour assignment is to find where the picture was taken. Colombian police is on high alert and ready to move as soon as we have a location.\n\nAs always, Special Agent, the Contract is yours, if you choose to accept.",
+    "hint": "The cartel works coastal regions of Colombia; the photo shows a beachside property.",
+    "hints": [
+      "The cartel works coastal regions of Colombia; the photo shows a beachside property.",
+      "Use visual clues, reverse image search and coastal city mapping to identify the neighborhood.",
+      "The photo matches a beach house on Calle 106 in Riomar, Barranquilla; the format is streetname-number-neighborhood-city-district-country."
+    ],
+    "materials": [
+      {
+        "name": "starting-image-cartel-connection.png",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/starting-image-cartel-connection.png"
+      }
+    ],
+    "answerInstruction": "Answer Format:\n\nstreetname-number-neighborhood-city-district-country\n\nAnswer Example:\n\ncalle-9-sagoc-santiago-de-tolu-sucre-colombia"
+  },
+  {
+    "slug": "rogue-agent",
+    "emoji": "🕶️",
+    "title": "rogue-agent",
+    "discipline": "Geolocation/Data",
+    "difficulty": "Medium",
+    "points": 200,
+    "brief": "Greetings, Special Agent.\n\nWe have a request on our hands from our friends over at the CIA. In September of 2021, one of their operatives went missing in action. Upon further investigation, it was discovered this operative went rogue and started a smuggling business for the Russians. Mostly dealing in complex electronics, which have become difficult to come by for Russians after sanctions began. The agent we're looking for is named Valentino Maggi. Born in Brooklyn New York on 18.05.1987.\n\nValentino was recruited into the CIA during his time as a student at Columbia University. Most of his 10 years in active service were spent as an analyst working out of Langley. Recently though, in August of 2020, Valentino moved to oversees work. Being stationed in Italy as a liaison officer for the Italian foreign intelligence agency \"Agenzia Informazioni e Sicurezza Esterna\". Doing stellar work, right up until the point he went missing. Prompting an extensive investigation into his whereabouts.\n\nAnd that is where your task begins. One of the files recovered from Valentino's computer, is an image with a text file. We believe this to be the current location of Valentino Maggi. Locate the safehouse, so local authorities can raid the premises.\n\nAs always, Special Agent, the contract is yours, if you choose to accept.",
+    "hint": "The image is an aerial shot of the safehouse; the text file is encoded. The message tells you the location is where you always find it.",
+    "hints": [
+      "The image is an aerial shot of the safehouse; the text file is encoded. The message tells you the location is where you always find it.",
+      "The encoded text uses a simple keyboard-shift substitution; try shifting each character one key to the left or right.",
+      "The decoded text gives the country, town and coordinates; verify on satellite imagery before submitting."
+    ],
+    "materials": [
+      {
+        "name": "safehouse-aerial-rogue-agent.jpg",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/safehouse-aerial-rogue-agent.jpg"
+      }
+    ],
+    "answerInstruction": "answer format: country-town-coordinate\n\nanswer example: spain-madrid-12.345678-12.345678"
+  },
+  {
+    "slug": "saving-isabella",
+    "emoji": "🆘",
+    "title": "saving-isabella",
+    "discipline": "Data",
+    "difficulty": "Easy",
+    "points": 100,
+    "brief": "Greetings Special Agent K,\n\nYou're probably wondering why we're currently flying over Jalisco, one of Mexico's western states. Instead of continuing towards Honolulu for our team Christmas party. We're looking for our team member, Isabella Moreno. She was presumably kidnapped while visiting family in the small fishing village of Boca de Tomatlan. Or \"Boca\" for short.\n\nAfter our latest operation, \"Barracuda\", she decided to fly from Colombia to Mexico, to visit family and have Shadow Wing pick her up at Puerto Vallarta International. On our way west towards Honolulu.\n\nHer aunt reported her missing to the authorities last Saturday, after she failed to come home from a night out with friends. Since it's a small town, she spent most of the day asking around with the locals. Nobody had seen Isabella after she left her friend's place at 3 AM.\n\nAs I'm listed as the emergency contact for everyone within SERPENT, local authorities informed me after receiving my contact details from her mother. I've ordered Shadow Wing to start a circular search of the Jalisco province, starting at the town of Boca.\n\nAs we haven't picked up any distress signal from her subdermal emergency beacon. The device either failed, had the signal blocked or was cut out of her body by her captors. Neither scenario is good. Since the kidnappers haven't contacted anyone for ransom, and given that Isabella is a young and attractive local to Mexico. She'll most likely be trafficked and sold into modern day slavery.\n\nDimitri has directed our entire electronic warfare suite to monitor for any signals coming from below. This is where you come in. We're getting our first potential signals filtered through. It's your task to make sense of the information and figure out if it's her distress signal. And if it is, where she is being held.\n\nHer distress call sign is: \"mor31'\". This will most likely be present in her distress call.\n\nGabriel and the entire BTRU are prepped and ready to go. Once we find her location, we'll make a plan for extraction and help the Mexican authorities neutralize some kidnappers while we're at it. Their mandate is code zero. Meaning we take no prisoners in return.\n\nGood luck, Special Agent K,\n\nIsabella's life is in your hands.",
+    "hint": "The wav file is an audio signal; slow, patterned tones usually mean one thing.",
+    "hints": [
+      "The wav file is an audio signal; slow, patterned tones usually mean one thing.",
+      "Decode the Morse code; confirm it's Isabella's signal via her call sign mor31.",
+      "The remaining three decoded words are a what3words address; look it up in English."
+    ],
+    "materials": [
+      {
+        "name": "materials-saving-isabella.zip",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/materials-saving-isabella.zip"
+      }
+    ],
+    "answerInstruction": "Use the what3word location in English, of where Isabella is being held as the answer.\n\nPassword example: word1.word2.word3"
+  },
+  {
+    "slug": "the-spy-who-vanished",
+    "emoji": "🕵️",
+    "title": "the-spy-who-vanished",
+    "discipline": "Social/Internet",
+    "difficulty": "Easy",
+    "points": 100,
+    "brief": "Greetings, Special Agent.\n\nWe have received information regarding the long lost spy from MI5, Deloris Frozenwood. She went missing in action a few years ago, never to be seen again. From what we understand, she went on to provide services to whoever the highest bidder might be.\n\nBefore she went rogue, Deloris was a revered operative within MI5. Taking on some of the most dangerous assignments and quickly working her way through the ranks. Discontent with management, she took matters into her own hands. Often skirting the lines between rule of law and criminal behavior. She was eventually terminated from MI5.\n\nWhat happened after her career at MI5 remains shrouded in mystery. She showed up on the radar several times, but only for very brief moments. Having become a target of the organization she once worked for, she's even gotten arrogant. Often making deliberate appearances for a brief moment, before vanishing to the shadows once again. Our colleagues at MI5 have asked us to obtain any information on Deloris Frozenwood we can find. They're particularly interested in social media profiles. For reference, Deloris often appears as \"Deloris Frozenwood\", or as \"D Frozenwood\".\n\nAs always, Special Agent, the contract is yours, if you choose to accept.",
+    "hint": "Her briefing names suggest her likely social media handle, but the account itself is gone.",
+    "hints": [
+      "Her briefing names suggest her likely social media handle, but the account itself is gone.",
+      "Deleted does not mean lost; web archives may hold snapshots.",
+      "Check the Wayback Machine for her Twitter account around August 31, 2022."
+    ],
+    "materials": [],
+    "answerInstruction": "Perhaps she had some social presence?\n\nYou will know it when you see it, there will be no doubt."
+  },
+  {
+    "slug": "the-clubbin-clown",
+    "emoji": "🤡",
+    "title": "the-clubbin-clown",
+    "discipline": "Logic/Data/Geolocation/Maritime/Internet",
+    "difficulty": "Easy",
+    "points": 100,
+    "brief": "Greetings, Special Agent K.\n\nA killer clown has been terrorizing the United States, leaving a trail of victims and baseball bats behind him. The press has dubbed him \"The Clubbin' Clown\", and local police are completely stumped. So SERPENT has been brought in.\n\nArrogant as he is cruel, the clown has been taunting investigators with a chain of encrypted ZIP files, each one's password unlocking the next. Our analysts have confirmed the chain starts with the first file below. Decipher his clues, follow his trail across the country, and find out where he is escaping to before he vanishes for good.\n\nBe advised, Special Agent K: each clue is a handwritten note from the clown himself, and he signs off with \"see ya round, pigs\". Charming.\n\nAs always, Special Agent K, the contract is yours, if you choose to accept.",
+    "hint": "Each note's password unlocks the next ZIP. The first riddle is all geographic superlatives: the hottest place ever recorded, the tallest trees, the lowest dry land, and the Golden State.",
+    "hints": [
+      "Each note's password unlocks the next ZIP. The first riddle is all geographic superlatives: the hottest place ever recorded, the tallest trees, the lowest dry land, and the Golden State.",
+      "The rebus is bird + man = skateboard; the clown is hiding in that famous person's basement. From there, go due north to a place of bricks, and three words will pin it down.",
+      "The clown turned pirate and slipped out of San Diego Bay on a harbor tug. His owner's fleet page, the spec sheet's tow winch brand, and an AIS database's IMO number complete the answer. Beware the Official Number, it is not the IMO."
+    ],
+    "materials": [
+      {
+        "name": "materials-the-clubbin-clown.zip",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/materials-the-clubbin-clown.zip"
+      }
+    ],
+    "answerInstruction": "Follow the ZIP chain to the end. The clown's final note gives the answer format:\n\nvesselname-winchbrand-imo"
+  },
+  {
+    "slug": "undercover-fleet",
+    "emoji": "🛥️",
+    "title": "undercover-fleet",
+    "discipline": "Maritime/Data",
+    "difficulty": "Medium",
+    "points": 200,
+    "brief": "Greetings, Special Agent K,\n\nThe Maritime Analysis and Operations Centre - Narcotics (MAOC-N), based in Lisbon, is clearing some of its backlog. Their new AI anomaly detection program flagged an interesting satellite image. A fishing vessel traveling outside regular fishing lanes, alone in the Atlantic Ocean, without doing any fishing.\n\nHowever, that was not all they discovered.\n\nUsing image archives from Airbus Pléiades Neo, they suspect to have spotted a missile crate being transported on the vessel's aft deck. Since the incident was recorded December 3, 2025, they now need to figure out which vessel this is.\n\nAs this isn't narcotics related, MAOC-N is looking to outsource the investigation.\n\nThat's where you come in. Below you find the report from the MAOC-N. Use that information to identify the vessel and all of its ports of call during 2025.\n\nUnfortunately, we weren't cleared to receive the satellite image yet. For now, the report is all we have to go on.\n\nHappy hunting, Special Agent K.\n\n## IMINT Analysis Report\n\nDISTRIBUTION: Priority One / Maritime Task Force (Atlantic Basin)\n\nSUBJECT: Detection of Anomalous Cargo on Transatlantic Transit\n\nTARGET OVERVIEW:\n\n- Timestamp: 03 DEC 2025 \\| 10:47 PM (UTC)\n- Coordinates: 19.5084, -49.6377 (North-Central Atlantic)\n- Behavioral Note: Target is maintaining a constant high-speed transit of 16.50 knots on a direct heading toward the Panama Canal. This exceeds typical fuel-efficient cruising speeds and deviates from standard fishing patterns.\n\nANALYST'S VISUAL DESCRIPTION (NADIR SATELLITE VIEW): The target is a large-scale industrial vessel measuring approximately 80–81 meters in length and 13 meters in beam. Its visual profile is consistent with a high-capacity Tuna Purse Seiner, though several critical anomalies have been identified.\n\n- Hull & Deck Configuration: The vessel features a deep-blue deck and hull with a thin, high-contrast red trim at the waterline. A large, bright-white multi-tiered observation tower is located forward, casting a significant shadow on the water.\n- Aft Rigging: A prominent white power-block crane extends toward the rear. At the very stern, a secondary red-hulled workboat (purse seine skiff) is nested on a specialized launch ramp. Might be two, cannot see clearly.\n- Anomalous Cargo: The aft working deck, traditionally used for stowing massive black nylon fishing nets (net piles), is notably clear. In its place, imagery has identified a large, reinforced industrial crate.\n- Intel Note: Visual inspection of the crate suggests the presence of a sleek, cylindrical metallic object with distinct aerodynamic fins, inconsistent with standard fishing or refrigeration hardware.",
+    "hint": "Search AIS history (Global Fishing Watch, MarineTraffic, VesselFinder) at 19.5084, -49.6377 on December 3, 2025, 10:47 PM UTC; only one vessel doing 16.5 knots matches.",
+    "hints": [
+      "Search AIS history (Global Fishing Watch, MarineTraffic, VesselFinder) at 19.5084, -49.6377 on December 3, 2025, 10:47 PM UTC; only one vessel doing 16.5 knots matches.",
+      "Confirm against the report's visual description; the vessel is the Guria, IMO 9758351.",
+      "Pull her 2025 historical port calls, order them earliest first without duplicates, and use periods for spaces in port names."
+    ],
+    "materials": [],
+    "answerInstruction": "Provide the vessel name, IMO number, and the ports of call in 2025, starting with the earliest entry. Do not list duplicate entries.\n\nAnswer format:\n\nname_IMO_port1_port2_port3_port4_port5\n\nAnswer example:\n\nmariner_9123456_lagos.nigeria_funchal.portugal_colon.panama_callao.peru_rotterdam.netherlands"
+  },
+  {
+    "slug": "wheres-klumgongyn",
+    "emoji": "🏝️",
+    "title": "wheres-klumgongyn",
+    "discipline": "Geolocation",
+    "difficulty": "Easy",
+    "points": 100,
+    "brief": "Greetings, Special Agent.\n\nWe have quite a strange case on our hands today. Our Alien Liaison Klumgongyn, has gone missing in action. Now don't be alarmed, I don't mean this in any dangerous way. Lately the company chat has been used as a dumpster for GIF wars and edgy memes. Klumgongyn was so fed up with this, that he took one of the spaceships and warped to an unknown location.\n\nHe says it's a \"surprise vacation\" and won't come back for another two weeks. This is of course unacceptable behavior and we need to find him. After arrival he sent a picture with the message \"see you in two weeks memelords\". We need you to geolocate the image so we can send in a retrieval unit to pick him up.\n\nWhether we'll actually find him once we're there is another issue. Shapeshifting alien lizard like creatures are hard to spot. They've been posing as politicians for years now and nobody's really caught on to them either. You have 24 hours to locate Klumgongyn. After that we'll start refusing to reimburse his travel expenses.\n\nAs always, Special Agent, the contract is yours, if you choose to accept.",
+    "hint": "A tropical tourist destination; start with the architecture and scenery in the photo.",
+    "hints": [
+      "A tropical tourist destination; start with the architecture and scenery in the photo.",
+      "The island nation should be identifiable; then find the exact street with Street View.",
+      "The photo was taken on Elhe Didi Magu; the format is country-street-name, lowercase with hyphens."
+    ],
+    "materials": [
+      {
+        "name": "starting-image-wheres-klumgongyn.png",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/starting-image-wheres-klumgongyn.png"
+      }
+    ],
+    "answerInstruction": "Use the Country and Streetname to form the answer.\n\nExample: turkey-street-name"
+  },
+  {
+    "slug": "the-russian-blackmailer",
+    "emoji": "📹",
+    "title": "the-russian-blackmailer",
+    "discipline": "Social/Internet",
+    "difficulty": "Medium",
+    "points": 200,
+    "brief": "Greetings, Special Agent K.\n\nA dear friend of James, our new field operative, has received a threatening blackmail email claiming to have video evidence against him. Attached to the email is a video allegedly proving the accusation. However, shortly after sending the initial email, the blackmailer panicked and sent a second message claiming it was all a joke.\n\nWhat the blackmailer didn't realize is that the \"joke\" has backfired—the video they sent may contain subtle details about their location. Given the name of the blackmailer, we believe there might be a Russian State connection. Therefore extreme caution is advised.\n\nSince this matter affects James directly, we've pulled him from current field operations until the ASIC manages to solve the case. Once you have the blackmailer identified, we'll either get local authorities to deal with them, or the BTRU will snatch and grab them.\n\nYour mission is to analyze the video and use OSINT techniques to uncover the blackmailer's identity and whereabouts.\n\nAs always, Special Agent K.\n\nThe Contract is yours, if you choose to accept.",
+    "hint": "Watch the video: identify the pub, and translate the Russian speech.",
+    "hints": [
+      "Watch the video: identify the pub, and translate the Russian speech.",
+      "He says he'll leave an online review of the pie; find reviews of that pub by someone with a Russian name.",
+      "The reviews reveal a Mastodon account; there he has declared a property as his house. Geolocate it."
+    ],
+    "materials": [
+      {
+        "name": "materials-the-russian-blackmailer.zip",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/materials-the-russian-blackmailer.zip"
+      }
+    ],
+    "answerInstruction": "The answer will be the blackmailer's name and home address. Use the full name and capitalization.\n\nAnswer example:\n\n```javascript\n{Artem_Bolzov_69_Parkway_Road}\n```"
+  },
+  {
+    "slug": "the-midnight-slayer",
+    "emoji": "🌙",
+    "title": "the-midnight-slayer",
+    "discipline": "Geolocation/Data",
+    "difficulty": "Hard",
+    "points": 400,
+    "brief": "Greetings, Special Agent.\n\nThere has been a recent uptick in violent killings in Baltimore. While death is nothing new to this city, they suspect a serial killer might be at work.\n\nFirst inclination was gang violence. This was however dismissed by information from officers on the ground. Informants and corner dealers did not have any information about ongoing wars or retaliations. After receiving clues from the killer, all doubts of gang violence were dismissed. Unfortunately, some of the information leaked to the press. This has made citizens fearful, with the first signs of panic erupting in the streets.\n\nCitizens of Baltimore have given the nickname \"The Midnight Slayer\" to the killer. Named after the newspaper headline that started the unrest. The Baltimore City Police Department reached out to SERPENT for additional support in this investigation. Their limited capabilities and already high murder rate have left them at a loss. They also want outside help to prevent any possibility of corruption.\n\nAs always, Special Agent, the contract is yours, if you choose to accept.",
+    "hint": "Work the materials to identify the four body dump locations, then plot them on a map of Baltimore.",
+    "hints": [
+      "Work the materials to identify the four body dump locations, then plot them on a map of Baltimore.",
+      "Connecting the four points draws an X; its center falls in Carroll Park Golf Course. Look up its what3words address.",
+      "That what3words address opens the riddle file; the riddle points to an owl outside the killer's address. Find it, then get the what3words address of the killer's home."
+    ],
+    "materials": [
+      {
+        "name": "materials-the-midnight-slayer.zip",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/materials-the-midnight-slayer.zip"
+      }
+    ],
+    "answerInstruction": "Use the what3words location of the killer's address to answer the CTF."
+  },
+  {
+    "slug": "the-sleeper-cell",
+    "emoji": "💣",
+    "title": "the-sleeper-cell",
+    "discipline": "Data/Logic",
+    "difficulty": "Medium",
+    "points": 200,
+    "brief": "Greetings, Special Agent.\n\nWe have an urgent matter on our hands. For several months we've been investigating a group called \"Androktasiai\". A radical organization who believes in cleansing the planet of what they call gluttony. Believing firmly that humans are a disease that needs to be exterminated, this radical group is well organized and is preparing to strike several targets.\n\nAfter breaching one of their email accounts, we were able to extract a sent item. The metadata didn't prove to be of much help, as it was sent to a disposable 10minutemail address. The contents however are of great interesting.\n\nWe believe it contains instructions sent from one of the groups' leaders to a sleeper cell. This sleeper cell will now be activated and preparing to carry out an attack somewhere. It is your task to figure out what the text means and provide any intelligence about the plans of this organization.\n\nAs always, Special Agent, the Contract is yours, if you choose to accept",
+    "hint": "The email title is your decryption key; decode the text in the right order.",
+    "hints": [
+      "The email title is your decryption key; decode the text in the right order.",
+      "Base64 first, then convert to decimal, then Vigenere with the key \"Androktasiai\".",
+      "The plaintext names a target with coordinates; watch for the double-parenthesis markers."
+    ],
+    "materials": [
+      {
+        "name": "encoded-text-sleeper-cell.txt",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/encoded-text-sleeper-cell.txt"
+      }
+    ],
+    "answerInstruction": "The answer will be in the follow format: ((this-is-the-flag))"
+  },
+  {
+    "slug": "the-road-to-rome",
+    "emoji": "🏛️",
+    "title": "the-road-to-rome",
+    "discipline": "Geolocation/Logic",
+    "difficulty": "Medium",
+    "points": 200,
+    "brief": "Greetings, Special Agent.\n\nWe recently came into possession of an ancient document, written in what appears Latin. Our sources tell us that it holds the location of the \"Cor Aquilae\", also known as The Eagles Heart. This ancient artifact holds the blood of Decimus Claudius Lucidus, one of the early founders of the Ambulatores Umbrarum, these days known as The Shadow Walkers.\n\nIt's imperative that we find this artifact and its location. We will use the blood of Decimus to create a genetic profile of the entire family. Once complete, we'll have a lab create a virus that only kills members of this family. We will find their whereabouts and unleash the virus, killing all of their family members. Since they meet frequently, but never all together, the virus will have a long delay, ensuring they infect all the other rats as well. Your assignment is clear: find the location of the Cor Aquilae, or Eagles Heart, that holds the blood of Decimus Claudius Lucidus.\n\nThe information we have so far, tells us that Decimus frequently traveled the roads to Rome, sticking mostly to what is now Italy. His life lasted from 152 to 87 BC. Trading secrets, stolen goods and slaves whenever he had the opportunity.\n\nAs always, Special Agent, the contract is yours, if you choose to accept.",
+    "hint": "Both materials point at the same place: geolocate the aerial photo, or decode the riddle.",
+    "hints": [
+      "Both materials point at the same place: geolocate the aerial photo, or decode the riddle.",
+      "\"Ten fleeting suns\", a keeper of arms beneath the stone, and a lion's crest on a Venetian-ruled city all point to a fortress in northern Italy.",
+      "The aerial photo shows Castello di Brescia; submit its Google Maps name, lowercase with hyphens."
+    ],
+    "materials": [
+      {
+        "name": "materials-road-to-rome.zip",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/materials-road-to-rome.zip"
+      }
+    ],
+    "answerInstruction": "The answer is as listed with its official name on Google Maps.\n\nExample answer and format: puerto-de-cádiz"
+  },
+  {
+    "slug": "the-copycat-killer",
+    "emoji": "🩸",
+    "title": "the-copycat-killer",
+    "discipline": "Forensics",
+    "difficulty": "Medium",
+    "points": 200,
+    "brief": "Greetings Special Agent.\n\nWe've got a chilling case on our hands. The CSI Department has contacted us for assistance in a particularly gruesome case: the CopyCat Killer. This deranged individual is recreating the infamous crimes of Maison, a notorious serial killer.\n\nThe TFBI has secured one of the CopyCat Killer's laptops, and they've tasked us with analyzing the web browsing history. We need to understand the CopyCat's digital footprints to track them down and prevent further atrocities.\n\nYour Mission is to investigate the CopyCat's Chrome browser. We've provided a .zip file containing the browser's history, bookmarks, and cache files. Your mission is to extract three key pieces of information, each hidden in a different location.\n\nRemember, the fate of innocent lives rests on your shoulders. This is not a game.\n\nAs always, Special Agent, the contracts is yours, if you choose to accept.",
+    "hint": "The ZIP is Chrome's user data; a SQLite browser (like DB Browser for SQLite) opens History, Bookmarks, Downloads, and Web Data.",
+    "hints": [
+      "The ZIP is Chrome's user data; a SQLite browser (like DB Browser for SQLite) opens History, Bookmarks, Downloads, and Web Data.",
+      "Three flag fragments hide in History, Bookmarks, and the cached image; the image just needs a brightness and contrast boost.",
+      "copy + cat + kitty."
+    ],
+    "materials": [
+      {
+        "name": "copycat-killer-chrome.zip",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/copycat-killer-chrome.zip"
+      }
+    ],
+    "answerInstruction": "Format: FLAG{solohanisgood}"
+  },
+  {
+    "slug": "the-handover",
+    "emoji": "📦",
+    "title": "the-handover",
+    "discipline": "Geolocation",
+    "difficulty": "Easy",
+    "points": 100,
+    "brief": "Greetings, Special Agent K,\n\nWe've received an assignment from our friends at the Direção Nacional de Combate ao Tráfico de Estupefacientes (DNCTE), the National Directorate for Drug Trafficking Suppression in Lisbon, Portugal. They're close to busting an international smuggling syndicate by the name of Os Irmãos da Névoa, \"The Brothers of the Fog\". Operating between Brazil, where the drugs are made, and Portugal, where they enter the highly lucrative European market. Awaiting the eager sniffing noses of middle class, stressed out millennial office workers during Friday evening pub hours.\n\nIronically, the fog has lifted on \"The Brothers of the Fog\". Their operations between Brazil and Portugal, with plenty of evidence for a crackdown, is coming to conclusion. However, this needs to take place at the same time as their latest shipment arrives in Portugal.\n\nI've tasked Mei and Isabella to work the human angle here, our client needs risk profiles on the gangs before planning their crackdown. We're also putting the BTRU on standby in case the Portuguese want to stop the ship in international water. Again rather ironic the modern day Portuguese are shying away from a little naval action.\n\nAnyway, your task in all this is to locate the port where the shipment will come in. We'd normally ask AI, but we believe all major providers are compromised by Chinese honey traps. Once you have the location pinned down, Oriana will hack into the camera systems so we can monitor whatever goes on. Much closer and it's free, unlike commercial satellites these days...\n\nAs always, Special Agent K, the contract is yours, if you choose to accept.",
+    "hint": "The briefing tells you the shipment enters Portugal; scan the coast for mid-sized fishing ports.",
+    "hints": [
+      "The briefing tells you the shipment enters Portugal; scan the coast for mid-sized fishing ports.",
+      "The image shows a fishing harbor with a long breakwater and a large enclosed dock basin next to the city waterfront; the Sado estuary is a good place to start.",
+      "Submit exactly what the Google Maps pin reads: Porto de Pesca de Setúbal, with underscores."
+    ],
+    "materials": [
+      {
+        "name": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/location_the_handover.png",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/location_the_handover.png"
+      }
+    ],
+    "answerInstruction": "Answer format: harbor_name\n\nAnswer example: porto_de_casablancú"
+  },
+  {
+    "slug": "the-listeners",
+    "emoji": "👂",
+    "title": "the-listeners",
+    "discipline": "Geolocation",
+    "difficulty": "Medium",
+    "points": 200,
+    "brief": "Greetings, Special Agent.\n\nGlad you could make it. One of our oldest clients, a wealthy French businessman, is requesting we find a location where a conversation between two of his rivals will take place. These two have been after our clients' fortune for a long time, endlessly scheming to end his business endeavors. After their recent attempt to sink one of our clients' boats off the coast of Spain, while his wife and daughter were on board, our client has had enough.\n\nThe plan is to uncover the location of their meeting and have one of our Field Agents plant a listening device. This will record the meeting and lead to the valuable information our client is looking for. Using this information our client plans to take down the businesses of both rivals.\n\nThere is a catch to this however. We don't know where this meeting will take place. Our client was able to intercept an image of the meeting location, which will take place 3 days from now at noon. Besides this photo, we know these rivals share a common interest in luxurious lifestyles along the coastlines of Western and Southern Europe.\n\nAs always, Special Agent, the contract is yours, if you choose to accept.",
+    "hint": "Luxurious lifestyles along the coastlines of Western and Southern Europe narrows it down to a handful of playgrounds of the rich.",
+    "hints": [
+      "Luxurious lifestyles along the coastlines of Western and Southern Europe narrows it down to a handful of playgrounds of the rich.",
+      "Identify the city from the architecture and street layout in the photo, then match the exact building.",
+      "The meeting spot is on Boulevard de Belgique 32; format is country-zipcode-streetname-number."
+    ],
+    "materials": [
+      {
+        "name": "starting-image-the-listeners.png",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/starting-image-the-listeners.png"
+      }
+    ],
+    "answerInstruction": "Make sure Google Maps is set to English.\n\nAnswer format: country-zipcode-streetname-number"
+  },
+  {
+    "slug": "substation-bombing",
+    "emoji": "⚡",
+    "title": "substation-bombing",
+    "discipline": "Geolocation/Data",
+    "difficulty": "Hard",
+    "points": 400,
+    "brief": "Greetings Special Agent,\n\nAs you're aware, the brutal Russian invasion of Ukraine continues relentlessly. With the United States pulling funding and intelligence sharing, the French have stepped up and started providing this crucial aid. They're currently at capacity and looking for additional hands with a variety of intelligence tasks.\n\nOne such task is identifying attacks on critical infrastructure for records keeping, and to develop effective counter measures. Today, I have the first assignment in this series for you. It involves a drone attack on a substation in Ukraine. We'll need to get the following information for our French counterparts:\n\n1. Identify the names of the suburb and the province where the targeted substation is located.\n2. Determine the name of the substation.\n3. Verify the voltage class of the substation (in kV).\n\nI trust this Contract is right up your alley, Special Agent K. Time is of the essence, so I'll leave you to prepare.\n\nAs always, Special Agent K, the contract is yours, if you choose to accept.",
+    "hint": "Conflict-zone OSINT projects map attacks on infrastructure; search for substation bombing events in Ukraine.",
+    "hints": [
+      "Conflict-zone OSINT projects map attacks on infrastructure; search for substation bombing events in Ukraine.",
+      "The Eyes on Russia event (UW53036) points to Antonivka, Kherson Oblast; find the substation serving that area on Google Maps.",
+      "The substation is Кіндійська; local energy company and municipal documents give its voltage class. Mind the format: local-language names, spaces omitted in multi-word names."
+    ],
+    "materials": [
+      {
+        "name": "substation-bombing-starting-image.png",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/substation-bombing-starting-image.png"
+      }
+    ],
+    "answerInstruction": "Answer format, in local language:\n\nSuburbName-ProvinceName-SubstationName-XX/XX\n\nIf any name consists of multiple words, omit the spaces between them."
+  },
+  {
+    "slug": "operation-bloodhound",
+    "emoji": "🐕",
+    "title": "operation-bloodhound",
+    "discipline": "Geolocation",
+    "difficulty": "Medium",
+    "points": 200,
+    "brief": "Greetings, Special Agent.\n\nOur old friend Maksim Kotova has escaped the Schneider residence under mysterious circumstances, and our field agents did not see anyone leave.\n\nNevertheless, we are determined to capture him this time, by any means necessary. A few weeks ago, one of our field agents managed to sneak into the residence and attach a GPS tracker and camera device to Maksim's jacket.\n\nUnfortunately, it seems that Maksim has taken some countermeasures, as the GPS functionality of our device doesn't seem to work, most likely due to some jamming device he has on him. Nevertheless, our device automatically connects to any public WiFi network in range and uploads the photos it takes.\n\nIt is your assignment to use these photos to locate Maksim Kotova. Once you do, we will send in the BTRU to extract him as an HVT.\n\nAs always, Special Agent, the contract is yours, if you choose to accept.",
+    "hint": "Combine details across all five photos: signage, architecture and street-level features.",
+    "hints": [
+      "Combine details across all five photos: signage, architecture and street-level features.",
+      "The photos place Maksim at a hotel in Ankara, Turkey.",
+      "It's the Latanya Hotel; pull its Google Maps listing for the phone number."
+    ],
+    "materials": [
+      {
+        "name": "materials-operation-bloodhound.zip",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/materials-operation-bloodhound.zip"
+      }
+    ],
+    "answerInstruction": "Use the name of the hotel, the city and phone number listed on Google Maps to create the answer.\n\nAnswer example:\n\n```javascript\nsummerset-hotel-london-+442055512345\n```"
+  },
+  {
+    "slug": "peepeekun",
+    "emoji": "🐸",
+    "title": "peepeekun",
+    "discipline": "Logic/Internet",
+    "difficulty": "Medium",
+    "points": 200,
+    "brief": "Greetings, Special Agent.\n\nFor now, Kotova and Schneider are on the back burner, as they're under active surveillance. The case is under control, meaning your unit has time to participate in our yearly April training exercise. This year we've chosen to partner with the S.I.S.U. group. An elite group of analysts, roughly the size of one of SERPENT.\n\nThey're skilled and only use their skills for good. This year, they've agreed to partner with SERPENT on a training exercise. We've prepared a training event for them, and they've done the same for us. Creating a series of intricate puzzles and exercises to get through.\n\nNow I'm not saying this is a match, but obviously there will be some inter-agency rivalry involved. It's your team's task to complete the assignment as quickly as possible. Or not, but I know you couldn't stand the other teams beating you. Also, what the hell does \"peepeekun\" mean?!\n\nAs always, Special Agent, the contract is yours, if you choose to accept.",
+    "hint": "Start with the puzzle in the starting zip; solving it reveals the next stage.",
+    "hints": [
+      "Start with the puzzle in the starting zip; solving it reveals the next stage.",
+      "The revealed Dropbox folder contains images, each hiding a What3Words location.",
+      "The first word of each of the three locations opens the vault; inside, one Easter image holds the secret."
+    ],
+    "materials": [
+      {
+        "name": "materials-peepeekun.zip",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/materials-peepeekun.zip"
+      }
+    ],
+    "answerInstruction": "To open the vault file: Use the first word of each what3words location. Example: ball.sky.book\n\nThe flag will be a secret you extract from an image, you will know it when you see it."
+  },
+  {
+    "slug": "naval-intrusion",
+    "emoji": "⚓",
+    "title": "naval-intrusion",
+    "discipline": "Maritime/Internet",
+    "difficulty": "Medium",
+    "points": 200,
+    "brief": "Greetings, Special Agent.\n\nWe have a special case on our hands today. As tensions around the island nation of Taiwan rise by the day, allied nations reach out frequently for our help. Today is no exception. This morning at 09:43 Taipei Standard Time, the Taiwanese Navy identified a foreign vessel entering it's waters.\n\nUpon making contact, the ship left westward for international waters. However, a UAV was dispatched and managed to snatch a picture of the vessel.\n\nThe ship did not identify, nor does it match the database of known vessels operated by any Navy around the world. It comes close to several, but appears to be altered for a different purpose.\n\nThe Taiwanese government signed a contract for our services to identify the original make and model of the vessel.\n\nAs always, Special Agent. The Contract is yours, if you choose to accept.",
+    "hint": "Focus on the base hull design and superstructure, not the modifications.",
+    "hints": [
+      "Focus on the base hull design and superstructure, not the modifications.",
+      "The vessel's hull points to a frigate class built for the People's Liberation Army Navy.",
+      "It's a Type 054A; check the NATO reporting name for the class, including the Roman numeral."
+    ],
+    "materials": [
+      {
+        "name": "naval-intrusion-materials.png",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/naval-intrusion-materials.png"
+      }
+    ],
+    "answerInstruction": "Answer Format: type-123q-nato-reporting-name\n\nAnswer Example: type-555d-kingkong-IV"
+  },
+  {
+    "slug": "nightmare-fuel",
+    "emoji": "👻",
+    "title": "nightmare-fuel",
+    "discipline": "Forensics",
+    "difficulty": "Easy",
+    "points": 100,
+    "brief": "Greetings, Special Agent K.\n\nYesterday evening around 2100 hours, two NYPD officers entered an abandoned building in Brownsville following neighbor complaints about a squatting woman and strange noises.\n\nWhat drew NYPD's attention was security footage showing multiple people entering the building but never leaving, despite all windows being sealed and only one entrance under surveillance.\n\nDuring their search, officers spotted someone at the end of a hallway who retreated behind a door. When they approached, they briefly saw a woman move past the doorframe. Despite commands, she disappeared completely.\n\nA subsequent sweep by twelve officers and a K-9 unit found no one - not even a scent trail.\n\nMost concerning, the body cam footage is missing audio entirely. We need you to analyze this video and determine what happened.\n\nAs always, Special Agent K, the contract is yours, if you choose to accept.",
+    "hint": "Watch the video, but don't stop there; the video itself is fine.",
+    "hints": [
+      "Watch the video, but don't stop there; the video itself is fine.",
+      "The missing audio is a red herring; inspect the file itself, not its contents.",
+      "The answer is a long random-looking string hidden in the file's metadata."
+    ],
+    "materials": [
+      {
+        "name": "nightmare-fuel-bodycam-officer-1.zip",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/nightmare-fuel-bodycam-officer-1.zip"
+      }
+    ],
+    "answerInstruction": "The answer will be visible as a long string of different characters, you'll know when you see it."
+  },
+  {
+    "slug": "on-the-wire",
+    "emoji": "🔌",
+    "title": "on-the-wire",
+    "discipline": "Data",
+    "difficulty": "Medium",
+    "points": 200,
+    "brief": "Greetings, Special Agent.\n\nOne of our field agents in Malaysia managed to physically breach the office of a corrupt politician. Doubling as a mole for a Chinese criminal enterprise, mostly smuggling endangered animals. In this case their evil business involves shark fin trade and other exotic food items.\n\nDuring the breach, our agent successfully obtained several pieces of information on the organization. Currently this does not include their name, as they only communicate using anonymous messages and codenames. We hope that the information, which includes pictures, floorplans, data dumps and packet captures. Will lead to a more complete picture of this organization.\n\nWe know that the Malaysian government will be exceptionally happy to get this criminal enterprise out of its borders. All data has been divided over several agents. Your segment for this contract is the analysis of a packet capture file. Figure out what is being communicated and find the message that matters.\n\nAs always, Special Agent, the contract is yours, if you choose to accept.",
+    "hint": "The file's extension doesn't match its actual type; check the file signature first.",
+    "hints": [
+      "The file's extension doesn't match its actual type; check the file signature first.",
+      "Open it in a packet analyzer and filter for DNS traffic; look for the NSLOOKUP commands.",
+      "The DNS lookup points to a Pastebin page; its content holds the answer link."
+    ],
+    "materials": [
+      {
+        "name": "on-the-wire-starting-materials.zip",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/on-the-wire-starting-materials.zip"
+      }
+    ],
+    "answerInstruction": "The link itself is the answer, not the destination."
+  },
+  {
+    "slug": "prisoner-of-war",
+    "emoji": "⛓️",
+    "title": "prisoner-of-war",
+    "discipline": "Geolocation",
+    "difficulty": "Easy",
+    "points": 100,
+    "brief": "Greetings, Special Agent.\n\nTwo days ago, during a routine escort of a Malian VIP, the convoy was ambushed by unknown insurgent forces. The VIP and most of the convoy managed to return fire and make it out alive. One of the soldiers however, Raphaël Bernard, was hit in the right leg and taken prisoner by the insurgents. Not being able to reach private Bernard before being captured, French forces were ordered to stand down and not give chase.\n\nContinuing efforts of the French government to locate the missing private have yielded no results. Up until this morning, when a young girl approached a local police unit. She conveyed to them she had escaped a childrens home where she was kept against her will. The man who helped her escape, gave her a picture of the place they were being held. We have reason to believe this man is the missing private, Raphaël Bernard.\n\nThe girl approached the officers on the RN1 near \"Posté de contrôle KAYES\". Below you find the image given to the girl, as well as the AOR (Area of Operation) of the remaining French detachement. It's your job to locate the building where the French private is being held. Once the location is confirmed, French special forces will conduct a raid to extract Raphaël Bernard.\n\nAs always, Special Agent, the contract is yours, if you choose to accept.",
+    "hint": "Start from the RN1 near the Kayes checkpoint and study the French AOR on the map.",
+    "hints": [
+      "Start from the RN1 near the Kayes checkpoint and study the French AOR on the map.",
+      "Look for children's facilities in that area and match the compound photo's architectural features.",
+      "The location is an SOS Children's Villages facility near Khouloum; use its full Google Maps name."
+    ],
+    "materials": [
+      {
+        "name": "materials-prisoner-of-war.zip",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/materials-prisoner-of-war.zip"
+      }
+    ],
+    "answerInstruction": "Construct the answer using the full name of the location, as listed on Google Maps.\n\nExample: habitat-d-azure-hotel-champagne"
+  },
+  {
+    "slug": "return-of-the-krondakhyr",
+    "emoji": "👾",
+    "title": "return-of-the-krondakhyr",
+    "discipline": "Logic/Internet",
+    "difficulty": "Medium",
+    "points": 200,
+    "brief": "Greetings, Special Agent.\n\nOur friends in Area 51 reported Krondakhyr spaceships landing in the Amazon rain forest yesterday morning. As we know, their once peaceful intentions turned sour after meeting early humans settlers many years ago. They have been recorded through early history to have collaborated with humans on certain projects. Sometimes getting in the way of Klumgongyn and his species.\n\nThis time however, they are back with ill intentions. The ships were identifies as Space Marine landing craft, not research ships like we usually see. Unfortunately, the US Spaceforce isn't up for combat tasks yet. At least not of this kind.\n\nLuckily the government of Brazil has found their marines more than willing to take on some aliens in their backyard. General Rodriguez mentioned \"If it bleeds, we can kill it\". I can't help but wonder why that phrase sounds familiar.\n\nAnyway, your task today is to translate this ancient text we've found near an old cemetery in Sardinia Italy. We believe it to be a gift of great significance they once tried to give the humans they encountered.\n\nAs always, Special Agent, the Contract is yours, if you choose to accept",
+    "hint": "The material is a page of Latin text; transcribe and translate it.",
+    "hints": [
+      "The material is a page of Latin text; transcribe and translate it.",
+      "The passage describes Caesar's early life; identify which classical work it comes from.",
+      "The answer is the author's full name and the work's title, hyphenated."
+    ],
+    "materials": [
+      {
+        "name": "krohndahkyr-text.png",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/krohndahkyr-text.png"
+      }
+    ],
+    "answerInstruction": "Using the full name in original wording: name-of-author-name-of-the-text\n\nExample: emma-lazarus-the-new-colossus"
+  },
+  {
+    "slug": "raptor-reserve",
+    "emoji": "🦖",
+    "title": "raptor-reserve",
+    "discipline": "Internet/Geolocation",
+    "difficulty": "Medium",
+    "points": 200,
+    "brief": "Greetings, Special Agent K,\n\nOne of our \"bait billionaires\" received a very interesting invite. They are to join an expedition to a remote island, where dinosaurs have been resurrected. Apparently the allure of this place is to watch poor people be eaten by prehistoric animals. Humans sure have interesting concepts of entertainment.\n\nAnyway.. At first we figured this was a hoax, but it seems the invite was genuine. This means you now get the wonderful task, of investigating this mysterious and barbaric island.\n\nThe only information we have is that the place is called \"Raptor Reserve\". The invite itself was passed along via a printed note. Our bait billionaire never saw their face, they just discovered the note in their left coat pocket.\n\nWe contemplated accepting the invite, and sending our bait billionaire in undercover. However, there's a real chance this might be a kidnapping or other scheme. So we're giving you 36 hours to find answers before we consider this option.\n\nI'm afraid the name of the place is all you have to go on. Since this leaves so few options, I'll extend your mandate beyond passive information gathering. Once you've identified someone involved with the day-to-day operations on the island, you're allowed to electronically communicate with them to get information.\n\nAs always Special Agent K, the contract is yours, if you choose to accept.",
+    "hint": "The name is all you have; try it as a domain name.",
+    "hints": [
+      "The name is all you have; try it as a domain name.",
+      "The site lists staff; find the operational director and his contact details, then read his reply via the \"email Lewis Catson\" link.",
+      "His status update includes photo spheres and a distance clue west of Costa Rica; the film reference helps too."
+    ],
+    "materials": [],
+    "answerInstruction": "Locate the island to complete the contract.\n\nAnswer format: name_of_island_country\n\nAnswer example: coney_island_united_states"
+  },
+  {
+    "slug": "operation-wiretap",
+    "emoji": "🎧",
+    "title": "operation-wiretap",
+    "discipline": "Data/Internet",
+    "difficulty": "Hard",
+    "points": 400,
+    "brief": "Greetings, Special Agent.\n\nExcellent work on locating the residence of Hendrik Schneider. We've been in contact with local authorities and acquired a permission to wiretap the residency. Over the past several days we've had agents stationed around the area to observe all movements. Several methods of intercepting communication were installed around the residence as well. Including a tap on the internet connection. Given the vast amounts of data we've recovered, all of this will need to be distributed among several teams for further analysis.\n\nIt has come to our attention that the Ahemait have a yearly conference. This event is always covered by some form of shell company or organization. Nothing is known of the location or time this event takes place. We hope though, that some of the intercepted data will give us more information about this event. We've taken a part of the internet wiretap and assigned it to you. Please find out if it contains anything useful for finding the time and place for this conference.\n\nAs always, Special Agent, the contract is yours, if you choose to accept.",
+    "hint": "Work through the eight wiretap files; most are noise, one holds the signal.",
+    "hints": [
+      "Work through the eight wiretap files; most are noise, one holds the signal.",
+      "In the useful capture, filter for DNS and look for cloud-storage traffic.",
+      "The Dropbox folder holds a member list and an encoded message with the conference details; decode it."
+    ],
+    "materials": [
+      {
+        "name": "files-operation-wiretap.zip",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/files-operation-wiretap.zip"
+      }
+    ],
+    "answerInstruction": "Answer format: hotelname-city-dd-mm-yyyy-hhmm\n\nAnswer example: avari-hotel-karachi-15-03-2023-0900"
+  },
+  {
+    "slug": "lost-down-under",
+    "emoji": "🦘",
+    "title": "lost-down-under",
+    "discipline": "Geolocation/Data",
+    "difficulty": "Hard",
+    "points": 400,
+    "brief": "Greetings, Special Agent.\n\nWe need your assistance in an urgent matter. Our client, the Australian Secret Intelligence Agency, ASIS for short, has requested our help to uncover a terrorist organization. This group, who's name is yet to be uncovered, has shown intent on bombing several locations around Australia. Their origins are confirmed to be domestic, with money coming in from Chinese non-government actors.\n\nSeveral hours ago, our Red Team was able to breach one of the terrorist groups' email accounts. There was a single email, containing a cryptic looking text and a total of eight images. We need you to figure out what these eight images and text mean. Are they connected? Is this a rabbit hole? With our current information, we have reason to believe these images are directly related to the suspected plans for bombings.\n\nAs always, Special Agent, the contract is yours, if you choose to accept.",
+    "hint": "Decode the starting text first; it tells you what to do with the images.",
+    "hints": [
+      "Decode the starting text first; it tells you what to do with the images.",
+      "Geolocate each image to street level; the locations all sit in the same Australian metropolitan area.",
+      "Connect the locations in order on a map; they draw a number. The encoded text tells you how to turn that number into the final code."
+    ],
+    "materials": [
+      {
+        "name": "materials-lost-down-under.zip",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/materials-lost-down-under.zip"
+      }
+    ],
+    "answerInstruction": "You will know it when you have it, it's a long code."
+  },
+  {
+    "slug": "klumgongyn-returns",
+    "emoji": "🦎",
+    "title": "klumgongyn-returns",
+    "discipline": "Logic",
+    "difficulty": "Easy",
+    "points": 100,
+    "brief": "Greetings, Special Agent.\n\nWe have a very special assignment for you today. You might remember our old friend Klumgongyn. He's recently turned up again and will be cooperating with us going forward. In what capacity that collaboration is, I cannot say right now.\n\nAll I can tell you, that below you'll find a text written in ancient Volrac. It's up to you to translate the text, which will help you uncover the answer to all of life's questions.\n\nEverything will become clear upon translating the text.\n\nAs always, Special Agent, the contract is yours, if you choose to accept.",
+    "hint": "The declaration image contains the answer itself, written in ancient Volrac.",
+    "hints": [
+      "The declaration image contains the answer itself, written in ancient Volrac.",
+      "Transcribe the symbols exactly as written, one by one.",
+      "Keep every punctuation mark and symbol exactly as shown; the answer is the full transcription."
+    ],
+    "materials": [
+      {
+        "name": "declaration-klumgongyn-returns.png",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/declaration-klumgongyn-returns.png"
+      }
+    ],
+    "answerInstruction": "Use the language in the picture to decipher the answer."
+  },
+  {
+    "slug": "lost-at-sea",
+    "emoji": "🚢",
+    "title": "lost-at-sea",
+    "discipline": "Maritime/Forensics",
+    "difficulty": "Easy",
+    "points": 100,
+    "brief": "Greetings, Special Agent.\n\nYesterday at exactly 22:34 EET we lost contact with our surveillance ship \"Narwhal\". A distress signal was sent out, right after this all communication was lost. The Narwhal was operating in the Black Sea, keeping an eye on Russian submarine and aerial activity. Although she looks like a regular fishing trawler, the Narwhal, built in 2018, was outfitted with state of the art equipment. Our allies in the British Royal Navy were kind enough to respond immediately. They were able to retrieve the Narwhals' distress beacon. This is a device that automatically logs the last ten event, using the many sensors on board. This quick log entry is written to the SD card inside a waterproof tube, outfitted with a flotation device and GPS beacon. After the data is written, the beacon ejects and keeps afloat on the surface. This prevents any signal delay from external antennas not being fast enough.\n\nNow, there's a catch with this beacon. The log-file is written to an encrypted archive. The password for this log-file is set by the captain and communicated over encrypted channels, changing daily to prevent enemy forces capturing the correct code. Our captain, a paranoid but practical man, never trusted his own memory. So he always used the same simple scheme: the ship's name, properly capitalized, directly followed by the year she was built. In case you forgot, that's the Narwhal, built in 2018. So it's up to you to open the file and find out what happened to her.\n\nAs always, Special Agent, the contract is yours, if you choose to accept.",
+    "hint": "The captain's password scheme is described plainly in the briefing.",
+    "hints": [
+      "The captain's password scheme is described plainly in the briefing.",
+      "It's the ship's name, properly capitalized, followed by her build year.",
+      "No spaces: Narwhal + 2018."
+    ],
+    "materials": [
+      {
+        "name": "lost-at-sea-logfile-narwhal.txt",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/lost-at-sea-logfile-narwhal.txt"
+      }
+    ],
+    "answerInstruction": "Figure out the logbook password."
+  },
+  {
+    "slug": "line-of-control",
+    "emoji": "🛰️",
+    "title": "line-of-control",
+    "discipline": "Data/Geolocation",
+    "difficulty": "Hard",
+    "points": 400,
+    "brief": "Greetings Special Agent K,\n\nAs you might be aware of, a war has broken out between India and Pakistan. While this isn't the first time, it seems they mean business now. Both countries have expelled diplomats and even sent citizens home.\n\nThe Indian government has their hands full, with the Chinese firmly backing Pakistan and Russia tied in Ukraine. India is left fending for itself, with little outside help. They reached out to SERPENT to take on their most pressing intelligence work.\n\nYour first assignment is of the utmost importance. Mei Huang has been monitoring Pakistani Telegram channels and managed to intercept what we believe to be attack plans. If we are correct, this attack could escalate this war into something unstoppable.\n\nIt's your job to find the locations, date and time of the attack, and the commander responsible for executing the plans. Report your findings asap, in time for Indian armed forces to prepare.\n\nAs always Special Agent K, the contract is yours, if you choose to accept.",
+    "hint": "Work through the intercept documents in order; each target entry names an Indian Air Force base with coordinates.",
+    "hints": [
+      "Work through the intercept documents in order; each target entry names an Indian Air Force base with coordinates.",
+      "The briefing to the Pakistani commander (in Urdu, translated in the materials) holds his name and the timing.",
+      "The targets are Jaisalmer, Amritsar and Naliya; the attack is set for Tuesday at 2000 hours under Air Marshall Imran Hameed."
+    ],
+    "materials": [
+      {
+        "name": "line-of-control-telegram-intercept.zip",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/line-of-control-telegram-intercept.zip"
+      }
+    ],
+    "answerInstruction": "Find the 3 airbases being targeted, the commander's name and the day and time of the attack.\n\nPlace the cities where the airbases are located, in the order as found in the materials (target 1, 2, 3).\n\nAnswer example:\n\n```javascript\nmumbai-surat-raipur-friday-1350-bashir-rashid\n```"
+  },
+  {
+    "slug": "kidnapped",
+    "emoji": "🕴️",
+    "title": "kidnapped",
+    "discipline": "Logic/Forensics",
+    "difficulty": "Medium",
+    "points": 200,
+    "brief": "Greetings, Special Agent.\n\nWe have an urgent case on our hands. Our friends at the Police Nationale, in Paris France, have reached out for our assistance. It's a case concerning the daughter of a US diplomat residing in France. Recently, Jason Anderson, a former officer with the United States Army Rangers, now diplomat assigned as an intelligence liaison in Paris, received a phone call stating his daughter had been taken. Shortly after, Mr Anderson received a written message in cipher text. We have reason to believe they are closely related.\n\nDuring the phone call, a man with an Arabic accent spoke to Mr Anderson about having his daughter in captivity. Also stating he has 24 hours to figure out where she is, before he would kill her. Now, this interaction happened 6 hours ago, between that time Mr Anderson contacted police, who reached out to us a few hours after getting stuck on the cipher text.\n\nYou assignment is simple, over the next several hours, figure out what the message is behind the cipher text. We need answers quickly, so the police is left with enough time to intervene.\n\nAs always, Special Agent, the contract is yours, if you choose to accept.",
+    "hint": "The cipher text has multiple layers; start by peeling the outer one with a Base64 decoder.",
+    "hints": [
+      "The cipher text has multiple layers; start by peeling the outer one with a Base64 decoder.",
+      "The next layer is ROT47, and its output is hex with a few characters shifted off by one.",
+      "After fixing the substitutions, the hex decodes to text containing a What3Words address."
+    ],
+    "materials": [
+      {
+        "name": "starting-text-kidnapped.txt",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/starting-text-kidnapped.txt"
+      }
+    ],
+    "answerInstruction": "The answer is a what3words combination\n\nExample answer: banana.truck.hairdresser"
+  },
+  {
+    "slug": "kanonniers",
+    "emoji": "🧨",
+    "title": "kanonniers",
+    "discipline": "Geolocation/Internet",
+    "difficulty": "Medium",
+    "points": 200,
+    "brief": "Greetings, Special Agent.\n\nWe are on the hunt for operatives of \"The Golden Creed\", in collaboration with the Dutch intelligence agency AIVD.\n\nWhat made this Order fly under the radar for many years, is their total aversion for the digital world. Barely dipping their toes in web 1.0, The Golden Creed uses mostly analog means of communication. Making them infinitely harder to track.\n\nOur friends at the AIVD however once observed a member of The Golden Creed insert a package into an opening of a monument. Upon closer inspection, it turned out to be instructions for a hit being placed by a client of The Golden Creed.\n\nThis leads us to your objective. Last week, an operative of The Golden Creed was arrested by Dutch police. Carrying a picture with him of an old cannon. Given their tendency to hide information in historical objects, we believe this particular cannon is a location of interest. Possibly holding information, or being frequently used to pass information. Our client has asked us to locate the cannon.\n\nAs always, Special Agent, the contract is yours, if you choose to accept.",
+    "hint": "The cannon photo is a recognizable Dutch monument; reverse image search narrows the town quickly.",
+    "hints": [
+      "The cannon photo is a recognizable Dutch monument; reverse image search narrows the town quickly.",
+      "The cannon stands in Elburg, in the Netherlands.",
+      "Convert the cannon's exact position to a What3Words address and combine it with the town's area code."
+    ],
+    "materials": [
+      {
+        "name": "starting-image-kanonniers.png",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/starting-image-kanonniers.png"
+      }
+    ],
+    "answerInstruction": "Use your findings to generate the answer. For this you will need the service: [https://what3words.com/](https://what3words.com/)\n\nFormat: areacode-city-what-three-words<br />Example: 5555-lyon-belt-hamburger-phone"
+  },
+  {
+    "slug": "last-flight",
+    "emoji": "✈️",
+    "title": "last-flight",
+    "discipline": "Geolocation/Internet",
+    "difficulty": "Medium",
+    "points": 200,
+    "brief": "Greetings, Special Agent K.\n\nA top-secret electronic device was planted on a passenger plane in April 1993, offering ECCM capabilities to avoid missile and rocket targeting during the Cold War. All information about this device has been destroyed due to economic restrictions on storage in the year 2000. The device could explode at any moment due to battery instability.\n\nThe Special Device Service Archive has provided only a photo of the plane, without any exploitable metadata.\n\nWanda Meyer, Fox sister working with the TFBI, has called for help, and you have been assigned the task of supporting her investigation.\n\nYou must find the last known location of the plane. Wanda is waiting for your signal to proceed with the UXO team. Additionally, we need to determine the country where the plane was during the device deployment to retrieve intelligence for defusing the device.\n\nAs always, Special Agent K. The Contract is yours, if you choose to accept.",
+    "hint": "The photo shows a decommissioned Boeing 747 surrounded by ladders; it now serves a very different purpose.",
+    "hints": [
+      "The photo shows a decommissioned Boeing 747 surrounded by ladders; it now serves a very different purpose.",
+      "The aircraft is the \"Jumbo Stay\" hotel at Stockholm Arlanda (ICAO: ESSA).",
+      "Trace the airframe's history on an aviation database to find where it flew in April 1993."
+    ],
+    "materials": [
+      {
+        "name": "starting-image-last-flight.png",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/starting-image-last-flight.png"
+      }
+    ],
+    "answerInstruction": "Answer Format: country_of_deployment-icao_code_of_airport-country_of_airport\n\nAnswer Sample: belgium-lfou-france"
+  },
+  {
+    "slug": "message-from-hell",
+    "emoji": "😈",
+    "title": "message-from-hell",
+    "discipline": "Logic/Forensics",
+    "difficulty": "Medium",
+    "points": 200,
+    "brief": "Greetings, Special Agent.\n\nRecently an expedition in Brazil has found a strange tablet. It seems to be cursed, which is something obviously ridiculous to the untrained eye. However, we know better about the forces that may be.\n\nThe researchers went mad after too much contact with the tablet. A cleanup team from the CIA has intervened and taken them out of commission.\n\nThey are now asking us to translate the tablet. Given the expertise in your team regarding... strange things, this would be the perfect job for you.\n\nAs always, Special Agent, the contract is yours, if you choose to accept.",
+    "hint": "Reverse image search reveals what script the tablet uses; it's one of the oldest deciphered writing systems.",
+    "hints": [
+      "Reverse image search reveals what script the tablet uses; it's one of the oldest deciphered writing systems.",
+      "OCR tools won't help; you'll need a font matching the script to transcribe it by hand.",
+      "The transcription translates to a Portuguese poem; read its last sentence backwards."
+    ],
+    "materials": [
+      {
+        "name": "tablet-message-from-hell.png",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/tablet-message-from-hell.png"
+      }
+    ],
+    "answerInstruction": "Decipher the text to find the answer. You will know when you see the flag."
+  },
+  {
+    "slug": "lost-in-time",
+    "emoji": "⏳",
+    "title": "lost-in-time",
+    "discipline": "Geolocation/Logic",
+    "difficulty": "Medium",
+    "points": 200,
+    "brief": "Greetings Special Agent.\n\nWe have found an image containing an alien language. Believed to be part of the Gorlaer alien species, living closely to the planet of Varnyr where Klumgongyn is from.\n\nWhat makes this image special, is that besides one sample, there are no marks of this kind in other images. This is the only earthly image which has the language. In 1762 a spaceship from the Gorlaer crashed into our planet in an unknown location. We believe that the survivors of that crash, wrote this message on a wall. The image was then taken by an unknown person, we don't know when or where. It just showed up in our image database.\n\nWe believe the message contains information about where the survivors would wait for help. As we've recently taken our new time-warp portal into use, we now have the ability to go back and rescue them. It's your task to find out where the image was taken and what the message means.\n\nAs always, Special Agent, the contract is yours, if you choose to accept.",
+    "hint": "The first material is a language sample; the second is the message. Decode the message using the sample's alphabet.",
+    "hints": [
+      "The first material is a language sample; the second is the message. Decode the message using the sample's alphabet.",
+      "The decoded message describes a crash site and a hiding place: the crash site is a famous palace in India.",
+      "The hiding place is a temple in Borneo, dedicated to three holy people; the message also gives the year."
+    ],
+    "materials": [
+      {
+        "name": "materials-lost-in-time.zip",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/materials-lost-in-time.zip"
+      }
+    ],
+    "answerInstruction": "Combine the initial crash location with the official name of the hiding place, all in English, with the year of going into hiding.\n\nExample answer format:\n\n```javascript\nbilly-castle-dim-sum-gang-palace-1820\n```"
+  },
+  {
+    "slug": "intergalactic-warfare",
+    "emoji": "🚀",
+    "title": "intergalactic-warfare",
+    "discipline": "Geolocation",
+    "difficulty": "Easy",
+    "points": 100,
+    "brief": "Greetings, Special Agent.\n\nWe have a serious matter on hand today. Klumgongyn has alerted us to the presence of an invasive alien species. Going by the name Krondakhyr, these creatures are the stuff of nightmares. They lurk in the dark, staying motionless for days or stalking their prey using very heightened senses. Climbing, swimming and making vast leaps as they silently move through the dark. The Krondakhyr have the ability to regulate their temperature to the point they become invisible to thermal imaging. Using their many arms and spiked tentacles, they have the ability to rip a human to shreds in seconds.\n\nJust a few hours ago, the Volracs observed a scout ship of the 2nd Intergalactic Fleet of the Krondakhyr, crash into earth near McKenzie National Park in Oregon. We need to find the location of these aliens. If the Krondakhyr manage to get a hold of any human, this will not end well. The Krondakhyr will either rip them to pieces and disappear into the night and settle our planet.\n\nKlumgongyn is coordinating with the KSP Kerabella, deploying several H-Wing Space-fighters towards our planet. They will keep an eye out for any Krondakhyr spacecraft closing in.\n\nAs always, Special Agent, the contract is yours, if you choose to accept.",
+    "hint": "The starting image shows a well-known US military facility; the context is Area 51.",
+    "hints": [
+      "The starting image shows a well-known US military facility; the context is Area 51.",
+      "Find the specific building on satellite imagery and read off its coordinates.",
+      "The facility is in Nevada, Lincoln County; round the coordinates to four decimal places."
+    ],
+    "materials": [
+      {
+        "name": "starting-materials-intergalactic-warfare.png",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/starting-materials-intergalactic-warfare.png"
+      }
+    ],
+    "answerInstruction": "Answer Format: country-state-county-16.2570-123.7212"
+  },
+  {
+    "slug": "gas-attack",
+    "emoji": "☠️",
+    "title": "gas-attack",
+    "discipline": "Geolocation",
+    "difficulty": "Easy",
+    "points": 100,
+    "brief": "Greetings, Special Agent.\n\nWe have an urgent and very grim scenario on our hands. About 20 minutes ago, we received word from one of our red teams, that they've uncovered plans on the dark-web to test a new neuro-toxic gas on an undisclosed city.\n\nDimitri was able to pull metadata and an image from a forum this group is active on.\n\nThe image reveals a city, which is believed to be the testing ground for the dirty bomb. We still do not have a time-frame for the attack, all we know is that the amount of gas will cost hundreds of people their lives. Not to mention the suffering ending caused by the gas itself.\n\nOur priorities are to find out more about the group, this is done in collaboration with EUROPOL, hence our main task is finding the location of the city. We hope the realization that the location of their plans has leaked, will cause some of the members to make a bad move.\n\nYour task is to locate the city in the image below.\n\nAs always, Special Agent, the contract is yours, if you choose to accept.",
+    "hint": "A reverse image search on the satellite photo identifies the city quickly.",
+    "hints": [
+      "A reverse image search on the satellite photo identifies the city quickly.",
+      "If RIS fails, look for distinctive landmarks, road layout and water features, then match them in Google Earth.",
+      "Use the English spelling of the country and city in your answer."
+    ],
+    "materials": [
+      {
+        "name": "starting-image-gas-attack.png",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/starting-image-gas-attack.png"
+      }
+    ],
+    "answerInstruction": "Construct the answer using the following format in lowercase: country-city"
+  },
+  {
+    "slug": "friendly-fire",
+    "emoji": "🎖️",
+    "title": "friendly-fire",
+    "discipline": "Forensics",
+    "difficulty": "Medium",
+    "points": 200,
+    "brief": "Greetings, Special Agent.\n\nOur friends over at the South Africa National Defense Force have reached out for help. Recently, one of their patrols in the north of their country, came under fire from an armored vehicle.\n\nAt first they thought this to be friendly fire, however no other units were in the area.\n\nThey sent a drone to inspect the vehicle and managed to take a photo, before being forced to retreat. Six out of the twenty-four strong platoon were injured, all survived after being evacuated by helicopter.\n\nAs they are unfamiliar with the model of the tank, which has since vanished. Therefor they call for our help in identifying the vehicle.\n\nThat is where you come in, identify the tank so we can track the origins and maybe get further in this investigation.\n\nAs always, Special Agent. The Contract is yours, if you choose to accept.",
+    "hint": "Focus on the hull design, turret shape, and engine compartment placement in the drone photo.",
+    "hints": [
+      "Focus on the hull design, turret shape, and engine compartment placement in the drone photo.",
+      "The front-engine layout narrows the field to one country's main battle tank family.",
+      "It is the most modern variant of that family, the Mk 4M."
+    ],
+    "materials": [
+      {
+        "name": "friendly-fire-starting-image.png",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/friendly-fire-starting-image.png"
+      }
+    ],
+    "answerInstruction": "Find the model and country of origin of the tank.\n\nAnswer sample: indonesia-cougar-mk-8c"
+  },
+  {
+    "slug": "florida-snow",
+    "emoji": "🌨️",
+    "title": "florida-snow",
+    "discipline": "Geolocation",
+    "difficulty": "Medium",
+    "points": 200,
+    "brief": "Greetings, Special Agent.\n\nWe're currently investigating a drug smuggling operation on behalf of the DEA. They are in the process of infiltrating a drug trafficking operation, backed by the Mexican cartels. Moving mostly cocaine from Florida to Spain or France. The group, going by the name \"Los Aztecas\" adhere to very strict need-to-know policies and practice great opsec. So far we know they don't inform their runners of a new shipment until a few hours before departure.\n\nThe runner is supplied with a note, detailing the location and nothing more. The second in command for that run is provided with the additional information. As a last piece, the final destination isn't sent until they reach the waters of whatever country they're going to. Two hours ago, our friends over at the DEA received the latest run information from their informant in Los Aztecas. As you might have guessed, we need you to geolocate the drop point. We have no idea where in the world this is, that's where your expertise comes in.\n\nAs always, Special Agent, the contract is yours, if you choose to accept.",
+    "hint": "The satellite image is somewhere coastal in Europe; study the waterfront and street layout.",
+    "hints": [
+      "The satellite image is somewhere coastal in Europe; study the waterfront and street layout.",
+      "The drop point is in Galicia, northwestern Spain.",
+      "The street is a named local road in the town of Cambados."
+    ],
+    "materials": [
+      {
+        "name": "starting-image-florida-snow.png",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/starting-image-florida-snow.png"
+      }
+    ],
+    "answerInstruction": "Answer Format: country-city-streetname"
+  },
+  {
+    "slug": "far-away-outpost",
+    "emoji": "🏜️",
+    "title": "far-away-outpost",
+    "discipline": "Geolocation",
+    "difficulty": "Hard",
+    "points": 400,
+    "brief": "Greetings, Special Agent.\n\nI hope you're in the mood for hunting down some poachers. We have a contract from the Kenyan government to track down an animal smuggling and poaching operation.\n\nThis group uses various humanitarian organizations as fronts for their poaching operations. Often pretending to be building civilian infrastructure to obscure their activities.\n\nIn their latest attempts to stay undetected, the group started to present themselves as construction workers. Traveling to remote villages and outposts to supposedly install water tanks and wells. Unsuspecting locals would let them go about their business, as they used this cover to poach wild animals.\n\nLast week, the Kenyan authorities were able to apprehend one of their members. They were able to extract a few pieces of information from his cellphone. Unfortunately, the young man hung himself that same night. Making further questioning somewhat troublesome. Your mission is simple, find the location of the current poacher outpost.\n\nAs always, Special Agent, the contract is yours, if you choose to accept.",
+    "hint": "The starting images are map views; identify the region first, then narrow down to the specific outpost.",
+    "hints": [
+      "The starting images are map views; identify the region first, then narrow down to the specific outpost.",
+      "The location is in Wajir County, Kenya; road names and the nearby T-split are the key.",
+      "Cross-reference the roads on satellite mapping services; the outpost sits along the road to Adadijole."
+    ],
+    "materials": [
+      {
+        "name": "faw-away-outpost-starting-images.zip",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/faw-away-outpost-starting-images.zip"
+      }
+    ],
+    "answerInstruction": "Put together the answer as, all lowercase letters:<br />country-county-road-nearest-t-split-road\n\nExample (leave out words like road/rd):<br />france-champagne-nicelane-escargot"
+  },
+  {
+    "slug": "emergency-transmission",
+    "emoji": "📡",
+    "title": "emergency-transmission",
+    "discipline": "Logic/Forensics",
+    "difficulty": "Medium",
+    "points": 200,
+    "brief": "Greetings, Special Agent.\n\nWe have an emergency situation, one of the Klumgon pilots was shot down over Ecuador. We received an emergency transmission, but the radio was unable to transmit the last location in full. However, we were able to get a partial transmission from a local cellphone tower. Don't ask me how, but some friends pulled strings and here we are.\n\nIt's up to you to decode the message and find out where the pilot crashed. Once you have the answer, we'll dispatch a rescue and recovery unit, before the local authorities can get to him. Below you'll find the emergency call between air traffic control and the vessel. As well as the encrypted message we pulled from the tower.\n\nAs always, Special Agent, the contract is yours, if you choose to accept",
+    "hint": "The encoded text is Base85 (Ascii85), not Base64.",
+    "hints": [
+      "The encoded text is Base85 (Ascii85), not Base64.",
+      "The vessel's registration number is the Vigenere key.",
+      "The decrypted text spells the coordinates out in military number-speak (\"dash\", \"niner\", \"dot\")."
+    ],
+    "materials": [
+      {
+        "name": "emergency-transmission-materials.zip",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/emergency-transmission-materials.zip"
+      }
+    ],
+    "answerInstruction": "Submit your findings in the following format:\n\n```javascript\n-0.000000,-00.000000,00\n```"
+  },
+  {
+    "slug": "a-strange-file",
+    "emoji": "📁",
+    "title": "a-strange-file",
+    "discipline": "Forensics/Geolocation",
+    "difficulty": "Hard",
+    "points": 400,
+    "brief": "# Briefing\n\nGreetings, Special Agent.\n\nDuring a raid of our allies in the country of Oman, several computers and server equipment were confiscated. The authorities of Oman spent the past week analyzing the data that resides on this hardware. However, they were not able to make sense of all the data. This is where we come in. If we manage to figure out what the file they've sent us means, we take on several additional contracts in the future, at very favorable terms.\n\nA little more information about this file. It was found in a folder named \"meeting location\". It had several text files in it, that all had written details about locations and people. There was one file however, that the Oman authorities were not able to convert to text. Please make sense of it and report your findings Special Agent.\n\nAs always, Special Agent, the contract is yours, if you choose to accept.",
+    "hint": "The file's contents are not plain text; try inspecting it as hex.",
+    "hints": [
+      "The file's contents are not plain text; try inspecting it as hex.",
+      "Decoding the hex reveals two images containing location-specific clues.",
+      "Pinpoint the exact meeting spot and express it as a What3Words address."
+    ],
+    "materials": [
+      {
+        "name": "strange-file.zip",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/strange-file.zip"
+      }
+    ],
+    "answerInstruction": "For this contract you will need to use the website [https://what3words.com](https://what3words.com)\n\nAnswer format:\n\n```javascript\nitaly-veneto-verona-045-hot-pasta-sauce-paper-mill\n```"
+  },
+  {
+    "slug": "cold-war-enemies",
+    "emoji": "❄️",
+    "title": "cold-war-enemies",
+    "discipline": "Geolocation",
+    "difficulty": "Easy",
+    "points": 100,
+    "brief": "# Briefing\n\nGreetings Special Agent K.\n\nPerhaps you remember our old friend Maksim Kotova? After his capture in Panama he was more than willing to cooperate for reduced sentences.\n\nFollowing up on the leads he's given us until this point has resulted in the arrest of several high ranking officials and members of various underground organizations. One of his more promising leads is a military parts smuggling operation organized by one of Maksim's former Cold War friends, Vasili Semenov.\n\nSemenov is quietly making a fortune selling Russian military spare parts for scraps to the highest bidder. A lot of these parts aren't even spares in the literal sense of the word. These parts are all brought together through various air bases around Russia and the world, then routed to a central air base. Where they're exchanged for cash.\n\nGiven the current sticky situation around Russian activity. Not to mention the limited jurisdiction of our client. You are tasked with finding the air base where these sales take place. The old man wasn't very much into modern technology, so all we have for you is a satellite image of the air base. Other items found, are sent to a forensics lab by our client.\n\nAs always, Special Agent, the contract is yours, if you choose to accept.",
+    "hint": "The satellite image is your only evidence; study the runway layout and surrounding terrain.",
+    "hints": [
+      "The satellite image is your only evidence; study the runway layout and surrounding terrain.",
+      "The base is a Russian-operated airbase abroad, active in the Syrian campaign.",
+      "The base is Khmeimim, near Jableh in Latakia Governorate."
+    ],
+    "materials": [
+      {
+        "name": "cold-war-enemies-target.jpg",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/cold-war-enemies-target.jpg"
+      }
+    ],
+    "answerInstruction": "Locate the airfield to complete.\n\nAnswer format:\n\n```javascript\ncountry-governate-district-airbasename-air-base\n```"
+  },
+  {
+    "slug": "dialogues-from-atlantis",
+    "emoji": "🌊",
+    "title": "dialogues-from-atlantis",
+    "discipline": "Logic/Internet",
+    "difficulty": "Easy",
+    "points": 100,
+    "brief": "# Briefing\n\nGreetings, Special Agent.\n\nOne of our clients, a wealthy art collector from Monaco, is requesting we help her find a recorded dialogue between Critias, Hermocrates, Timaeus and Soscrates.\n\nIn her quest to unravel the mysteries regarding the ancient city of Atlantis, our client wishes to gather all evidence possible as to where the location of the lost city truly is. Getting stuck a fair bit into her endeavors, she has reached out to SERPENT to decipher a piece of text.\n\nOur client believes this text to be of vital importance to prove the existence of Atlantis as a city. Whether it will lead directly to the discovery of the city is doubtful. Nonetheless, it's of great importance to unravel it's meaning.\n\nI trust your ability to deal with ciphers and ancient dialogues in this matter.\n\nAs always, Special Agent, the contract is yours, if you choose to accept.",
+    "hint": "Scan the ancient text for unusual character patterns and formatting anomalies.",
+    "hints": [
+      "Scan the ancient text for unusual character patterns and formatting anomalies.",
+      "Hidden fragments spell out a URL shortener domain plus an identifier.",
+      "The pieces assemble into a [bit.ly](http://bit.ly) URL."
+    ],
+    "materials": [
+      {
+        "name": "text-file-dialogues-from-atlantis.zip",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/text-file-dialogues-from-atlantis.zip"
+      }
+    ],
+    "answerInstruction": "Use the URL you find as the answer."
+  },
+  {
+    "slug": "echoes-of-retaliation",
+    "emoji": "💥",
+    "title": "echoes-of-retaliation",
+    "discipline": "Geolocation/Forensics",
+    "difficulty": "Hard",
+    "points": 400,
+    "brief": "# Briefing\n\nGreetings, Special Agent K.\n\nA grave situation has unfolded, demanding immediate and decisive action. We have received an urgent communication from Arthur Granger, a key liaison within the United Nations, signaling a crisis that could shatter the fragile peace. Arthur has relayed intelligence of the highest priority: the reported execution of three Israeli soldiers in a valley within Iran.\n\nThis horrific incident, occurring precisely during a period of declared ceasefire, carries the immense potential to ignite a full-scale war, unraveling years of diplomatic efforts and leading to unimaginable human cost.\n\nOur primary objective is to verify this intelligence with utmost urgency. To facilitate this, Arthur has requested immediate troop deployment. However, before any forces can be dispatched, we must pinpoint the exact location of this alleged execution.\n\nThe critical piece of information—the precise coordinates—is believed to be contained within a ciphered file. This file is directly linked to the current contract and was transmitted from a throwaway email address, meticulously traced to the IP address 188.214.181.38\n\nTherefore, our immediate task is to decrypt this file and extract the geographical coordinates. This will enable our client to dispatch the necessary troops for physical verification of the incident, a crucial step in preventing further escalation and averting a devastating conflict.\n\nThe clock is ticking, and the geopolitical stability of the region hinges on our swift and accurate response.\n\nSpecial Agent K. The Contract is yours, if you choose to accept.",
+    "hint": "Start by geolocating the IP address 188.214.181.38.",
+    "hints": [
+      "Start by geolocating the IP address 188.214.181.38.",
+      "ExecutionPosition.md is not what it seems; inspect its header bytes and rename it accordingly.",
+      "Match the revealed image to Google Street View around the region you found, then convert the exact coordinates to What3Words."
+    ],
+    "materials": [
+      {
+        "name": "ExecutionPosition-echoes-of-retaliation.md",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/ExecutionPosition-echoes-of-retaliation.md"
+      }
+    ],
+    "answerInstruction": "Find the location with what3words, make sure to use the English site.\n\n[https://what3words.com/](https://what3words.com/)\n\nAnswer format: word1.word2.word3\n\nAnswer example: pineapple.road.willow"
+  },
+  {
+    "slug": "chasing-bigfoot",
+    "emoji": "🐾",
+    "title": "chasing-bigfoot",
+    "discipline": "Internet",
+    "difficulty": "Medium",
+    "points": 200,
+    "brief": "# Briefing\n\nGreetings Special Agent.\n\nAfter starting our collaboration with Klumgongyn and his species, a lot of the earth's mysteries have cleared up. One such mystery is Bigfoot/Sasquatch. These creatures roam the American heartland and far north. Sasquatches evolved alongside humans but retreated to rugged wilderness while we chose Swedish furniture comfort. The Klumgon have been using Sasquatches to monitor human reactions to foreign species.\n\nDuring the 1970s, a US Armed Forces member reported \"Driver has close sighting of Bigfoot\" while returning from a late-night diner. This Sasquatch, named \"Norman,\" was never seen again, even disappearing from Klumgon handlers. Norman possessed a unique genetic ability to toggle nocturnal vision.\n\nThe Klumgon need Norman to reverse-engineer this ability for their \"Future Soldier of 2030\" biotech program. This would replace clunky NVGs with enhanced eyes and a microchip—valuable technology for our collaboration. Your assignment: Find the article where this soldier's encounter is chronicled by a third party. This will be your investigation's starting point.\n\nAs always, Special Agent, the contract is yours, if you choose to accept.",
+    "hint": "Focus on 1970s military Bigfoot encounters: night-time road crossings seen from a vehicle.",
+    "hints": [
+      "Focus on 1970s military Bigfoot encounters: night-time road crossings seen from a vehicle.",
+      "Cryptozoology blogs and archives are the right place to look for soldier sighting reports.",
+      "The article lives on The Crypto Crew blog, posted in June 2014."
+    ],
+    "materials": [],
+    "answerInstruction": "The answer is the full URL for the article.\n\nAnswer format:\n\n```javascript\nhttps://www.website.com/article\n```"
   }
 ]
