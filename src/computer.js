@@ -6,7 +6,7 @@
 // Talks to the game (src/main.ts) through window.SERPENT_GAME:
 //   isAuthed(), getContracts(), isSolved(slug),
 //   submitAnswer(contract, answer) -> {correct, error},
-//   getLeaderboard() -> [{codename, points, contracts_solved}],
+//   getLeaderboard(range) -> [{codename, points, contracts_solved}],
 //   getCodename(), saveCodename(name), logout(), getSession()
 // Exposes window.SERPENT_COMPUTER = { open(), close(), isOpen() }
 // ============================================================
@@ -762,18 +762,13 @@
     t.innerHTML = "<tr><td>Loading\u2026</td></tr>";
     var g = game();
     if (!g) { t.innerHTML = ""; return; }
-    Promise.resolve(g.getLeaderboard()).then(function (rows) {
+    Promise.resolve(g.getLeaderboard(range)).then(function (rows) {
       rows = rows || [];
       var myName = g.getCodename();
-      if (range === "month") {
-        t.innerHTML = "";
-        t.innerHTML = "<tr><td>Monthly season standings start with the live scoring season. Stay sharp.</td></tr>";
-        $("#sc-status").textContent = "monthly view: pending season 1";
-        return;
-      }
+      var label = range === "month" ? "this month" : "all-time";
       if (!rows.length) {
-        t.innerHTML = "<tr><td>No scores yet. Be the first agent on the board.</td></tr>";
-        $("#sc-status").textContent = "0 agents ranked \u00b7 all-time";
+        t.innerHTML = "<tr><td>No scores " + label + " yet. Be the first agent on the board.</td></tr>";
+        $("#sc-status").textContent = "0 agents ranked \u00b7 " + label;
         return;
       }
       var h = "<tr><th>#</th><th>Codename</th><th>Points</th><th>Solved</th></tr>";
@@ -782,7 +777,7 @@
           esc(r.codename) + "</td><td>" + esc(r.points) + "</td><td>" + esc(r.contracts_solved) + "</td></tr>";
       });
       t.innerHTML = h;
-      $("#sc-status").textContent = rows.length + " agents ranked \u00b7 all-time";
+      $("#sc-status").textContent = rows.length + " agents ranked \u00b7 " + label;
     }).catch(function () {
       t.innerHTML = "<tr><td>Scoreboard unreachable. Try again later.</td></tr>";
     });

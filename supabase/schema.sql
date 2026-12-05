@@ -86,6 +86,22 @@ select p.id, p.codename, p.avatar_url,
 from public.profiles p
 left join scores sc on sc.profile_id = p.id;
 
+-- ---------- monthly leaderboard view (calendar month, resets automatically) ----------
+create or replace view public.leaderboard_month as
+with scores as (
+  select s.profile_id, sum(c.points) as total_points, count(*) as contracts_solved
+  from public.submissions s
+  join public.contracts c on c.slug = s.contract_slug
+  where s.correct
+    and s.submitted_at >= date_trunc('month', now())
+  group by s.profile_id
+)
+select p.id, p.codename, p.avatar_url,
+       coalesce(sc.total_points, 0) as points,
+       coalesce(sc.contracts_solved, 0) as contracts_solved
+from public.profiles p
+join scores sc on sc.profile_id = p.id;
+
 -- ---------- Row Level Security ----------
 alter table public.profiles enable row level security;
 alter table public.contracts enable row level security;
@@ -118,6 +134,7 @@ grant update (codename, avatar_url) on public.profiles to authenticated;
 grant select on public.contracts to anon, authenticated;
 grant select on public.submissions to authenticated;
 grant select on public.leaderboard to anon, authenticated;
+grant select on public.leaderboard_month to anon, authenticated;
 -- service_role: used by the Edge Function. Needs full privileges, and on
 -- new-generation projects (sb_secret_* keys) these grants do NOT exist
 -- by default for hand-created tables either.
