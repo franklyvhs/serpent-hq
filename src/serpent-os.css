@@ -402,15 +402,39 @@
 #cmwin { left: 200px; top: 24px; width: min(880px, calc(100vw - 240px)); height: min(740px, calc(100vh - 40px)); }
 .cm-split { display: flex; gap: 6px; margin-top: 6px; flex: 1; overflow: hidden; }
 .cm-list {
-  width: 190px;
-  background: #fff;
+  width: 250px;
+  background: var(--s95-gray);
   flex: none;
   border: 2px solid;
   border-color: var(--s95-lo) var(--s95-hi) var(--s95-hi) var(--s95-lo);
   overflow-y: auto;
+  padding: 4px;
 }
-.cm-item { padding: 6px 8px; cursor: pointer; border-bottom: 1px dotted #ddd; }
-.cm-item.sel { background: var(--s95-navy); color: #fff; }
+/* Contract rows as classic Win98 raised buttons, fixed spacing between
+   them, titles clamped to one line (ellipsis only as a safety net). */
+.cm-item {
+  padding: 4px 8px;
+  margin-bottom: 6px;
+  cursor: pointer;
+  background: var(--s95-gray);
+  border: 1px solid;
+  border-color: var(--s95-hi) var(--s95-lo) var(--s95-lo) var(--s95-hi);
+  box-shadow: inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080;
+}
+.cm-item:last-child { margin-bottom: 0; }
+.cm-item.sel {
+  background: var(--s95-navy);
+  color: #fff;
+  border-color: var(--s95-lo) var(--s95-hi) var(--s95-hi) var(--s95-lo);
+  box-shadow: inset 1px 1px 0 #808080, inset -1px -1px 0 #dfdfdf;
+}
+.cm-item .ci-top > b {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .cm-item .ci-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .cm-item .ci-sub { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 11px; margin-top: 2px; }
 .cm-item .st { font-size: 10px; flex: none; }
