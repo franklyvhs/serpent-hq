@@ -48,7 +48,7 @@
   {
     "slug": "road-to-nowhere",
     "emoji": "🛣️",
-    "title": "road-to-nowhere",
+    "title": "Road to Nowhere",
     "discipline": "Forensics/Geolocation",
     "difficulty": "Medium",
     "points": 200,
@@ -71,7 +71,7 @@
   {
     "slug": "the-killer-clown",
     "emoji": "🎪",
-    "title": "the-killer-clown",
+    "title": "The Killer Clown",
     "discipline": "Geolocation",
     "difficulty": "Medium",
     "points": 200,
@@ -94,7 +94,7 @@
   {
     "slug": "the-latvian-connection",
     "emoji": "🧳",
-    "title": "the-latvian-connection",
+    "title": "The Latvian Connection",
     "discipline": "Geolocation",
     "difficulty": "Easy",
     "points": 100,
@@ -117,7 +117,7 @@
   {
     "slug": "the-butcher",
     "emoji": "🔪",
-    "title": "the-butcher",
+    "title": "The Butcher",
     "discipline": "Data",
     "difficulty": "Medium",
     "points": 200,
@@ -140,7 +140,7 @@
   {
     "slug": "the-cartel-connection",
     "emoji": "💊",
-    "title": "the-cartel-connection",
+    "title": "The Cartel Connection",
     "discipline": "Geolocation",
     "difficulty": "Medium",
     "points": 200,
@@ -163,7 +163,7 @@
   {
     "slug": "rogue-agent",
     "emoji": "🕶️",
-    "title": "rogue-agent",
+    "title": "Rogue Agent",
     "discipline": "Geolocation/Data",
     "difficulty": "Medium",
     "points": 200,
@@ -186,7 +186,7 @@
   {
     "slug": "saving-isabella",
     "emoji": "🆘",
-    "title": "saving-isabella",
+    "title": "Saving Isabella",
     "discipline": "Data",
     "difficulty": "Easy",
     "points": 100,
@@ -209,7 +209,7 @@
   {
     "slug": "the-spy-who-vanished",
     "emoji": "🕵️",
-    "title": "the-spy-who-vanished",
+    "title": "The Spy Who Vanished",
     "discipline": "Social/Internet",
     "difficulty": "Easy",
     "points": 100,
@@ -226,7 +226,7 @@
   {
     "slug": "the-clubbin-clown",
     "emoji": "🤡",
-    "title": "the-clubbin-clown",
+    "title": "The Clubbin' Clown",
     "discipline": "Logic/Data/Geolocation/Maritime/Internet",
     "difficulty": "Easy",
     "points": 100,
@@ -249,7 +249,7 @@
   {
     "slug": "undercover-fleet",
     "emoji": "🛥️",
-    "title": "undercover-fleet",
+    "title": "Undercover Fleet",
     "discipline": "Maritime/Data",
     "difficulty": "Medium",
     "points": 200,
@@ -266,7 +266,7 @@
   {
     "slug": "wheres-klumgongyn",
     "emoji": "🏝️",
-    "title": "wheres-klumgongyn",
+    "title": "Wheres Klumgongyn",
     "discipline": "Geolocation",
     "difficulty": "Easy",
     "points": 100,
@@ -289,7 +289,7 @@
   {
     "slug": "the-russian-blackmailer",
     "emoji": "📹",
-    "title": "the-russian-blackmailer",
+    "title": "The Russian Blackmailer",
     "discipline": "Social/Internet",
     "difficulty": "Medium",
     "points": 200,
@@ -312,7 +312,7 @@
   {
     "slug": "the-midnight-slayer",
     "emoji": "🌙",
-    "title": "the-midnight-slayer",
+    "title": "The Midnight Slayer",
     "discipline": "Geolocation/Data",
     "difficulty": "Hard",
     "points": 400,
@@ -335,7 +335,7 @@
   {
     "slug": "the-sleeper-cell",
     "emoji": "💣",
-    "title": "the-sleeper-cell",
+    "title": "The Sleeper Cell",
     "discipline": "Data/Logic",
     "difficulty": "Medium",
     "points": 200,
@@ -358,7 +358,7 @@
   {
     "slug": "the-road-to-rome",
     "emoji": "🏛️",
-    "title": "the-road-to-rome",
+    "title": "The Road To Rome",
     "discipline": "Geolocation/Logic",
     "difficulty": "Medium",
     "points": 200,
@@ -381,7 +381,7 @@
   {
     "slug": "the-copycat-killer",
     "emoji": "🩸",
-    "title": "the-copycat-killer",
+    "title": "The Copycat Killer",
     "discipline": "Forensics",
     "difficulty": "Medium",
     "points": 200,
@@ -404,7 +404,7 @@
   {
     "slug": "the-handover",
     "emoji": "📦",
-    "title": "the-handover",
+    "title": "The Handover",
     "discipline": "Geolocation",
     "difficulty": "Easy",
     "points": 100,
@@ -427,7 +427,7 @@
   {
     "slug": "the-listeners",
     "emoji": "👂",
-    "title": "the-listeners",
+    "title": "The Listeners",
     "discipline": "Geolocation",
     "difficulty": "Medium",
     "points": 200,
@@ -450,7 +450,7 @@
   {
     "slug": "substation-bombing",
     "emoji": "⚡",
-    "title": "substation-bombing",
+    "title": "Substation Bombing",
     "discipline": "Geolocation/Data",
     "difficulty": "Hard",
     "points": 400,
@@ -473,7 +473,7 @@
   {
     "slug": "operation-bloodhound",
     "emoji": "🐕",
-    "title": "operation-bloodhound",
+    "title": "Operation Bloodhound",
     "discipline": "Geolocation",
     "difficulty": "Medium",
     "points": 200,
@@ -496,7 +496,7 @@
   {
     "slug": "peepeekun",
     "emoji": "🐸",
-    "title": "peepeekun",
+    "title": "PeePeeKun",
     "discipline": "Logic/Internet",
     "difficulty": "Medium",
     "points": 200,
@@ -519,7 +519,7 @@
   {
     "slug": "naval-intrusion",
     "emoji": "⚓",
-    "title": "naval-intrusion",
+    "title": "Naval Intrusion",
     "discipline": "Maritime/Internet",
     "difficulty": "Medium",
     "points": 200,
@@ -542,7 +542,7 @@
   {
     "slug": "nightmare-fuel",
     "emoji": "👻",
-    "title": "nightmare-fuel",
+    "title": "Nightmare Fuel",
     "discipline": "Forensics",
     "difficulty": "Easy",
     "points": 100,
@@ -565,7 +565,7 @@
   {
     "slug": "on-the-wire",
     "emoji": "🔌",
-    "title": "on-the-wire",
+    "title": "On The Wire",
     "discipline": "Data",
     "difficulty": "Medium",
     "points": 200,
@@ -588,7 +588,7 @@
   {
     "slug": "prisoner-of-war",
     "emoji": "⛓️",
-    "title": "prisoner-of-war",
+    "title": "Prisoner of War",
     "discipline": "Geolocation",
     "difficulty": "Easy",
     "points": 100,
@@ -611,7 +611,7 @@
   {
     "slug": "return-of-the-krondakhyr",
     "emoji": "👾",
-    "title": "return-of-the-krondakhyr",
+    "title": "Return of the Krondakhyr",
     "discipline": "Logic/Internet",
     "difficulty": "Medium",
     "points": 200,
@@ -634,7 +634,7 @@
   {
     "slug": "raptor-reserve",
     "emoji": "🦖",
-    "title": "raptor-reserve",
+    "title": "Raptor Reserve",
     "discipline": "Internet/Geolocation",
     "difficulty": "Medium",
     "points": 200,
@@ -651,7 +651,7 @@
   {
     "slug": "operation-wiretap",
     "emoji": "🎧",
-    "title": "operation-wiretap",
+    "title": "Operation Wiretap",
     "discipline": "Data/Internet",
     "difficulty": "Hard",
     "points": 400,
@@ -674,7 +674,7 @@
   {
     "slug": "lost-down-under",
     "emoji": "🦘",
-    "title": "lost-down-under",
+    "title": "Lost Down Under",
     "discipline": "Geolocation/Data",
     "difficulty": "Hard",
     "points": 400,
@@ -697,7 +697,7 @@
   {
     "slug": "klumgongyn-returns",
     "emoji": "🦎",
-    "title": "klumgongyn-returns",
+    "title": "Klumgongyn Returns",
     "discipline": "Logic",
     "difficulty": "Easy",
     "points": 100,
@@ -720,7 +720,7 @@
   {
     "slug": "lost-at-sea",
     "emoji": "🚢",
-    "title": "lost-at-sea",
+    "title": "Lost At Sea",
     "discipline": "Maritime/Forensics",
     "difficulty": "Easy",
     "points": 100,
@@ -743,7 +743,7 @@
   {
     "slug": "line-of-control",
     "emoji": "🛰️",
-    "title": "line-of-control",
+    "title": "Line of Control",
     "discipline": "Data/Geolocation",
     "difficulty": "Hard",
     "points": 400,
@@ -766,7 +766,7 @@
   {
     "slug": "kidnapped",
     "emoji": "🕴️",
-    "title": "kidnapped",
+    "title": "Kidnapped",
     "discipline": "Logic/Forensics",
     "difficulty": "Medium",
     "points": 200,
@@ -789,7 +789,7 @@
   {
     "slug": "kanonniers",
     "emoji": "🧨",
-    "title": "kanonniers",
+    "title": "Kanonniers",
     "discipline": "Geolocation/Internet",
     "difficulty": "Medium",
     "points": 200,
@@ -812,7 +812,7 @@
   {
     "slug": "last-flight",
     "emoji": "✈️",
-    "title": "last-flight",
+    "title": "Last Flight",
     "discipline": "Geolocation/Internet",
     "difficulty": "Medium",
     "points": 200,
@@ -835,7 +835,7 @@
   {
     "slug": "message-from-hell",
     "emoji": "😈",
-    "title": "message-from-hell",
+    "title": "Message From Hell",
     "discipline": "Logic/Forensics",
     "difficulty": "Medium",
     "points": 200,
@@ -858,7 +858,7 @@
   {
     "slug": "lost-in-time",
     "emoji": "⏳",
-    "title": "lost-in-time",
+    "title": "Lost in Time",
     "discipline": "Geolocation/Logic",
     "difficulty": "Medium",
     "points": 200,
@@ -881,7 +881,7 @@
   {
     "slug": "intergalactic-warfare",
     "emoji": "🚀",
-    "title": "intergalactic-warfare",
+    "title": "Intergalactic Warfare",
     "discipline": "Geolocation",
     "difficulty": "Easy",
     "points": 100,
@@ -904,7 +904,7 @@
   {
     "slug": "gas-attack",
     "emoji": "☠️",
-    "title": "gas-attack",
+    "title": "Gas Attack",
     "discipline": "Geolocation",
     "difficulty": "Easy",
     "points": 100,
@@ -927,7 +927,7 @@
   {
     "slug": "friendly-fire",
     "emoji": "🎖️",
-    "title": "friendly-fire",
+    "title": "Friendly Fire",
     "discipline": "Forensics",
     "difficulty": "Medium",
     "points": 200,
@@ -950,7 +950,7 @@
   {
     "slug": "florida-snow",
     "emoji": "🌨️",
-    "title": "florida-snow",
+    "title": "Florida Snow",
     "discipline": "Geolocation",
     "difficulty": "Medium",
     "points": 200,
@@ -973,7 +973,7 @@
   {
     "slug": "far-away-outpost",
     "emoji": "🏜️",
-    "title": "far-away-outpost",
+    "title": "Far Away Outpost",
     "discipline": "Geolocation",
     "difficulty": "Hard",
     "points": 400,
@@ -996,7 +996,7 @@
   {
     "slug": "emergency-transmission",
     "emoji": "📡",
-    "title": "emergency-transmission",
+    "title": "Emergency Transmission",
     "discipline": "Logic/Forensics",
     "difficulty": "Medium",
     "points": 200,
@@ -1019,7 +1019,7 @@
   {
     "slug": "a-strange-file",
     "emoji": "📁",
-    "title": "a-strange-file",
+    "title": "A Strange File",
     "discipline": "Forensics/Geolocation",
     "difficulty": "Hard",
     "points": 400,
@@ -1042,7 +1042,7 @@
   {
     "slug": "cold-war-enemies",
     "emoji": "❄️",
-    "title": "cold-war-enemies",
+    "title": "Cold War Enemies",
     "discipline": "Geolocation",
     "difficulty": "Easy",
     "points": 100,
@@ -1065,7 +1065,7 @@
   {
     "slug": "dialogues-from-atlantis",
     "emoji": "🌊",
-    "title": "dialogues-from-atlantis",
+    "title": "Dialogues From Atlantis",
     "discipline": "Logic/Internet",
     "difficulty": "Easy",
     "points": 100,
@@ -1088,7 +1088,7 @@
   {
     "slug": "echoes-of-retaliation",
     "emoji": "💥",
-    "title": "echoes-of-retaliation",
+    "title": "Echoes of Retaliation",
     "discipline": "Geolocation/Forensics",
     "difficulty": "Hard",
     "points": 400,
@@ -1111,7 +1111,7 @@
   {
     "slug": "chasing-bigfoot",
     "emoji": "🐾",
-    "title": "chasing-bigfoot",
+    "title": "Chasing Bigfoot",
     "discipline": "Internet",
     "difficulty": "Medium",
     "points": 200,
