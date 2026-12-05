@@ -1550,3 +1550,109 @@ async function loadContracts() {
 
 async function loadDevAnswers() {
   try {
+    const r = await fetch("/content/contracts/answers.dev.json");
+    if (r.ok) Object.assign(devAnswers, await r.json());
+  } catch { /* absent in prod: answers come from the server */ }
+}
+
+// ---------- boot ----------
+scoreEl.textContent = "0 pts";
+agentEl.textContent = "Special Agent K";
+// Loading watchdog (Dec 4): a GPU/driver wedge can freeze the load
+// forever with NO error and NO message (prompted by a player's
+// full-system crash during a load). After 25s, replace the silent
+// splash with something actionable instead of leaving agents staring
+// at "Starting SERPENT OS 95...".
+window.setTimeout(() => {
+  if (worldReady) return;
+  promptEl.textContent =
+    "HQ is taking unusually long to load. Hard-refresh (Cmd/Ctrl+Shift+R), " +
+    "try ?gllegacy=1, or another browser. If it still fails, open the " +
+    "browser console (F12) and report the red error text.";
+  promptEl.classList.remove("hidden");
+}, 25000);
+buildWorld()
+  .then(() => {
+    // world rendered: drop the loading screen, maybe greet the agent
+    worldReady = true;
+    loadingEl.classList.add("hidden");
+    window.serpentTrack?.("game_loaded");
+    maybeShowWelcome();
+  })
+  .then(() => loadContracts())
+  .then(loadDevAnswers)
+  .then(initAuth)
+  .catch((err) => {
+    console.error(err);
+    promptEl.textContent = "World failed to load: " + err.message;
+    promptEl.classList.remove("hidden");
+  });
+
+// ---------- SERPENT OS computer bridge (src/computer.js) ----------
+// The desk computer UI talks to the game exclusively through this API.
+(window as any).SERPENT_GAME = {
+  isAuthed: () => !supabase || !!userId,
+  getContracts: () => contracts,
+  isSolved: (slug: string) => solved.has(slug),
+  submitAnswer: async (c: Contract, answer: string) => {
+    let res: { correct: boolean; error?: string };
+    try {
+      res = await checkAnswer(c, answer);
+    } catch {
+      return { correct: false, error: "Connection error. Try again." };
+    }
+    if (res.correct && !solved.has(c.slug)) {
+      solved.add(c.slug);
+      score += c.points;
+      scoreEl.textContent = score + " pts";
+    }
+    return res;
+  },
+  getLeaderboard: async (range = "all") => {
+    if (!supabase) return [];
+    const view = range === "month" ? "leaderboard_month" : "leaderboard";
+    const { data } = await supabase
+      .from(view)
+      .select("codename, points, contracts_solved")
+      .order("points", { ascending: false })
+      .limit(50);
+    return data ?? [];
+  },
+  getCodename: () => codenameInput.value || agentEl.textContent || "Special Agent K",
+  saveCodename: async (name: string) => {
+    if (!supabase || !userId) return { ok: false, error: "Sign in first, Agent." };
+    const { error } = await supabase.from("profiles").update({ codename: name }).eq("id", userId);
+    if (error) {
+      return {
+        ok: false,
+        error: error.message.includes("duplicate")
+          ? "Codename taken. You are not the only agent with taste."
+          : "Rename failed: " + error.message,
+      };
+    }
+    agentEl.textContent = name;
+    codenameInput.value = name;
+    return { ok: true };
+  },
+  // Arcade (src/arcade.js): persistent but NOT anti-cheat protected by design.
+  submitArcadeScore: async (game: string, arcScore: number) => {
+    if (!supabase || !userId) return { ok: false, error: "Sign in first, Agent." };
+    const { error } = await supabase
+      .from("arcade_scores")
+      .insert({ profile_id: userId, game, score: arcScore });
+    if (error) return { ok: false, error: error.message };
+    return { ok: true };
+  },
+  getArcadeScores: async (game: string) => {
+    if (!supabase) return [];
+    const { data } = await supabase
+      .from("arcade_top")
+      .select("codename, score")
+      .eq("game", game)
+      .order("score", { ascending: false })
+      .limit(10);
+    return data ?? [];
+  },
+  logout: () => logoutBtn.click(),
+};
+
