@@ -476,8 +476,10 @@
 .medal.bronze { color: #8c5a2b; }
 /* Classic Win98 status bar: flush with the window bottom, raised top edge,
    and each section drawn as a sunken panel (dark top/left, white bottom/right). */
+/* Statusbar is a direct child of .window (no padding there), so margins
+   must be zero: flush with the window's inner border on all sides. */
 .statusbar {
-  margin: 6px -8px -8px;
+  margin: 0;
   background: var(--s95-gray);
   border-top: 1px solid var(--s95-hi);
   padding: 2px;
