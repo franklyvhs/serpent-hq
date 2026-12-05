@@ -8,3 +8,5 @@
 <!-- deploy nudge 2026-12-05 -->
 
 <!-- deploy nudge 2026-12-05: contract material urls -->
+
+<!-- deploy nudge 2026-12-05: contract title fix -->
