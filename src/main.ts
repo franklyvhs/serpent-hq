@@ -230,7 +230,11 @@ window.addEventListener("serpent-personnel", ((e: CustomEvent) => {
 const INTERACTABLES: Record<string, { label: string; action: () => void }> = {
   "contract-console": {
     label: "Special Agent K's computer",
-    action: () => (window as any).SERPENT_COMPUTER?.open(),
+    action: () => {
+      // not signed in: bring the sign-in screen up instead of doing nothing
+      if (supabase && !userId) authOverlay.classList.remove("hidden");
+      else (window as any).SERPENT_COMPUTER?.open();
+    },
   },
   "arcade-machine": {
     label: "Arcade machine",
@@ -1310,7 +1314,14 @@ function setAuthStatus(msg: string, cls: string) {
 async function onSignedIn() {
   if (!supabase) return;
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return;
+  if (!user) {
+    // Stale local session (e.g. the account was deleted server-side):
+    // clear it and put the sign-in screen back up instead of stranding
+    // the agent signed-out with no way back to login.
+    await supabase.auth.signOut();
+    authOverlay.classList.remove("hidden");
+    return;
+  }
   userId = user.id;
   window.serpentTrack?.("signed_in");
   // Profile (created by trigger) → codename
@@ -1318,8 +1329,10 @@ async function onSignedIn() {
     .from("profiles").select("codename").eq("id", userId).single();
   agentEl.textContent = profile?.codename ?? "Agent";
   codenameInput.value = profile?.codename ?? "";
-  // No callsign on file yet -> first login: ask for one before the orientation
-  if (!profile?.codename) {
+  // No callsign chosen yet -> first login: ask for one before the
+  // orientation. The DB trigger pre-fills an auto-generated "agent-…"
+  // name, so that placeholder counts as "not chosen" too.
+  if (!profile?.codename || profile.codename.startsWith("agent-")) {
     callsignOpen = true;
     callsignOverlay.classList.remove("hidden");
     setTimeout(() => callsignInput.focus(), 50);
