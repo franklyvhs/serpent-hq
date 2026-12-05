@@ -108,10 +108,10 @@
       '<div class="titlebar"><span>\u{1F4BC}</span><span class="t-text">SERPENT Contract Manager</span><button class="tb-btn" data-close="cmwin">\u2715</button></div>' +
       '<div class="menubar" id="cm-menu">' +
       '  <div class="mtitle" data-menu="cm-file">File</div>' +
-      '  <div class="mtitle" data-menu="cm-contracts">Contracts</div>' +
+      '  <div class="mtitle" data-action="cm-refresh">Refresh</div>' +
       '  <div class="mtitle" data-menu="cm-help">Help</div>' +
-      '  <span style="font-size:11px;color:#606;margin-left:8px;">Sort:</span>' +
-      '  <select class="field" id="cm-sort" style="height:20px;width:auto;font-size:11px;padding:0 2px;margin-left:2px;">' +
+      '  <span style="padding:2px 0;font-size:12px;">Sort:</span>' +
+      '  <select id="cm-sort">' +
       '    <option value="default">HQ order</option>' +
       '    <option value="difficulty">Difficulty</option>' +
       '    <option value="category">Category</option>' +
@@ -788,14 +788,10 @@
 
   var menuDefs = {
     "cm-file": [["New Contract\u2026", null, true], ["Print\u2026", null, true], null,
-      ["Exit", function () { closeWin("cmwin"); }]],
-    "cm-contracts": [["Refresh", function () {
-      renderList();
-      $("#cm-status").textContent = "Contracts refreshed \u00b7 nothing changed, as usual.";
-    }], null,
       ["Report rubber spoon sighting", function () {
         alertWindow("SERPENT Contract Manager", "The spoon has been reported.\nKlumgongyn thanks you and asks you to stop looking at it.");
-      }]],
+      }], null,
+      ["Exit", function () { closeWin("cmwin"); }]],
     "cm-help": [["About", function () {
       alertWindow("About SERPENT Contract Manager", "SERPENT Contract Manager 4.0.95\n\u00a9 Tiberian Dynamics Worldwide\n\nThis program respects your privacy and resents your presence.");
     }]],
@@ -806,6 +802,12 @@
     }]]
   };
   var openMenu = null;
+  var menuActions = {
+    "cm-refresh": function () {
+      renderList();
+      $("#cm-status").textContent = "Contracts refreshed \u00b7 nothing changed, as usual.";
+    }
+  };
 
   overlay.addEventListener("click", function (e) {
     var t = e.target;
@@ -813,6 +815,12 @@
     var mt = t.closest(".mtitle");
     if (mt) {
       e.stopPropagation();
+      var act = mt.getAttribute("data-action");
+      if (act) {
+        closeMenus();
+        if (menuActions[act]) menuActions[act]();
+        return;
+      }
       var id = mt.getAttribute("data-menu");
       if (openMenu === id) { closeMenus(); return; }
       closeMenus();

@@ -30,6 +30,22 @@
   font-size: 12px;
   outline: none;
 }
+/* Sorter dropdown on the Contract Manager menubar: raised 3D OS95 look,
+   matching the window buttons rather than the white input fields. */
+#computer-overlay #cm-sort {
+  background: var(--s95-gray);
+  color: #000;
+  font-family: inherit;
+  font-size: 11px;
+  border: 2px solid var(--s95-hi) var(--s95-dk) var(--s95-dk) var(--s95-hi);
+  box-shadow: 0 0 0 1px #000;
+  padding: 0 2px;
+  height: 19px;
+  margin: 1px 4px 1px 2px;
+  align-self: center;
+  outline: none;
+  cursor: default;
+}
 #computer-overlay button.btn,
 #computer-overlay .tb-btn {
   font-family: inherit;
