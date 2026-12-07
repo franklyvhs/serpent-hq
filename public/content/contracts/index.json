@@ -1124,5 +1124,193 @@
     ],
     "materials": [],
     "answerInstruction": "The answer is the full URL for the article.\n\nAnswer format:\n\nhttps://www.website.com/article"
+  },
+  {
+    "slug": "the-wayback-witness",
+    "emoji": "🕰️",
+    "title": "Wayback Witness",
+    "discipline": "Internet",
+    "difficulty": "Easy",
+    "points": 100,
+    "brief": "Greetings, Special Agent K.\n\nEvery spy outfit worth its salt maintains a cover story. Ours is a modest creative studio: cheerful website, suspiciously talented staff, the faint smell of espresso and mild treason. But a cover is like an alibi: it only holds up if the paperwork existed BEFORE the crime. Which raises an uncomfortable question Command has been avoiding for months: how long has our cover actually been on the record?\n\nHQ's own files, as usual, are useless. Half of them are labeled \"misc\", the other half are coffee-stained beyond forensics. But there is one ledger even we can't edit: the Internet Archive. That machine has been quietly taking photographs of the web since before some of our recruits were born, and it never, ever forgets. If our cover domain has a history, the Wayback Machine knows when it was born.\n\nYour task: establish when the cover domain hacktoria.com was FIRST captured by the Wayback Machine. Find the date of the earliest archived snapshot.\n\nAs always, Special Agent K, the contract is yours, if you choose to accept.",
+    "hint": "The Wayback Machine has a calendar view: walk it back to the earliest year that shows captures.",
+    "hints": [
+      "The Wayback Machine has a calendar view: walk it back to the earliest year that shows captures.",
+      "Don't trust the site's own \"about\" page; the Archive remembers more than websites admit.",
+      "The first capture timestamp begins 2010, in the year's second month, on the 6th day."
+    ],
+    "materials": [],
+    "answerInstruction": "Submit the date of the very first archived snapshot of hacktoria.com.\n\nAnswer format:\n\nYYYY-MM-DD"
+  },
+  {
+    "slug": "the-grand-old-lady",
+    "emoji": "⛵",
+    "title": "The Grand Old Lady",
+    "discipline": "Maritime",
+    "difficulty": "Easy",
+    "points": 100,
+    "brief": "Greetings, Special Agent K.\n\nA gentleman of questionable tailoring and certain bankruptcy has walked into our front insurance office claiming his family \"owned\" a famous museum ship. He has the paperwork, the family crest, and, regrettably for him, the wrong ship. Claims like this one clog our pipes, annoy our actuaries, and worst of all, bore me personally.\n\nTo bury this claim properly, we need the ship's true provenance. Your target: an iron-hulled sailing ship born in 1863 in a small town on the Isle of Man. She hauled jute to India, survived Cape Horn, a cyclone, and a captain's wife giving birth aboard, and then, in a plot twist nobody saw coming, spent decades hauling canned salmon from Alaska to California. Today she rests as the crown jewel of a maritime museum in San Diego, still sailing. Older than most navies, and frankly better behaved.\n\nBut her current name, the grand one the \"benefactor\" keeps invoking, is not the name she was born with. Find her ORIGINAL name, and the year her current name was given to her.\n\nAs always, Special Agent K, the contract is yours, if you choose to accept.",
+    "hint": "\"The oldest iron ship still sailing\" is a strong search phrase, and she lives in San Diego.",
+    "hints": [
+      "\"The oldest iron ship still sailing\" is a strong search phrase, and she lives in San Diego.",
+      "Her current owner, the Alaska Packers' Association, named all their ships the same way: after stars.",
+      "She was launched as Euterpe; find the year the Association renamed her to match their fleet."
+    ],
+    "materials": [],
+    "answerInstruction": "Find her ORIGINAL name, and the year her current name was given to her.\n\nAnswer format:\n\noriginalname-YYYY\n\nYYYY is the year she received her CURRENT name, not the year she was built."
+  },
+  {
+    "slug": "the-sentinel-of-the-skerry",
+    "emoji": "🗼",
+    "title": "Sentinel of the Skerry",
+    "discipline": "Maritime",
+    "difficulty": "Easy",
+    "points": 100,
+    "brief": "Greetings, Special Agent K.\n\nA smuggling crew has been running cargo through the Archipelago Sea at night with the confidence of people who have never been caught. Command suspects they are not just brave: they are punctual. Somewhere on their route stands an old sentinel: the tallest lighthouse in the Nordic countries, keeping watch from a lonely skerry about 25 kilometers southwest of Hanko, Finland. If the crew is timing their runs against that light's characteristics, then the light is as much an accomplice as their boat.\n\nStone towers don't give interviews, K, but they do keep excellent records, thanks to lighthouse enthusiasts, historians, and people who photograph buildings for fun. All of them, I'm told, \"on the internet.\"\n\nIdentify the lighthouse, report the year it was built, and its height in meters above sea level. No diacritics needed in your answer: plain ASCII spelling, the way maritime bureaucrats would type it.\n\nAs always, Special Agent K, the contract is yours, if you choose to accept.",
+    "hint": "It was built in 1906, after a nearby steamer sank on the rocks.",
+    "hints": [
+      "It was built in 1906, after a nearby steamer sank on the rocks.",
+      "\"Tallest lighthouse in the Nordic countries\" is the exact phrase you want.",
+      "The number you're looking for is between 50 and 54."
+    ],
+    "materials": [],
+    "answerInstruction": "Answer format:\n\nlighthousename-builtyear-heightmeters\n\nNo diacritics needed: use the plain ASCII spelling of the name."
+  },
+  {
+    "slug": "the-flag-speaks",
+    "emoji": "🚩",
+    "title": "The Flag Speaks",
+    "discipline": "Maritime",
+    "difficulty": "Easy",
+    "points": 100,
+    "brief": "Greetings, Special Agent K.\n\nOne of our listening posts (the one with the good coffee and the terrible music) photographed a small vessel slipping out of a restricted anchorage last Tuesday. No running lights, no transponder, no manners. But the crew did fly one thing: an unusual two-flag hoist, read from top to bottom. Whatever they were saying, they were saying it to someone specific. Ships have spoken flag language for over two centuries; it's the only international conversation where nobody can hear you lie.\n\nThe hoist, read from top to bottom:\n\n- The first flag is split vertically, yellow and blue, with a swallowtail cut.\n- The second flag has a blue border, a white band, and a red centre.\n\nDecode the message. The International Code of Signals will give you each flag's code word and its single-flag meaning. Report both code words, and the key verb from each flag's meaning.\n\nAs always, Special Agent K, the contract is yours, if you choose to accept.",
+    "hint": "The International Code of Signals assigns each letter of the alphabet a flag with its own code word and meaning.",
+    "hints": [
+      "The International Code of Signals assigns each letter of the alphabet a flag with its own code word and meaning.",
+      "The first letter of the answer pair spells a well-known radio operator's letter, and the second asks for help.",
+      "\"I wish to COMMUNICATE with you\" over \"I REQUIRE medical assistance.\""
+    ],
+    "materials": [],
+    "answerInstruction": "Report both code words, and the key verb from each flag's meaning.\n\nAnswer format:\n\ncodeword1-codeword2-verb1-verb2"
+  },
+  {
+    "slug": "the-checksum-courier",
+    "emoji": "🚢",
+    "title": "Checksum Courier",
+    "discipline": "Maritime",
+    "difficulty": "Easy",
+    "points": 150,
+    "brief": "Greetings, Special Agent K.\n\nThe Order of Hades is moving a payment through a shipping broker in Valletta, and their forger has been sloppy. We intercepted their manifest: it lists three candidate IMO numbers for the same hull:\n\n9241061\n9241601\n9421061\n\nOnly one of them is real. The forger apparently assumed nobody checks.\n\nK, people always check. That is the entire point of you.\n\nHere is the beautiful part: the International Maritime Organization builds a checksum into every IMO number. The last digit must agree with a calculation performed over the first six. It's a tiny piece of arithmetic that has caught more fraud than half the world's lawyers.\n\nRun the checksum on all three numbers: two will fail, and one will survive. Then find the vessel the surviving number belongs to, and report the name of her fleet, the shipping line that owns her.\n\nAs always, Special Agent K, the contract is yours, if you choose to accept.",
+    "hint": "IMO checksum: multiply the first six digits by 7, 6, 5, 4, 3, 2 (left to right), sum the results, and take the last digit of that sum. It must equal the 7th digit of the number.",
+    "hints": [
+      "IMO checksum: multiply the first six digits by 7, 6, 5, 4, 3, 2 (left to right), sum the results, and take the last digit of that sum. It must equal the 7th digit of the number.",
+      "Two of the three numbers fail the checksum. Only one passes. That's your vessel.",
+      "She's a famous ocean liner, and her fleet has been sailing under the same banner since 1840."
+    ],
+    "materials": [],
+    "answerInstruction": "Answer format:\n\nvesselname-fleetname"
+  },
+  {
+    "slug": "the-wrong-extension",
+    "emoji": "💾",
+    "title": "Wrong Extension",
+    "discipline": "Forensics",
+    "difficulty": "Easy",
+    "points": 100,
+    "brief": "Greetings, Special Agent K.\n\nField operatives lifted a USB drive from an Order of Hades courier in Rotterdam. The courier was carrying it inside a sandwich, which tells you everything you need to know about Order operational security. The drive contains exactly one file: manifest.dat. Our analysts poked at it, our intern poked at it, and finally the office printer somehow got involved. Nobody can open the thing, because the file is lying about what it is.\n\nFile extensions are the name tags of the digital world: cheap, cheerful, and trivially forged. The first bytes of a file (its header) tell you what it ACTUALLY is. Somewhere inside that lying little file is a codeword and the city of the dead drop.\n\nCrack it open, K. The tools are free, the file is small, and the intern has stopped crying.\n\nAs always, Special Agent K, the contract is yours, if you choose to accept.",
+    "hint": "File extensions are just a name: the first bytes of a file tell you what it really is.",
+    "hints": [
+      "File extensions are just a name: the first bytes of a file tell you what it really is.",
+      "Open manifest.dat in a hex editor (or run \"file manifest.dat\"). Two very familiar letters appear at offset 0.",
+      "It's a ZIP archive in disguise. Rename it, open it, and read what's inside."
+    ],
+    "materials": [
+      {
+        "name": "wrong-extensionmanifest.zip",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/wrong-extensionmanifest.zip"
+      }
+    ],
+    "answerInstruction": "Answer format:\n\ncodeword-city"
+  },
+  {
+    "slug": "the-numbers-station",
+    "emoji": "📻",
+    "title": "Numbers Station",
+    "discipline": "Forensics",
+    "difficulty": "Easy",
+    "points": 150,
+    "brief": "Greetings, Special Agent K.\n\nSERPENT's SIGINT array caught something strange on an unlicensed frequency: a repetitive mechanical tone, buzzing away on a loop like a refrigerator with ambitions. Our duty officer listened to it for two hours and reported, and I quote, \"it's just a buzz.\" Case nearly closed. Fortunately, the Krondakhyr and their human collaborators have hidden messages in audio before; the trick is older than radio itself. The message is there, K. You just can't hear it.\n\nAnalyze transmission.wav and recover the hidden callsign and number. Some transmissions are written for ears. This one was written for eyes.\n\nAs always, Special Agent K, the contract is yours, if you choose to accept.",
+    "hint": "Some messages are written for eyes, not ears.",
+    "hints": [
+      "Some messages are written for eyes, not ears.",
+      "Load the WAV into a spectrogram tool (Audacity's spectrogram view works fine).",
+      "Words are drawn directly into the frequency bands of the audio itself."
+    ],
+    "materials": [
+      {
+        "name": "numbers-station-transmission.zip",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/numbers-station-transmission.zip"
+      }
+    ],
+    "answerInstruction": "Answer format:\n\ncallsign-number"
+  },
+  {
+    "slug": "the-metadata-mole",
+    "emoji": "🕵️",
+    "title": "Metadata Mole",
+    "discipline": "Forensics",
+    "difficulty": "Easy",
+    "points": 100,
+    "brief": "Greetings, Special Agent K.\n\nWe have a mole. Last week an internal SERPENT memo (the one with the payroll codes, of all things) leaked straight to the Order of Hades. The timing was insulting; the tradecraft, mercifully, was worse. Along with the memo, our mole helpfully left behind a \"résumé\": curriculum_vitae.docx, presumably their idea of an exit strategy.\n\nHere is what the mole forgot: documents remember more than their authors do. Every file carries hidden properties: the author's name, the company, comments, revision counts. The digital equivalent of fingerprints all over the safe. The visible résumé is a decoy, of course. Nobody writes \"espionage\" under Skills.\n\nFind the mole's real surname, and the front company they work for. Do not be distracted by the nice fonts.\n\nAs always, Special Agent K, the contract is yours, if you choose to accept.",
+    "hint": "DOCX files are ZIP archives full of XML, and Office stores document properties inside.",
+    "hints": [
+      "DOCX files are ZIP archives full of XML, and Office stores document properties inside.",
+      "In Word: File → Info → Properties. Or unzip the file and read docProps/core.xml.",
+      "The visible résumé is a decoy. Check the Author field and the Comments."
+    ],
+    "materials": [
+      {
+        "name": "metadata-mole-curriculum_vitae.zip",
+        "label": "STARTING FILE",
+        "url": "https://filedn.eu/lUjfgD4ARTG5FVP7w924bsy/materials/metadata-mole-curriculum_vitae.zip"
+      }
+    ],
+    "answerInstruction": "Answer format:\n\nsurname-companyname\n\nThe company name is two words, joined by a single hyphen."
+  },
+  {
+    "slug": "the-buzzer",
+    "emoji": "🔊",
+    "title": "The Buzzer",
+    "discipline": "Internet",
+    "difficulty": "Easy",
+    "points": 100,
+    "brief": "Greetings, Special Agent K.\n\nShortwave listeners across three continents have reported the same eerie phenomenon for decades: a repetitive buzzing tone, roughly 25 times a minute, day and night, from a station that has never once explained itself. Occasionally the buzz stops and a voice reads out strings of names and numbers, like a lottery run by ghosts. Numbers stations have carried spy traffic since the days of one-time pads and shortwave sets. But this one has been on the air since the late Soviet era, and half the internet is still arguing about it.\n\nOur analysts believe the Order's Baltic cell monitors this station for instructions. Command wants to know exactly which station it is (by its callsign) and the frequency it transmits on, in kilohertz.\n\nFind the buzzer, K. It has been waiting longer than you have.\n\nAs always, Special Agent K, the contract is yours, if you choose to accept.",
+    "hint": "Its informal name among shortwave enthusiasts is \"The Buzzer.\"",
+    "hints": [
+      "Its informal name among shortwave enthusiasts is \"The Buzzer.\"",
+      "Russian-language voice transmissions have occasionally broken through the buzz.",
+      "The frequency sits just above 4.6 MHz."
+    ],
+    "materials": [],
+    "answerInstruction": "Answer format:\n\ncallsign-frequency"
+  },
+  {
+    "slug": "the-canal-culprit",
+    "emoji": "🛑",
+    "title": "Canal Culprit",
+    "discipline": "Maritime",
+    "difficulty": "Easy",
+    "points": 100,
+    "brief": "Greetings, Special Agent K.\n\nMarch 2021. A single container ship (one, K, out of the entire ocean available to her) wedged herself sideways across the Suez Canal and froze a noticeable percentage of world trade for six days. The photograph became a global punchline: a tiny yellow excavator digging at the bow of a vessel the size of a skyscraper lying down. Somewhere in the insurance aftermath, claims are still surfacing like debris after a shipwreck.\n\nThe Order of Hades has filed one of those claims using a FORGED hull number to collect on the incident. Their paperwork is otherwise flawless, which is exactly the kind of detail that makes my teeth itch.\n\nVerify the claim: identify the vessel by name, and report her true IMO number.\n\nAs always, Special Agent K, the contract is yours, if you choose to accept.",
+    "hint": "The obstruction happened in the Suez Canal on 23 March 2021.",
+    "hints": [
+      "The obstruction happened in the Suez Canal on 23 March 2021.",
+      "Her name sounded like a promise the shipping company never kept.",
+      "IMO numbers are seven digits; hers starts with 9811."
+    ],
+    "materials": [],
+    "answerInstruction": "Answer format:\n\nvesselname-imo\n\nThe vessel name is two words: write them as one, no space."
   }
 ]
