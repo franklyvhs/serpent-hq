@@ -232,3 +232,82 @@ delete from public.contracts where slug in (
   'ghost-domain', 'impostor-handler', 'rack-radiation',
   'forensic-first-contact', 'serpents-cipher', 'ghost-ship'
 );
+
+-- ============================================================
+-- v0.8: self-hosted analytics (replaces Plausible, Dec 2026)
+-- Written ONLY by the "track" Edge Function (service role).
+-- No grants to anon/authenticated and no RLS policies: the
+-- browser can never read or write these tables directly.
+-- Query everything in the SQL editor (docs/ANALYTICS.md).
+-- ============================================================
+
+create table if not exists public.analytics_sessions (
+  session_id  text primary key,
+  visitor_id  text not null,
+  path        text,
+  referrer    text,
+  country     char(2),
+  browser     text,
+  device      text,
+  started_at  timestamptz not null default now(),
+  last_seen   timestamptz not null default now(),
+  duration_s  int not null default 0
+);
+
+create table if not exists public.analytics_events (
+  id          bigint generated always as identity primary key,
+  session_id  text,
+  visitor_id  text,
+  name        text not null,
+  props       jsonb,
+  created_at  timestamptz not null default now()
+);
+
+create index if not exists analytics_events_created_idx
+  on public.analytics_events (created_at desc);
+create index if not exists analytics_events_name_idx
+  on public.analytics_events (name, created_at desc);
+
+alter table public.analytics_sessions enable row level security;
+alter table public.analytics_events enable row level security;
+-- (no policies on purpose: only the service role writes, via the
+-- track Edge Function; dashboard/SQL-editor reads also run as it)
+
+-- Overview: visitors / visits / pageviews per day
+create or replace view public.analytics_daily as
+select created_at::date as day,
+  count(distinct visitor_id) as visitors,
+  count(distinct session_id) as visits,
+  count(*) filter (where name = 'pageview') as pageviews
+from public.analytics_events
+group by 1
+order by 1 desc;
+
+-- Traffic sources (referring host; null/empty = Direct / None)
+create or replace view public.analytics_sources as
+select nullif(split_part(referrer, '/', 3), '') as source,
+  count(distinct visitor_id) as visitors
+from public.analytics_sessions
+group by 1
+order by 2 desc;
+
+create or replace view public.analytics_countries as
+select country, count(distinct visitor_id) as visitors
+from public.analytics_sessions
+where country is not null
+group by 1
+order by 2 desc;
+
+create or replace view public.analytics_browsers as
+select coalesce(browser, 'Unknown') as browser, count(distinct visitor_id) as visitors
+from public.analytics_sessions
+group by 1
+order by 2 desc;
+
+-- Named event totals (last 28 days)
+create or replace view public.analytics_top_events as
+select name, count(*) as total
+from public.analytics_events
+where created_at > now() - interval '28 days'
+group by 1
+order by 2 desc;

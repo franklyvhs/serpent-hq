@@ -10,38 +10,11 @@
   <link rel="mask-icon" href="/favicon.svg" color="#05080f" />
   <link rel="stylesheet" href="/src/styles.css" />
   <link rel="stylesheet" href="/src/serpent-os.css" />
-  <!-- Plausible analytics (same as the landing page). The game is a
-       single URL, so pageviews matter less than named events fired
-       via window.serpentTrack(name, props) from the game code. -->
-  <script defer data-domain="play.hacktoria.com" src="https://plausible.io/js/script.js"></script>
-  <script>
-    // Global analytics helper: QUEUES events until the deferred Plausible
-    // script has loaded, then flushes — early events (game_loaded fires
-    // seconds after page load while plausible.js may still be in flight)
-    // are never lost. Never send PII (no emails, no codenames).
-    window.__spq = [];
-    window.serpentTrackFlush = function () {
-      if (!window.plausible || !window.__spq.length) return;
-      var q = window.__spq;
-      window.__spq = [];
-      for (var i = 0; i < q.length; i++) {
-        try {
-          window.plausible(q[i][0], q[i][1] ? { props: q[i][1] } : undefined);
-        } catch (e) {}
-      }
-    };
-    window.serpentTrack = function (name, props) {
-      try {
-        window.__spq.push([name, props]);
-        window.serpentTrackFlush();
-      } catch (e) {}
-    };
-    // retry until the deferred script is live (max ~30s)
-    (function spWait(n) {
-      window.serpentTrackFlush();
-      if (!window.plausible && n < 60) setTimeout(function () { spWait(n + 1); }, 500);
-    })(0);
-  </script>
+  <!-- Self-hosted analytics (Supabase track Edge Function, replaces
+       Plausible). src/analytics.js defines window.serpentTrack(name, props)
+       FIRST so every later module (main.ts, computer.js, arcade.js, ...) can
+       fire events through it. Pageviews, heartbeats (visit duration) and
+       named events. No PII: random visitor/session ids only. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
@@ -147,6 +120,7 @@
       </div>
     </div>
   </div>
+  <script type="module" src="/src/analytics.js"></script>
   <script type="module" src="/src/computer.js"></script>
   <script type="module" src="/src/whiteboard.js"></script>
   <script type="module" src="/src/arcade.js"></script>
