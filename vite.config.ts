@@ -3,6 +3,9 @@ import { defineConfig } from "vite";
 export default defineConfig({
   root: ".",
   publicDir: "public",
-  build: { outDir: "dist" },
+  build: {
+    outDir: "dist",
+    rollupOptions: { input: { main: "index.html", stats: "stats.html" } },
+  },
   server: { port: 5173 },
 });

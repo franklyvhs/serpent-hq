@@ -315,3 +315,124 @@ order by 2 desc;
 -- tables, so the track function could not insert. Service role only.
 grant insert, update, select on public.analytics_sessions to service_role;
 grant insert, select on public.analytics_events to service_role;
+-- ============================================================
+-- v0.9: SERPENT INTEL dashboard (play.hacktoria.com/stats)
+-- Private: stats_data() returns aggregates ONLY for user ids in
+-- analytics_admins. Frank seeds his own account:
+--   select id from auth.users where email = 'frank@hacktoria.com';
+--   insert into analytics_admins values ('<that id>');
+-- ============================================================
+
+create table if not exists public.analytics_admins (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  added_at timestamptz not null default now()
+);
+alter table public.analytics_admins enable row level security;
+-- (no policies, no grants: seeded only via the SQL editor)
+
+create or replace function public.stats_data()
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  is_admin boolean;
+begin
+  select exists (select 1 from analytics_admins where user_id = auth.uid())
+    into is_admin;
+  if not is_admin then
+    return jsonb_build_object('error', 'forbidden');
+  end if;
+
+  return jsonb_build_object(
+    'kpis', (select jsonb_build_object(
+      'visitors', count(distinct visitor_id),
+      'visits', count(distinct session_id),
+      'pageviews', count(*) filter (where name = 'pageview'),
+      'bounce_pct', (select round(100.0 * count(*) filter (where duration_s < 15)
+                      / nullif(count(*), 0), 1)
+                     from analytics_sessions
+                     where started_at > now() - interval '28 days'),
+      'avg_duration', (select round(avg(duration_s) filter (where duration_s >= 15))
+                        from analytics_sessions
+                        where started_at > now() - interval '28 days')
+    ) from analytics_events where created_at > now() - interval '28 days'),
+
+    'daily', (select coalesce(jsonb_agg(jsonb_build_object(
+                'day', to_char(day, 'Mon DD'), 'visitors', visitors) order by day), '[]'::jsonb)
+              from analytics_daily where day > current_date - 28),
+
+    'sources', (select coalesce(jsonb_agg(t order by (t->>'visitors')::int desc), '[]'::jsonb)
+                from (select jsonb_build_object('source', coalesce(source, '(direct)'),
+                        'visitors', visitors) as t
+                      from analytics_sources limit 10) s),
+
+    'countries', (select coalesce(jsonb_agg(t order by (t->>'visitors')::int desc), '[]'::jsonb)
+                  from (select jsonb_build_object('country', country,
+                          'visitors', visitors) as t
+                        from analytics_countries limit 10) s),
+
+    'browsers', (select coalesce(jsonb_agg(t order by (t->>'visitors')::int desc), '[]'::jsonb)
+                 from (select jsonb_build_object('browser', browser,
+                         'visitors', visitors) as t
+                       from analytics_browsers limit 8) s),
+
+    'events', (select coalesce(jsonb_agg(jsonb_build_object('name', name, 'total', total)
+                 order by total desc), '[]'::jsonb)
+               from (select name, count(*) as total
+                     from analytics_events
+                     where created_at > now() - interval '28 days'
+                       and name <> 'pageview'
+                     group by 1 order by 2 desc limit 15) x),
+
+    'contracts', (select coalesce(jsonb_agg(jsonb_build_object(
+                    'slug', slug, 'viewed', v, 'attempts', a, 'solved', s)
+                    order by v desc), '[]'::jsonb)
+                  from (select props->>'slug' as slug,
+                          count(*) filter (where name = 'contract_viewed') as v,
+                          count(*) filter (where name = 'contract_attempt') as a,
+                          count(*) filter (where name = 'contract_solved') as s
+                        from analytics_events
+                        where name in ('contract_viewed','contract_attempt','contract_solved')
+                          and created_at > now() - interval '28 days'
+                        group by 1) x),
+
+    'npcs', (select coalesce(jsonb_agg(jsonb_build_object('npc', npc, 'talks', n)
+               order by n desc), '[]'::jsonb)
+             from (select props->>'npc' as npc, count(*) as n
+                   from analytics_events
+                   where name = 'npc_talked'
+                     and created_at > now() - interval '28 days'
+                   group by 1) x),
+
+    'arcade', (select coalesce(jsonb_agg(jsonb_build_object(
+                 'game', game, 'started', st, 'submitted', su, 'best', best)
+                 order by st desc), '[]'::jsonb)
+               from (select props->>'game' as game,
+                       count(*) filter (where name = 'arcade_game_started') as st,
+                       count(*) filter (where name = 'arcade_score_submitted') as su,
+                       max((props->>'score')::int) filter (where name = 'arcade_score_submitted') as best
+                     from analytics_events
+                     where name in ('arcade_game_started','arcade_score_submitted')
+                       and created_at > now() - interval '28 days'
+                     group by 1) x),
+
+    'funnel_loop1', (select jsonb_build_object(
+      'opened', count(*) filter (where c),
+      'viewed', count(*) filter (where c and v),
+      'solved', count(*) filter (where c and v and s))
+      from (select session_id,
+              bool_or(name = 'console_opened') as c,
+              bool_or(name = 'contract_viewed') as v,
+              bool_or(name = 'contract_solved') as s
+            from analytics_events
+            where created_at > now() - interval '28 days'
+            group by 1) f)
+  );
+end;
+$$;
+
+grant execute on function public.stats_data() to authenticated;
+revoke execute on function public.stats_data() from anon, public;
+
