@@ -311,3 +311,7 @@ from public.analytics_events
 where created_at > now() - interval '28 days'
 group by 1
 order by 2 desc;
+-- Fix (Dec 18): the project's service role has no default grants on new
+-- tables, so the track function could not insert. Service role only.
+grant insert, update, select on public.analytics_sessions to service_role;
+grant insert, select on public.analytics_events to service_role;
